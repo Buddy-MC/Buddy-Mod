@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.buddymc.buddy.plugins.tlm.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "TaskFeedOwnerMixin"
+  ],
+  "client": [],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

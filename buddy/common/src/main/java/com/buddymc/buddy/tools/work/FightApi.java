@@ -1,0 +1,61 @@
+package com.buddymc.buddy.tools.work;
+
+import com.buddymc.buddy.api.BuddyApi;
+import com.buddymc.buddy.task.combat.AttackTaskRecord;
+import com.buddymc.buddy.task.combat.Fought;
+import com.buddymc.buddy.api.sdk.Doc;
+import com.buddymc.buddy.api.sdk.EntityRef;
+import com.buddymc.buddy.api.sdk.Example;
+import com.buddymc.buddy.api.sdk.Fn;
+import com.buddymc.buddy.api.sdk.Job;
+import com.buddymc.buddy.api.sdk.Note;
+import com.buddymc.buddy.api.sdk.SeeAlso;
+import com.buddymc.buddy.api.sdk.ServerCall;
+import net.minecraft.world.entity.Entity;
+
+import java.util.List;
+
+/**
+ * {@code buddy.fight}:打。一个函数 {@code attack} 只打点名的那一只,占身体、进任务槽。里面是这件事每刻必需的控制:追着保持在够得着处、
+ * 盯着转头、等冷却出手、换远程、躲爆炸;目标死了、丢了、超时就收尾。打哪几只、打完捡掉落都不在里面:那是秒级的决策,归脚本(模块里的
+ * {@code buddy.fight.clear} 扫一眼敌对的、一只一只打)。
+ *
+ * <p><b>不问模型用什么武器</b>——那要看走到跟前时还有多远、有没有视线、还剩几支箭,全是模型在派发那一刻看不到的东西。
+ */
+public final class FightApi {
+
+    /** 打一只给多久。 */
+    private static final long TICKS = 120L * 20L;
+
+    private FightApi() {}
+
+    public static void install(BuddyApi buddy) {
+        buddy.api("fight", "Combat: attack one entity you name. buddy.fight.clear (library) fights off every hostile "
+                + "near you, one by one.", FightApi.class);
+    }
+
+    /** 打哪一只。 */
+    public record Attack(@Doc("The entity to fight: an Entity from buddy.scan.entities, or its id (zombie@3f9a1c).") EntityRef entity) {}
+
+    /** 点名的实体受理这一刻认到;认不到就当场失败。重启后再跑的那一行写的是它的身份,认的还是同一只。 */
+    @Fn("Attack one entity until it is dead, lost or out of reach.")
+    @Example("buddy.fight.attack(\"zombie@3f9a1c\")")
+    @Example("local r = buddy.fight.attack(\"zombie@3f9a1c\")\nprint(r.strikes, #r.fought)")
+    @Note("Several: `for _, foe in ipairs(buddy.scan.entities(\"hostile\", {radius = 16})) do buddy.fight.attack(foe) "
+            + "end`; `buddy.fight.clear()` (library) does that until none is left.")
+    @Note("Background work: it keeps chasing, turning, swinging, shooting and dodging until that one is dead, gone or "
+            + "out of reach, and returns then.")
+    @Note("The body picks how: it closes in and swings when it can reach, shoots with a ranged weapon (a bow, a crossbow, "
+            + "or whatever a plugin or script provides) when it cannot, keeps its distance from things that explode, and picks the weapon you own that is strongest "
+            + "against that target.")
+    @Note("It does not pick up what the target drops: `buddy.work.collect()` does. Things that split (slimes, magma "
+            + "cubes) come back as new entities with new ids: scan again, or `buddy.fight.clear()`.")
+    @Note("Asks your owner before hitting a pet, a named mob or a villager when their rules say so.")
+    @SeeAlso({"buddy.scan.entities", "buddy.fight.clear", "buddy.work.collect", "buddy.task.stop"})
+    public static Job<Fought> attack(ServerCall call, Attack args) {
+        Entity target = call.entity(args.entity());
+        AttackTaskRecord record = new AttackTaskRecord(call.fn(), call.callId(),
+                call.her().level().getGameTime() + TICKS, List.of(target.getId()), false);
+        return Job.of(record);
+    }
+}

@@ -1,16 +1,16 @@
-// numen-permission:权限层的纯逻辑核心,纯 JVM——零 Minecraft 依赖、零 Numen 依赖。
+// buddy-permission:权限层的纯逻辑核心,纯 JVM——零 Minecraft 依赖、零 Buddy 依赖。
 // 只管八种动作、四种回答、档位、一只同伴的设置(八个档位加每种动作一张不用问的名单)、
 // 一圈回答者的话怎么合成一个结果(Merge)、一次改动是调松还是调严(Edit)。
-// 游戏里的一下动作怎么翻成动作与名字、谁来回答、征询与存档,都在 Numen API 的
-// com.dwinovo.numen.api.permission 里;将来走服务端插件,这里原样带走,只重写那一层适配。
-// 现住户:com.dwinovo.numen.permission。
+// 游戏里的一下动作怎么翻成动作与名字、谁来回答、征询与存档,都在 Buddy API 的
+// com.buddymc.buddy.api.permission 里;将来走服务端插件,这里原样带走,只重写那一层适配。
+// 现住户:com.buddymc.buddy.permission。
 plugins {
     id 'java-library'
     id 'maven-publish'
 }
 
 // 版本号不在这里出现:全树锁步,唯一出处是 gradle.properties 的 version。
-group = 'com.dwinovo.numen'
+group = 'com.buddymc.buddy'
 
 // 可复现构建:同一份源码重复构建应得到同样的字节。
 tasks.withType(AbstractArchiveTask).configureEach {
@@ -19,7 +19,7 @@ tasks.withType(AbstractArchiveTask).configureEach {
 }
 
 base {
-    archivesName = 'numen-permission'
+    archivesName = 'buddy-permission'
 }
 
 java {
@@ -56,13 +56,13 @@ publishing {
     publications {
         register('mavenJava', MavenPublication) {
             // 带 MC 版本后缀,理由同 lua/build.gradle:各分支上的这份源码可能不同,共用坐标会互相覆盖
-            artifactId = "numen-permission-${minecraft_version}"
+            artifactId = "buddy-permission-${minecraft_version}"
             from components.java
         }
     }
     repositories {
         maven {
-            name = 'localNumen'
+            name = 'localBuddy'
             // 发布目标的唯一出处是 gradle.properties 的 local_maven_url;这里不写兜底默认值
             url = rootProject.uri(providers.gradleProperty('local_maven_url').get())
         }

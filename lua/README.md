@@ -1,19 +1,19 @@
-# numen-lua
+# buddy-lua
 
-沙箱里的 Lua 5.2,纯 JVM(Java 21):不依赖 Minecraft,也不依赖 Numen 的任何类型,别的模组可以原样嵌进去用。
-Numen 用它跑同伴写的组合脚本(`docs/shell.md` §四)。
+沙箱里的 Lua 5.2,纯 JVM(Java 21):不依赖 Minecraft,也不依赖 Buddy 的任何类型,别的模组可以原样嵌进去用。
+Buddy 用它跑同伴写的组合脚本(`docs/shell.md` §四)。
 
 ## 来源
 
 - **上游**:[luaj/luaj](https://github.com/luaj/luaj) master 最新提交
   `daf3da94e3cdba0ac6a289148d7e38bd53d3fe64`(2020-04-01,比 v3.0.2 标签多了 2019 年底的几处修复:弱表、LuaTable 的一处
   罕见错误、模式匹配的报错与空匹配、字符串与数比较的元方法)。上游已停更,这份是我们自己长期维护的起点。
-- **许可证**:MIT,原文在 [LICENSE](LICENSE)(随 jar 发出,名为 `LICENSE_numen-lua`);每个源文件保留上游的版权头。
+- **许可证**:MIT,原文在 [LICENSE](LICENSE)(随 jar 发出,名为 `LICENSE_buddy-lua`);每个源文件保留上游的版权头。
 - **只取了解释器的核心**:`src/core/org/luaj/vm2` 下的值类型、表、闭包与解释循环、`compiler`(源码编译到 LuaJ 字节码)、
   `lib` 里的 base、string、table、math 与几个函数基类,外加 `jse` 的 `JseMathLib`(用 `java.lang.Math` 补齐 math 库)。
   **没有拿**:luajc(编译成 Java 字节码)、JME、luajava(反射调 Java)、io、os、debug、package、coroutine、bit32、JSR-223、
   二进制块的装载与导出(`LoadState`、`DumpState`)、`ast`/`parser`(JavaCC 语法树)。
-- **包名**:`org.luaj.vm2` 改为 `com.dwinovo.lua.vm`。别的模组(例如 Figura)也带着 LuaJ,同名包在模组加载器的模块系统里会
+- **包名**:`org.luaj.vm2` 改为 `com.buddymc.lua.vm`。别的模组(例如 Figura)也带着 LuaJ,同名包在模组加载器的模块系统里会
   冲突;改了包名就是两份互不相干的类。第一次提交(`chore(lua): 引入上游 LuaJ master(daf3da9)的解释器源码原样`)只改了包名,
   之后的改动都在 git 历史里逐条可查。
 
@@ -35,10 +35,10 @@ debug、os、io 库的修复(这些库我们不带)、`b121b65151e4` 与 `661309
 
 ## 我们改了什么
 
-分界:**`com.dwinovo.lua.vm` 只是一份正确的 Lua 5.2 解释器**(上游加 5.2 一致性修复),外加几个中立的挂点,默认什么都不限;
-**装什么、限什么全是 `com.dwinovo.lua.LuaSandbox` 的策略**。别的宿主拿 `vm` 去用,得到的就是一份完整的(不带上面那几个库的)Lua。
+分界:**`com.buddymc.lua.vm` 只是一份正确的 Lua 5.2 解释器**(上游加 5.2 一致性修复),外加几个中立的挂点,默认什么都不限;
+**装什么、限什么全是 `com.buddymc.lua.LuaSandbox` 的策略**。别的宿主拿 `vm` 去用,得到的就是一份完整的(不带上面那几个库的)Lua。
 
-### 虚拟机(`com.dwinovo.lua.vm`)
+### 虚拟机(`com.buddymc.lua.vm`)
 
 | 文件 | 改动 | 为什么 |
 |---|---|---|
@@ -52,7 +52,7 @@ debug、os、io 库的修复(这些库我们不带)、`b121b65151e4` 与 `661309
 | `Allocation`(挂点) | 每次为字符串开新字节数组之前向当前线程挂着的计量器报账(`LuaString`、`Buffer`、`lib/StringLib`);没挂计量器不记 | 中立挂点:字符串操作是 Java 代码在干、不计指令,预算要它 |
 | `FixedKeysTable`(挂点) | 一种能定死几个键的表,`Globals` 就是它;默认什么都不定死 | 中立挂点:宿主要定死哪些名字由宿主定 |
 
-### 沙箱(`com.dwinovo.lua`)
+### 沙箱(`com.buddymc.lua`)
 
 | 文件 | 策略 | 为什么 |
 |---|---|---|
@@ -66,10 +66,10 @@ debug、os、io 库的修复(这些库我们不带)、`b121b65151e4` 与 `661309
 
 - **全局**:基本函数(不装上面那几个)、`string`、`table`、`math`,加上宿主登记的函数与 `print`。没有协程:LuaJ 的协程每个都起
   一个平台线程,脚本要并发以后再说。
-- **表的路径**:宿主函数登记在一条表的路径下(`function("numen.work", "dig", f)`),路径上每一段是一张表,外层装着里层,脚本里写全
-  路径 `numen.work.dig(…)`。
-- **宿主的名字定死**:宿主登记的全局函数、路径上的每一张表与表里的每个宿主函数换不掉也遮不住(`numen = {}`、`numen.move = {}`、
-  `function numen.move.go() end`、`rawset(numen.move, "go", f)` 都在那一行报错,话由 `Builder.redefined` 给);往宿主的表里加别的
+- **表的路径**:宿主函数登记在一条表的路径下(`function("buddy.work", "dig", f)`),路径上每一段是一张表,外层装着里层,脚本里写全
+  路径 `buddy.work.dig(…)`。
+- **宿主的名字定死**:宿主登记的全局函数、路径上的每一张表与表里的每个宿主函数换不掉也遮不住(`buddy = {}`、`buddy.move = {}`、
+  `function buddy.move.go() end`、`rawset(buddy.move, "go", f)` 都在那一行报错,话由 `Builder.redefined` 给);往宿主的表里加别的
   名字照常。
 - **字符串只读**:`string` 表与字符串元表是全 JVM 共用的一份只读表,改它报错。要字符串工具就写成局部函数。
 - **预算**(`LuaSandbox.Limits`,每段脚本一份):
@@ -98,14 +98,14 @@ debug、os、io 库的修复(这些库我们不带)、`b121b65151e4` 与 `661309
 
 ```java
 LuaSandbox sandbox = LuaSandbox.builder(new LuaSandbox.Limits(1_000_000, 10_000_000, 64 << 20, Duration.ofMinutes(20)))
-        .function("numen.work", "dig", args -> {     // 脚本里是 numen.work.dig(...)
+        .function("buddy.work", "dig", args -> {     // 脚本里是 buddy.work.dig(...)
             if (!dug(args.get(0))) {
                 // 脚本在调用处得到一个错误值:这张表,带沙箱的错误元表
                 throw new LuaSandbox.ScriptError(Map.of("kind", "out_of_reach", "message", "too far"));
             }
             return Map.of("dug", 4L);                // 交回脚本的值:null、布尔、数、字符串、列表、名字到值的表
         })
-        .errors(error -> "numen.work.dig: " + error.get("kind") + " — " + error.get("message"))  // 错误表写成字的样子
+        .errors(error -> "buddy.work.dig: " + error.get("kind") + " — " + error.get("message"))  // 错误表写成字的样子
         .show(value -> render(value))                // print 一张普通表时写成什么样子
         .print(line -> log.info(line))
         .build();
@@ -120,7 +120,7 @@ Object returned = outcome.value();                   // 跑完时 return 的第�
 - `LuaSandbox.check(name, code)`:只读不跑,读不通返回带行号的原话。
 - `LuaSandbox.currentLine()`:在宿主函数里问脚本是在哪一行调的它。
 - `LuaSandbox.KEYWORDS`、`STANDARD_GLOBALS`:登记的表名、函数名不能用它们(`move.goto` 是语法错:`goto` 是保留字),
-  登记时就拒;宿主自己定一条改名规则(Numen 加后缀 `_`)。
+  登记时就拒;宿主自己定一条改名规则(Buddy 加后缀 `_`)。
 
 ## 测试
 

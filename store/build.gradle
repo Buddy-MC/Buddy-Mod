@@ -1,4 +1,4 @@
-// numen-store:落盘的两种基础件,纯 JVM——零 Minecraft 依赖、零业务依赖,只用 Gson。
+// buddy-store:落盘的两种基础件,纯 JVM——零 Minecraft 依赖、零业务依赖,只用 Gson。
 // 只管"怎么可靠地存",不管存的是什么:
 //   · AppendLog:只追加的日志(首行带版本的头、每条记录有 id 与 parentId、按类型分、整份迁移);
 //   · JsonDoc:小文档(带版本号、读时迁移);
@@ -13,7 +13,7 @@ plugins {
 }
 
 // 版本号不在这里出现:全树锁步,唯一出处是 gradle.properties 的 version。
-group = 'com.dwinovo.numen'
+group = 'com.buddymc.buddy'
 
 // 可复现构建:同一份源码重复构建应得到同样的字节。
 tasks.withType(AbstractArchiveTask).configureEach {
@@ -22,7 +22,7 @@ tasks.withType(AbstractArchiveTask).configureEach {
 }
 
 base {
-    archivesName = 'numen-store'
+    archivesName = 'buddy-store'
 }
 
 java {
@@ -63,15 +63,15 @@ publishing {
         register('mavenJava', MavenPublication) {
             // 带 MC 版本后缀,理由同 ai/build.gradle:本模块零 MC 依赖,但各版本分支上的
             // 这份源码并不相同,不带后缀就是十三条分支抢同一个坐标、谁最后发谁赢。
-            artifactId = "numen-store-${minecraft_version}"
+            artifactId = "buddy-store-${minecraft_version}"
             from components.java
         }
     }
     repositories {
         maven {
-            name = 'localNumen'
+            name = 'localBuddy'
             // 发布目标的唯一出处是 gradle.properties 的 local_maven_url;
-            // CI 用 -Plocal_maven_url= 指到 checkout 出来的 numen-maven。
+            // CI 用 -Plocal_maven_url= 指到 checkout 出来的 buddy-maven。
             // 这里不写兜底默认值:属性缺了就当场报错,好过静默发到别处。
             url = rootProject.uri(providers.gradleProperty('local_maven_url').get())
         }

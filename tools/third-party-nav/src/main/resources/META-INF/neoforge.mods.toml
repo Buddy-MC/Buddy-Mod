@@ -6,7 +6,7 @@ license = "MIT"
 modId = "mynav"
 version = "1.0"
 displayName = "My Nav"
-description = '''A minimal third-party pathfinder written against the published Numen API only.'''
+description = '''A minimal third-party pathfinder written against the published Buddy API only.'''
 
 [[dependencies.mynav]]
 modId = "neoforge"
@@ -23,7 +23,7 @@ ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.mynav]]
-modId = "numen_api"
+modId = "buddy_api"
 type = "required"
 versionRange = "[0,)"
 ordering = "AFTER"

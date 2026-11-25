@@ -1,0 +1,100 @@
+package com.buddymc.buddy.api.client.command;
+
+import com.buddymc.buddy.api.mind.LibraryDesk;
+import net.minecraft.client.resources.language.I18n;
+import com.buddymc.buddy.api.data.ModLanguageData.Keys;
+import com.buddymc.buddy.api.owner.Libraries;
+import com.buddymc.buddy.api.client.agent.BuddyRoster;
+import com.buddymc.buddy.api.client.agent.CompanionView;
+import com.buddymc.buddy.api.client.agent.ClientCompanions;
+import com.buddymc.buddy.api.client.agent.ClientLibraries;
+import com.buddymc.buddy.api.client.ui.widget.SelectPanel;
+
+import com.google.gson.JsonObject;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * {@code /skills} —— 技能面板:一行一个,回车开关可见性。
+ *
+ * <p>与设置页的技能管理<b>同源</b>:两边读的都是这台电脑上的技能表(库协议 {@code skill})。
+ * 没有第二份状态,也就没有要对齐的东西。
+ *
+ * <p>对着一只分享来的同伴时,列的是她用得了的技能——她创建者的那一份({@link ClientLibraries#skillsOf}),只看不能拨:
+ * 她的技能由创建者管理、在他的电脑上,这里看不到,面板只说这一件事。
+ */
+final class SkillsCommand implements PopupCommand {
+
+    @Override
+    public String name() {
+        return "skills";
+    }
+
+    @Override
+    public String description() {
+        return I18n.get(Keys.CMD_SKILLS);
+    }
+
+    @Override
+    public com.buddymc.buddy.api.client.ui.widget.Popup popup(CompanionView loop) {
+        BuddyRoster.Entry her = loop == null ? null : BuddyRoster.instance().entry(loop.entityUuid());
+        return new SelectPanel(her != null && her.sharedWith(ClientCompanions.viewer())
+                ? new CreatorsSkillsPage(her) : new SkillsPage());
+    }
+
+    /** 分享来的她:技能在创建者的电脑上,这里列不出来,只说明这一点(不能写成"没有技能")。 */
+    private record CreatorsSkillsPage(BuddyRoster.Entry her) implements SelectPanel.Page {
+
+        @Override
+        public String title() {
+            return I18n.get(Keys.CMD_SKILLS_BY_CREATOR, her.creator().shown());
+        }
+
+        @Override
+        public List<SelectPanel.Row> rows() {
+            return List.of(new SelectPanel.Row(I18n.get(Keys.CMD_SKILLS_ELSEWHERE, her.creator().shown()), "", null));
+        }
+
+        @Override
+        public boolean activate(int index) {
+            return false;   // 她的技能由创建者管理,这里拨不动
+        }
+    }
+
+    /** 面板内容。每次 {@link #rows} 都现问库——设置页那边改了,这边下一帧就对。 */
+    private static final class SkillsPage implements SelectPanel.Page {
+
+        @Override
+        public String title() {
+            return I18n.get(Keys.CMD_SKILLS_TITLE);
+        }
+
+        @Override
+        public List<SelectPanel.Row> rows() {
+            List<SelectPanel.Row> out = new ArrayList<>();
+            for (ClientLibraries.Skill skill : ClientLibraries.skills()) {
+                String desc = skill.description() == null || skill.description().isBlank()
+                        ? "" : skill.description();
+                out.add(new SelectPanel.Row(skill.name(), desc, skill.enabled()));
+            }
+            if (out.isEmpty()) {
+                out.add(new SelectPanel.Row(I18n.get(Keys.CMD_SKILLS_EMPTY), I18n.get(Keys.CMD_SKILLS_EMPTY_HINT), null));
+            }
+            return out;
+        }
+
+        @Override
+        public boolean activate(int index) {
+            List<ClientLibraries.Skill> all = ClientLibraries.skills();
+            if (index < 0 || index >= all.size()) {
+                return false;   // 空库时那条占位行:按了也没有东西可开关
+            }
+            ClientLibraries.Skill skill = all.get(index);
+            JsonObject body = new JsonObject();
+            body.addProperty("id", skill.base().id());
+            ClientCompanions.library().request(LibraryDesk.SKILL, skill.enabled() ? Libraries.DISABLE : Libraries.ENABLE, body);
+            return true;
+        }
+    }
+}

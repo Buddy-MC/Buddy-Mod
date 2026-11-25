@@ -1,7 +1,7 @@
 package com.example.nav;
 
-import com.dwinovo.numen.api.sdk.ServerCall;
-import com.dwinovo.numen.api.task.TaskRecord;
+import com.buddymc.buddy.api.sdk.ServerCall;
+import com.buddymc.buddy.api.task.TaskRecord;
 
 import net.minecraft.core.BlockPos;
 

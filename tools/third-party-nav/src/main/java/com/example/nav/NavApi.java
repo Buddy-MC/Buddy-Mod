@@ -1,11 +1,11 @@
 package com.example.nav;
 
-import com.dwinovo.numen.api.sdk.Doc;
-import com.dwinovo.numen.api.sdk.Example;
-import com.dwinovo.numen.api.sdk.Fn;
-import com.dwinovo.numen.api.sdk.Job;
-import com.dwinovo.numen.api.sdk.Note;
-import com.dwinovo.numen.api.sdk.ServerCall;
+import com.buddymc.buddy.api.sdk.Doc;
+import com.buddymc.buddy.api.sdk.Example;
+import com.buddymc.buddy.api.sdk.Fn;
+import com.buddymc.buddy.api.sdk.Job;
+import com.buddymc.buddy.api.sdk.Note;
+import com.buddymc.buddy.api.sdk.ServerCall;
 
 import net.minecraft.core.BlockPos;
 

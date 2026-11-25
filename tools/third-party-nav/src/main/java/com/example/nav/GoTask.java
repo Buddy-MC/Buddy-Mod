@@ -1,13 +1,13 @@
 package com.example.nav;
 
-import com.dwinovo.numen.script.ErrorKind;
-import com.dwinovo.numen.api.entity.Controls;
-import com.dwinovo.numen.api.entity.Mouse;
-import com.dwinovo.numen.api.entity.NumenPlayer;
-import com.dwinovo.numen.api.permission.Verdict;
-import com.dwinovo.numen.api.task.Task;
-import com.dwinovo.numen.api.task.TaskResult;
-import com.dwinovo.numen.api.task.TaskState;
+import com.buddymc.buddy.script.ErrorKind;
+import com.buddymc.buddy.api.entity.Controls;
+import com.buddymc.buddy.api.entity.Mouse;
+import com.buddymc.buddy.api.entity.BuddyPlayer;
+import com.buddymc.buddy.api.permission.Verdict;
+import com.buddymc.buddy.api.task.Task;
+import com.buddymc.buddy.api.task.TaskResult;
+import com.buddymc.buddy.api.task.TaskState;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -44,7 +44,7 @@ final class GoTask implements Task {
     }
 
     @Override
-    public TaskState tick(NumenPlayer her) {
+    public TaskState tick(BuddyPlayer her) {
         Vec3 goal = Vec3.atBottomCenterOf(record.target);
         double dx = goal.x - her.getX();
         double dz = goal.z - her.getZ();
@@ -74,7 +74,7 @@ final class GoTask implements Task {
     }
 
     /** 正前方挡路的整块方块:脚那一格先,再是头那一格;没有为 null。 */
-    private static BlockPos blockingAhead(NumenPlayer her, Direction toward) {
+    private static BlockPos blockingAhead(BuddyPlayer her, Direction toward) {
         BlockPos feet = her.blockPosition().relative(toward);
         for (BlockPos cell : new BlockPos[] {feet, feet.above()}) {
             if (!her.level().getBlockState(cell).getCollisionShape(her.level(), cell).isEmpty()) {
@@ -85,7 +85,7 @@ final class GoTask implements Task {
     }
 
     /** 站住,朝它转过去,指名这一格按住左键(够得着就挖得动);碎了就接着走。 */
-    private TaskState dig(NumenPlayer her, BlockPos cell) {
+    private TaskState dig(BuddyPlayer her, BlockPos cell) {
         her.controls().stop();
         her.look().at(Vec3.atCenterOf(cell));
         if (her.mouse().dig(cell) instanceof Mouse.Strike.Refused refused) {
@@ -99,7 +99,7 @@ final class GoTask implements Task {
     }
 
     @Override
-    public void stop(NumenPlayer her, StopReason why) {
+    public void stop(BuddyPlayer her, StopReason why) {
         // 被顶掉、被换掉,身体上的键与挖掘进度都由大脑统一松开,这里不必松
     }
 

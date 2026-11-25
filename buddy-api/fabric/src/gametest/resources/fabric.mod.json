@@ -1,0 +1,23 @@
+{
+    "schemaVersion": 1,
+    "id": "buddy_api_gametest",
+    "version": "0",
+    "name": "Buddy API GameTest",
+    "description": "Development-only: registers the GameTest suites with Fabric's GameTest API. Never part of the release jar.",
+    "environment": "*",
+    "mixins": [
+        "buddy_api_gametest.mixins.json"
+    ],
+    "entrypoints": {
+        "main": [
+            "com.buddymc.buddy.api.gametest.FabricMockConnection"
+        ],
+        "fabric-gametest": [
+            "com.buddymc.buddy.api.gametest.GameTestSuites"
+        ]
+    },
+    "depends": {
+        "buddy_api": "*",
+        "fabric-gametest-api-v1": "*"
+    }
+}

@@ -1,0 +1,25 @@
+Buddy
+=====
+
+Buddy is a fork of Numen (言出法随) by Dwinovo:
+  Upstream: https://github.com/Dwinovo/minecraft-numen
+  License:  LGPL-3.0-only (see LICENSE and licenses/GPL-3.0.txt)
+
+Copyright (c) 2026 Dwinovo and the Numen contributors — original code.
+Copyright (c) 2026 Buddy-MC — Buddy modifications.
+
+Buddy's source code is distributed under LGPL-3.0-only. The complete
+corresponding source is this repository:
+  https://github.com/Buddy-MC/Buddy
+
+The original project's art assets are All Rights Reserved and are NOT included
+in this fork. All art in this repository is original placeholder art created for
+Buddy, or third-party art under its own license (see licenses/). The names
+"Numen" and "言出法随", and the original project's branding, are reserved by
+their owner; Buddy does not use them as product names or branding.
+
+Buddy is an independent fork and is not affiliated with or endorsed by the Numen
+project or Dwinovo.
+
+Third-party components and their licenses are listed in
+licenses/THIRD-PARTY.txt and licenses/third-party/.
