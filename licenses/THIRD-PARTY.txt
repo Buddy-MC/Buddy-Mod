@@ -1,0 +1,28 @@
+Numen — third-party libraries of the `mcp` module
+=================================================
+
+The `mcp` module implements the MCP server and client itself. Its OAuth client
+(used when Numen connects to an MCP server that requires a login) is built on the
+Nimbus libraries below: oauth2-oidc-sdk, nimbus-jose-jwt, content-type, lang-tag,
+json-smart, accessors-smart and jcip-annotations. They are merged into the Numen API
+jars on every platform, with the packages `com.nimbusds`, `net.minidev` and `net.jcip`
+relocated under `com.dwinovo.numen.mcp.shaded`, so that they cannot clash with other
+copies of these libraries: Minecraft 1.21.4 to 1.21.10 ship older ones (through msal4j),
+and other mods or Paper plugins may ship their own. The code is otherwise unchanged.
+The texts below travel in every Numen API jar under `META-INF/third-party/` (this file
+and the `third-party/` folder of `licenses/`).
+
+License texts (in `licenses/third-party/`):
+  Apache-2.0.txt                    Apache License 2.0, full text
+
+None of these libraries ships a NOTICE file in its jar.
+
+Library                                                       Version   License       NOTICE
+-----------------------------------------------------------   -------   -----------   ------------------------------
+com.nimbusds:oauth2-oidc-sdk                                  11.38.2   Apache-2.0    -
+com.nimbusds:nimbus-jose-jwt                                  10.9.1    Apache-2.0    -
+com.nimbusds:content-type                                     2.3       Apache-2.0    -
+com.nimbusds:lang-tag                                         1.7       Apache-2.0    -
+net.minidev:json-smart                                        2.6.0     Apache-2.0    -
+net.minidev:accessors-smart                                   2.6.0     Apache-2.0    -
+com.github.stephenc.jcip:jcip-annotations                     1.0-1     Apache-2.0    -
