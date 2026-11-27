@@ -284,7 +284,8 @@ public final class MspTasks {
 
     private void publish(Task task, String state) {
         JsonObject o = json(task, state);
-        publisher.publish("buddy.task", o);
+        // started is lifecycle noise; terminal/stalled states must wake the brain or it waits forever.
+        publisher.publish("started".equals(state) ? "buddy.task" : "buddy.task.result", o);
     }
 
     private JsonObject json(Task task, String state) {

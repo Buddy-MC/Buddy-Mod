@@ -110,7 +110,8 @@ public final class MspMode {
             JsonObject manifest = MspManifest.toJson(tools.specs(), List.of(
                     new MspManifest.SignalSpec("buddy.event", "Every inbox entry as it arrives."),
                     new MspManifest.SignalSpec("buddy.inbox", "A rendered inbox batch after a push."),
-                    new MspManifest.SignalSpec("buddy.task", "Task lifecycle: started/done/failed/cancelled/stalled."),
+                    new MspManifest.SignalSpec("buddy.task", "Task lifecycle: started."),
+                    new MspManifest.SignalSpec("buddy.task.result", "Terminal task result: done/failed/cancelled/stalled."),
                     new MspManifest.SignalSpec("buddy.task.progress", "Heartbeat and optional runtime state while a task runs."),
                     new MspManifest.SignalSpec("buddy.consent", "A consent request the owner must answer in game."),
                     new MspManifest.SignalSpec("buddy.consent_cleared", "A consent request went away."),
