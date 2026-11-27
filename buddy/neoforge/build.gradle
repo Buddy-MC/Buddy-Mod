@@ -136,6 +136,17 @@ tasks.matching { it.name == 'runGameTestServer' }.configureEach {
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
+// 方块标签来自数据生成,已随仓库入库(见 .gitignore)。缺了保护标签会静默变空;
+// 与其带着坏包上线,不如让构建当场失败。
+tasks.named('processResources') {
+    doFirst {
+        def tags = file('src/generated/resources/data/buddy/tags/item')
+        if (!tags.isDirectory() || !tags.listFiles()?.any { it.name.endsWith('.json') }) {
+            throw new GradleException("missing ${tags}: run ./gradlew :buddy:neoforge:runData")
+        }
+    }
+}
+
 // Implement mcgradleconventions loader attribute
 def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
 ['apiElements', 'runtimeElements', 'sourcesElements', 'javadocElements'].each { variant ->

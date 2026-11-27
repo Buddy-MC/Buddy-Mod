@@ -28,8 +28,12 @@ runs
 logs
 .vfox
 
-# datagen output — regenerated via ./gradlew :fabric:runDatagen + :neoforge:runData
+# datagen output — regenerated via ./gradlew :fabric:runDatagen + :neoforge:runData.
+# 生成资源(语言文件)入库:只跑 :buddy:neoforge:jar 的普通构建也不能发出没有翻译的包。
+# 只有增量缓存留在外面。
 **/generated/
+!**/src/generated/
+**/src/generated/resources/.cache/
 
 # Claude local tooling (skills, settings, etc.) — not mod source
 .claude/

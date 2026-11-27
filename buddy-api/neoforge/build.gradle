@@ -79,6 +79,19 @@ neoForge {
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
+// 语言文件来自数据生成,已随仓库入库(见 .gitignore)。少了它发行 jar 进游戏全是 buddy.* 翻译键;
+// 与其等玩家发现,不如让构建当场失败。
+tasks.named('processResources') {
+    doFirst {
+        ['en_us.json', 'zh_cn.json'].each { name ->
+            def lang = file("src/generated/resources/assets/buddy_api/lang/${name}")
+            if (!lang.isFile()) {
+                throw new GradleException("missing ${lang}: run ./gradlew :buddy-api:neoforge:runData")
+            }
+        }
+    }
+}
+
 // Implement mcgradleconventions loader attribute
 def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
 ['apiElements', 'runtimeElements', 'sourcesElements', 'javadocElements'].each { variant ->

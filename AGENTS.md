@@ -24,8 +24,11 @@ Read `ATTRIBUTION.md` and keep the LGPL notices intact.
 
 ```bash
 export JAVA_HOME="C:/Users/asus/dev/jdk-21.0.12.1+1"
+# 语言文件与方块标签是数据生成的产物,已随仓库入库(src/generated),普通打包不需要先跑;
+# 只有改了 ModLanguageData 的文案或标签表之后才重跑,否则包里会是旧文案。
+./gradlew --no-daemon :buddy-api:neoforge:runData :buddy:neoforge:runData
 ./gradlew --no-daemon :buddy:neoforge:jar
 ```
 
-Install only `buddy/neoforge/build/libs/buddy-neoforge-1.21.1-*.jar`; Numen API
+Install only `buddy/neoforge/build/libs/buddy-neoforge-1.21.1-*.jar`; Buddy API
 is bundled via JarJar.
