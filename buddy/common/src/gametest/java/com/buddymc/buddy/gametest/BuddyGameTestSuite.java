@@ -41,6 +41,7 @@ public class BuddyGameTestSuite extends CompanionGameTestSuite {
                 FloatGameTests.class,
                 GearGameTests.class,
                 HearingGameTests.class,
+                IdleGameTests.class,
                 InteractGameTests.class,
                 ItemComponentsGameTests.class,
                 InventoryGameTests.class,

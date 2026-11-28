@@ -8,6 +8,7 @@ import com.buddymc.buddy.api.entity.Stacks;
 import com.buddymc.buddy.task.MouseButton;
 import com.buddymc.buddy.tools.BlockActionOps;
 import com.buddymc.buddy.tools.Clicks;
+import com.buddymc.buddy.tools.Poured;
 import com.buddymc.buddy.tools.SleepOps;
 import com.buddymc.buddy.api.sdk.Call;
 import com.buddymc.buddy.api.sdk.CellOrEntity;
@@ -60,8 +61,9 @@ public final class UseApi {
     private UseApi() {}
 
     public static void install(BuddyApi buddy) {
-        buddy.api("use", "Clicking the world like a player: right-click a block or an entity, use what you hold, hit "
-                + "something once, get into bed, step off what you ride.", UseApi.class);
+        buddy.api("use", "Clicking the world like a player: right-click a block or an entity, use what you hold, "
+                + "pour a bucket into an exact cell, hit something once, get into bed, step off what you ride.",
+                UseApi.class);
     }
 
     /** 右键一格。 */
@@ -86,6 +88,9 @@ public final class UseApi {
             + "groups named after a block. buddy.scan.block reads what a block holds.")
     @Note("If the clicked block doesn't take a right click, the held item acts on its own, exactly like a real "
             + "right-click: clicking water with a bucket scoops it, with a boat places it.")
+    @Note("A full bucket does NOT pour into the cell you name: it follows your own line of sight and empties in front "
+            + "of the first block that line hits, so the fluid can land one layer up or beside. To put water or lava "
+            + "into a known cell, use `buddy.use.fluid`.")
     @Note("With sneak = true and something in hand, a right click skips what the clicked block itself does: a block "
             + "goes onto a chest instead of opening it.")
     @Note("Out of working reach (~4.5 blocks) of the cell, it first walks to where your hand reaches it, then clicks; "
@@ -186,6 +191,37 @@ public final class UseApi {
                 ? call.sync(BlockActionOps.interactAt(call, MouseButton.LEFT, target.cell(), 0, null, false))
                 : call.sync(BlockActionOps.interactEntity(call, MouseButton.LEFT, present(call, target.entity()), 0, null,
                         false, null));
+    }
+
+    /** 倒一桶:液体该到的那一格。 */
+    public record Pour(@Doc("The cell the fluid should end up in.") BlockPos cell,
+                       @Doc("The full bucket to empty, e.g. minecraft:water_bucket or minecraft:lava_bucket; omitted "
+                               + "= the bucket in hand.") @Omitted("the bucket in hand") Optional<StackRef> item) {}
+
+    /**
+     * 把一桶水或岩浆<b>精确</b>倒进点名的这一格。
+     *
+     * <p>桶在服务端自己沿视线打一条线,倒在那条线第一个碰上的方块面朝前的那一格——{@code buddy.use.block} 用桶时点名的格子
+     * 只决定她朝哪边看,水于是会落到上一层或旁边。这件活反过来:先找一个邻面,让视线正对它,验过物品自己那条线确实落在这个面上,
+     * 再按;落点因此是点名的这一格。没有这样的面就不按,并说清挡住的是哪一块、水本来会落到哪。
+     */
+    @Fn("Pour a bucket of water or lava exactly into this cell: the fluid lands in the named cell, not wherever your "
+            + "line of sight happens to hit.")
+    @Example("buddy.use.fluid({x = 349, y = 118, z = -537}, {item = \"minecraft:water_bucket\"})")
+    @Example("buddy.use.fluid({x = 349, y = 118, z = -537})")
+    @Note("Use this whenever the cell matters: filling a well, a trench or a pool at a known depth, or waterlogging a "
+            + "block. `buddy.use.block` with a bucket is a bare right click at a point: the bucket ignores that cell "
+            + "and pours in front of the first block its own sight line hits, so water can land one layer up or beside.")
+    @Note("The cell must be air, replaceable by that fluid, or (for water) a waterloggable block. The bucket is taken "
+            + "from your inventory and emptied the way a player's is; creative keeps it. It walks into reach of the "
+            + "cell first. If no face of a neighbouring block or of the cell itself can pour into it (a rim or a roof "
+            + "in the way), it clicks nothing and fails, naming the block in the way and where the water would have "
+            + "landed — move to where the cell is visible, or dig that block first.")
+    @Note("The result says which block is in the cell after the pour and whether the fluid is a source there "
+            + "(waterlogged counts). A pour can be accepted and still not stay: `placed` is the honest one.")
+    @SeeAlso({"buddy.use.block", "buddy.scan.block", "buddy.inv.items"})
+    public static Pending<Poured> fluid(ServerCall call, Pour args) {
+        return call.sync(BlockActionOps.pourFluid(call, args.cell(), carried(call, args.item())));
     }
 
     /** 点名的那只此刻得在附近:不在当场失败,不先受理再失败。 */

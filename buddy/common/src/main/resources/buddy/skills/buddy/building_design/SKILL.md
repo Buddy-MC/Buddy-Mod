@@ -11,6 +11,15 @@ Design in Minecraft competition (GDMC), look at four things: whether a building 
 composed. The sections below are the knowledge behind each. The style files under `references/` describe one
 architectural style each; `references/decoration.md` collects finishing touches.
 
+## Worked composition traces
+
+Before building, read one example that matches the site/style; each is a trace of part choices, port/adapter
+matches, rejected alternatives and the checks:
+
+- `references/examples/snowy-cottage-9x7.md` — snowy plains 9×7, stone plinth, steep gable, chimney collar.
+- `references/examples/plains-farmhouse-l-2f.md` — L-shaped two-storey farmhouse, floor bands, porch, roof valley.
+- `references/examples/counterexample-window-bay-mismatch.md` — window/bay mismatch, wide-hall roof, chimney/porch seams.
+
 ## Site and terrain
 
 - **Ground is rarely flat.** On a slope a building either stands on a foundation reaching down to the lowest ground or

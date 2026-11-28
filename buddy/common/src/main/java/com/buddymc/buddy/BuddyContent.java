@@ -17,6 +17,8 @@ import com.buddymc.buddy.task.combat.AttackCompanionTask;
 import com.buddymc.buddy.task.combat.AttackTaskRecord;
 import com.buddymc.buddy.task.interact.InteractAtCompanionTask;
 import com.buddymc.buddy.task.interact.InteractAtTaskRecord;
+import com.buddymc.buddy.task.interact.PourFluidCompanionTask;
+import com.buddymc.buddy.task.interact.PourFluidTaskRecord;
 import com.buddymc.buddy.task.interact.InteractEntityCompanionTask;
 import com.buddymc.buddy.task.interact.InteractEntityTaskRecord;
 import com.buddymc.buddy.task.locate.LocateBiomeCompanionTask;
@@ -207,6 +209,7 @@ public final class BuddyContent {
         TaskFactory.register(FishTaskRecord.class, (p, r) -> new FishCompanionTask(p, r));
         TaskFactory.register(BuildTaskRecord.class, (p, r) -> new BuildCompanionTask(p, r));
         TaskFactory.register(InteractAtTaskRecord.class, (p, r) -> new InteractAtCompanionTask(p, r));
+        TaskFactory.register(PourFluidTaskRecord.class, (p, r) -> new PourFluidCompanionTask(p, r));
         com.buddymc.buddy.task.station.StationCompanionTask.register();
         TaskFactory.register(InteractEntityTaskRecord.class, (p, r) -> new InteractEntityCompanionTask(p, r));
         TaskFactory.register(LocateStructureTaskRecord.class, (p, r) -> new LocateStructureCompanionTask(p, r));

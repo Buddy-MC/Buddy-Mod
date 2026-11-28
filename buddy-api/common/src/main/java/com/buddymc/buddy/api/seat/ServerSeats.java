@@ -103,6 +103,14 @@ public final class ServerSeats {
         return WORLD.state(companion);
     }
 
+    /**
+     * 她的话经服务端同一个出口说出来(主线程):程序里的 {@code buddy.talk.say} 用它,和 MSP 的 {@code buddy_say}、
+     * 座位上的回话走同一处,客户端从不碰聊天。任意线程可调,话在主线程上说出。
+     */
+    public static void say(UUID companion, String text, com.buddymc.buddy.api.talk.Spoken spoken) {
+        WORLD.main().execute(() -> WORLD.say(companion, text, spoken));
+    }
+
     /** 世界上没有哪一个身体发出、却要告诉她的一件事(别的成员离开了会话……):盖上此刻的时刻,送进她的座位。 */
     public static void tell(UUID companion, String type, String text) {
         SEATS.publish(companion, BuddyEvents.entry(WORLD.dayTime(), type, null, text, System.currentTimeMillis(), false));

@@ -87,6 +87,12 @@ public class CommonClass {
             buddy.api("permission", "What your owner lets you do to the world: read it, tighten it yourself, ask "
                     + "your owner to loosen it.", com.buddymc.buddy.api.permission.PermissionApi.class);
             buddy.api("task", "The background task and your pending timers.", com.buddymc.buddy.api.task.TaskApi.class);
+            buddy.api("talk", "Speaking from inside a program: short progress lines that ride along with the "
+                    + "action instead of costing another turn.", com.buddymc.buddy.api.talk.TalkApi.class);
+            // 第 4 层空闲姿态：没活时站着摇头/四处看，偶尔摆手。纯服务端 tick，不调 LLM/MSP；
+            // 节奏/开关见 config/buddy/server/idle.json。
+            com.buddymc.buddy.api.task.IdlePoses.register(100,
+                    com.buddymc.buddy.api.task.idle.IdleLookPose::new);
             buddy.api(com.buddymc.buddy.api.script.ModuleApi.GROUP, "Modules — functions written in "
                     + com.buddymc.buddy.script.ScriptEngine.IN_USE.language() + " that programs use by name, kept "
                     + "as files (buddy/work.lua is buddy.work): the built-in ones, your own, "

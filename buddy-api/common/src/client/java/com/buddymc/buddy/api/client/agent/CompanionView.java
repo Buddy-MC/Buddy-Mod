@@ -105,6 +105,16 @@ public final class CompanionView {
                 state.compactProgress(), state.activity());
     }
 
+    /** 外部大脑（MSP）接管中的头顶气泡正文全文；空串 = 没接管。 */
+    public String externalBubble() {
+        return host.externalBubble();
+    }
+
+    /** 外部大脑此刻在不在思考：头顶状态行据此画「正在思考」。 */
+    public boolean externalThinking() {
+        return host.externalThinking();
+    }
+
     /** 在飞的回复已长出的正文(空串 = 没有):对话面板打字机的数据源。 */
     public String livePartial() {
         return partial.toString();

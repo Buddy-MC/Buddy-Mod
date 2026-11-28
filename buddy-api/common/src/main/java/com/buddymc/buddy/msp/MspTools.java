@@ -44,6 +44,13 @@ final class MspTools {
         out.add(tool("buddy_say", "Make a buddy speak in game. Requires a claim.",
                 schema(objectOf("companion", "string", "Buddy id or name.", "text", "string", "What to say."),
                         List.of("companion", "text"))));
+        out.add(tool("buddy_bubble", "Set the companion's head-bubble body text (client-side; no chat, no voice). "
+                        + "Empty clears it.",
+                schema(objectOf("companion", "string", "Buddy id or name.", "text", "string", "Full text to show."),
+                        List.of("companion"))));
+        out.add(tool("buddy_think", "Set the companion's head-bubble thinking status.",
+                schema(objectOf("companion", "string", "Buddy id or name.", "thinking", "boolean", "Thinking or not."),
+                        List.of("companion", "thinking"))));
         out.add(tool("buddy_create", "Summon a new buddy by name.",
                 schema(objectOf("name", "string", "3-16 letters, digits or underscore."), List.of("name"))));
         out.add(tool("buddy_delete", "Dismiss a buddy permanently. Requires a claim.",
@@ -95,6 +102,19 @@ final class MspTools {
                 UUID c = requireClaim(conn, resolve(required(args, "companion")));
                 JsonObject o = new JsonObject();
                 o.addProperty("ok", Boolean.TRUE.equals(await(hands.say(c, required(args, "text")), 10)));
+                yield o;
+            }
+            case "buddy_bubble" -> {
+                UUID c = requireClaim(conn, resolve(required(args, "companion")));
+                JsonObject o = new JsonObject();
+                o.addProperty("ok", Boolean.TRUE.equals(await(hands.bubble(c, optStr(args, "text")), 10)));
+                yield o;
+            }
+            case "buddy_think" -> {
+                UUID c = requireClaim(conn, resolve(required(args, "companion")));
+                boolean thinking = args.has("thinking") && args.get("thinking").getAsBoolean();
+                JsonObject o = new JsonObject();
+                o.addProperty("ok", Boolean.TRUE.equals(await(hands.think(c, thinking), 10)));
                 yield o;
             }
             case "buddy_create" -> {

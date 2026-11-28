@@ -66,6 +66,19 @@ public interface ExternalHands {
     CompletableFuture<Boolean> say(UUID companion, String text);
 
     /**
+     * 只改她头顶气泡的正文(不进聊天、不出声):外部大脑把思考或回复的全文放在这里。
+     * 空串交还给内置的那条线。
+     */
+    default CompletableFuture<Boolean> bubble(UUID companion, String text) {
+        return CompletableFuture.completedFuture(false);
+    }
+
+    /** 头顶气泡的「正在思考」状态:外部大脑开一轮时置 true,收尾置 false。 */
+    default CompletableFuture<Boolean> think(UUID companion, boolean thinking) {
+        return CompletableFuture.completedFuture(false);
+    }
+
+    /**
      * 渠道上主人的话:渠道来访开始(她的回话与征询回到 {@code channel}),话和面板里主人的话同一个入口。
      * 送不进去(她的大脑不在这台电脑上……)是 false,来访随之作废。
      */

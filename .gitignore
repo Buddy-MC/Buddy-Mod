@@ -44,3 +44,6 @@ logs
 
 **/.env
 !**/.env.example
+
+# local build/compile logs
+*.log

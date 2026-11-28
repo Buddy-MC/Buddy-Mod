@@ -3,6 +3,7 @@ package com.buddymc.buddy.api.task;
 import com.buddymc.buddy.api.entity.BuddyPlayer;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
 
@@ -72,7 +73,11 @@ final class CompanionBrain {
         this.reflexes = List.copyOf(BrainChains.build());
         // 说话时看着主人排在当前任务<b>之下</b>——她挖着矿跟你说话不回头,
         // 这是旧调度里就有的关系(它的出价本来就低于 LLM 基准价),不是新决定。
-        this.idlePoses = List.of(new com.buddymc.buddy.api.task.chain.SpeakingLookChain());
+        // 说话看人固定第一;内容包注册的空闲姿态排在它后面。
+        List<Task> poses = new ArrayList<>();
+        poses.add(new com.buddymc.buddy.api.task.chain.SpeakingLookChain());
+        poses.addAll(IdlePoses.build());
+        this.idlePoses = List.copyOf(poses);
     }
 
     /**

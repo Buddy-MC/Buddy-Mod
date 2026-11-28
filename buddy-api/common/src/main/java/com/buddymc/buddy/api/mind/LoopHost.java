@@ -146,6 +146,10 @@ public final class LoopHost implements ClientContext {
     private final JsonDoc bindingDoc;
     private final OwnerSchedules schedules;
     private final Clock clock = new Clock();
+    /** 外部大脑（MSP）接管头顶气泡正文的全文；空串 = 不接管。 */
+    private volatile String externalBubbleText = "";
+    /** 外部大脑此刻在思考：头顶状态行画「正在思考」。 */
+    private volatile boolean externalThinking;
 
     /** 她的绑定,落盘在 {@code binding.json}:档案、人设、声线各是谁绑的哪一条。 */
     private Bindings bindings = Bindings.NONE;
@@ -668,6 +672,26 @@ public final class LoopHost implements ClientContext {
     /** 外接大脑替她说话:和内脑的一条回复同一个出口,见 {@link AgentLoop#said}。 */
     public void externalSay(String text) {
         loop.said(new AssistantTurn(text, List.of(), null));
+    }
+
+    /** 外部大脑把头顶气泡的正文改成这一份全文；空串交还给内置的那条线。 */
+    public void externalBubble(String text) {
+        externalBubbleText = text == null ? "" : text;
+    }
+
+    /** 外部大脑接管中的气泡正文；空串 = 没接管。 */
+    public String externalBubble() {
+        return externalBubbleText;
+    }
+
+    /** 外部大脑在不在思考：头顶状态行据此画「正在思考」。 */
+    public void externalThinking(boolean thinking) {
+        this.externalThinking = thinking;
+    }
+
+    /** 外部大脑此刻在不在思考。 */
+    public boolean externalThinking() {
+        return externalThinking;
     }
 
     /** 切断后程序交出的回执:这一批已经作废,她仍必须知道切断前做了什么,所以作为一条事件进收件箱。 */

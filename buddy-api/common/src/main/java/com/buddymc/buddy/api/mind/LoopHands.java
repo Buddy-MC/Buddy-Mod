@@ -191,6 +191,30 @@ public final class LoopHands implements ExternalHands {
     }
 
     @Override
+    public CompletableFuture<Boolean> bubble(UUID companion, String text) {
+        return onMain(() -> {
+            LoopHost host = brains.get(companion);
+            if (host == null) {
+                return false;
+            }
+            host.externalBubble(text == null ? "" : text);
+            return true;
+        });
+    }
+
+    @Override
+    public CompletableFuture<Boolean> think(UUID companion, boolean thinking) {
+        return onMain(() -> {
+            LoopHost host = brains.get(companion);
+            if (host == null) {
+                return false;
+            }
+            host.externalThinking(thinking);
+            return true;
+        });
+    }
+
+    @Override
     public CompletableFuture<Boolean> hear(UUID companion, String text, McpChannels.Channel channel) {
         return onMain(() -> {
             LoopHost host = brains.get(companion);

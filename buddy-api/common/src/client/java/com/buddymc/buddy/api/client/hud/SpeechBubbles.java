@@ -48,8 +48,10 @@ public final class SpeechBubbles {
      * @param asking   她挂着一条征询在等主人点头——画「等你点头」,压过下面两种
      * @param activity 正在执行的工具名;null = 没有工具在跑
      * @param waiting  在等模型回复(且没有工具在跑)——画「正在思考中」
+     * @param fullText 正文是外部大脑写进来的全文:气泡不截断(普通发言仍是预览,全文在聊天栏)
      */
-    public record View(String text, float textIn, float textOut, boolean asking, String activity, boolean waiting) {
+    public record View(String text, float textIn, float textOut, boolean asking, String activity, boolean waiting,
+                       boolean fullText) {
         public boolean hasText() {
             return text != null && !text.isEmpty();
         }
@@ -106,6 +108,7 @@ public final class SpeechBubbles {
         // 第一条线:正文(到点自己消失,与在不在忙无关)
         String text = null;
         float textIn = 0f, textOut = 0f;
+        boolean full = false;
         Said said = SAID.get(entityUuid);
         if (said != null) {
             long now = System.currentTimeMillis();
@@ -127,12 +130,20 @@ public final class SpeechBubbles {
         if (loop != null) {
             var status = loop.status();
             activity = status.activity() == null ? null : ActivityWords.text(status.activity());
-            waiting = activity == null && status.busy();
+            waiting = activity == null && (status.busy() || loop.externalThinking());
+            // 外部大脑接管正文时给全文,不按字数过期;它自己会清。
+            String external = loop.externalBubble();
+            if (external != null && !external.isEmpty()) {
+                text = external;
+                textIn = 1f;
+                textOut = 1f;
+                full = true;
+            }
         }
 
         if (text == null && !asking && activity == null && !waiting) {
             return null;   // 话说完了、活干完了:头顶就该干净
         }
-        return new View(text, textIn, textOut, asking, activity, waiting);
+        return new View(text, textIn, textOut, asking, activity, waiting, full);
     }
 }

@@ -142,7 +142,9 @@ public final class SpeechBubbleRenderer {
         // 两条线各自成行:正文在上(她说的话),状态在下(此刻在干什么)。
         List<String> lines = new ArrayList<>();
         if (bubble.hasText()) {
-            lines.addAll(wrapToWidth(font, bubble.text(), MAX_WIDTH, MAX_LINES));
+            // 外部大脑写进来的正文是全文(它的思考/回复),不按预览截断;她自己的发言仍是预览。
+            lines.addAll(wrapToWidth(font, bubble.text(), MAX_WIDTH,
+                    bubble.fullText() ? Integer.MAX_VALUE : MAX_LINES));
         }
         // 从这行起是状态行:换一种颜色 + 前缀记号。"她在说话"和"她在干活"是两种东西,得看得出来。
         int statusFrom = lines.size();

@@ -12,6 +12,7 @@ import com.buddymc.buddy.task.MouseButton;
 import com.buddymc.buddy.task.dig.DigCompanionTask;
 import com.buddymc.buddy.task.dig.DigTaskRecord;
 import com.buddymc.buddy.task.interact.InteractAtTaskRecord;
+import com.buddymc.buddy.task.interact.PourFluidTaskRecord;
 import com.buddymc.buddy.task.interact.InteractEntityTaskRecord;
 import com.buddymc.buddy.api.entity.BuddyPlayer;
 import net.minecraft.core.BlockPos;
@@ -108,6 +109,13 @@ public final class BlockActionOps {
             throw new ApiError(ErrorKind.BAD_ARGUMENT, bodyBound, null);
         }
         return new InteractAtTaskRecord(source, button, aim, holdTicks, which, sneak, false);
+    }
+
+    /**
+     * {@code use fluid}:把一桶水或岩浆精确倒进 {@code cell}。{@code which} 是倒哪一叠,null 是手里的那一样。
+     */
+    public static PourFluidTaskRecord pourFluid(ServerCall source, BlockPos cell, Stacks.Which which) {
+        return new PourFluidTaskRecord(source, cell, which);
     }
 
     /** {@code use entity}:参数同 {@link #interactAt},按的是那一只实体;{@code at} 是点在它身上的哪一点(相对位置),不指定为 null。 */
