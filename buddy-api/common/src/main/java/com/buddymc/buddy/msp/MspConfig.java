@@ -22,13 +22,14 @@ public record MspConfig(boolean enabled,
                         long stallAfterMs,
                         long autoCancelMs,
                         boolean cancelOnRelease,
-                        String claimToken) {
+                        String claimToken,
+                        boolean autoSuffix) {
 
     public static final String FILE = "msp_node.json";
 
     public static MspConfig defaults() {
         return new MspConfig(false, "buddy", "127.0.0.1", 8766, "",
-                List.of(), 16 * 1024 * 1024, 4000, 60_000L, 0L, true, "");
+                List.of(), 16 * 1024 * 1024, 4000, 60_000L, 0L, true, "", true);
     }
 
     public static MspConfig load(Home home) {
@@ -65,10 +66,18 @@ public record MspConfig(boolean enabled,
                     Math.max(0L, longg(o, "stall_after_ms", d.stallAfterMs())),
                     Math.max(0L, longg(o, "auto_cancel_ms", d.autoCancelMs())),
                     bool(o, "cancel_on_release", d.cancelOnRelease()),
-                    str(o, "claim_token", d.claimToken()));
+                    str(o, "claim_token", d.claimToken()),
+                    bool(o, "auto_suffix", d.autoSuffix()));
         } catch (RuntimeException bad) {
             return defaults();
         }
+    }
+
+    /** Effective copy with a different node id (used by the per-instance suffix). */
+    public MspConfig withNodeId(String id) {
+        return new MspConfig(enabled, id, host, port, nodesDir, allowPeers,
+                maxFrameBytes, syncWaitMs, stallAfterMs, autoCancelMs,
+                cancelOnRelease, claimToken, autoSuffix);
     }
 
     public void save(Home home) {
@@ -87,6 +96,7 @@ public record MspConfig(boolean enabled,
         o.addProperty("auto_cancel_ms", autoCancelMs);
         o.addProperty("cancel_on_release", cancelOnRelease);
         o.addProperty("claim_token", claimToken);
+        o.addProperty("auto_suffix", autoSuffix);
         new JsonDoc(home.file(FILE), JsonDoc.Format.of(1), home.io()).write(o);
     }
 

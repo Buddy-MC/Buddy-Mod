@@ -7,6 +7,8 @@ import com.buddymc.buddy.api.mind.ConsentVenues;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -69,12 +71,32 @@ public final class MspMode {
         this.hands = hands;
         this.venues = venues;
         this.roster = roster;
-        this.config = MspConfig.load(home);
+        this.config = effectiveNode(MspConfig.load(home));
         this.watchdog = Executors.newSingleThreadScheduledExecutor(r -> {
             Thread t = new Thread(r, "buddy-msp-watchdog");
             t.setDaemon(true);
             return t;
         });
+    }
+
+    /**
+     * Two mod instances on one machine share {@code ~/.msp/nodes}; a random
+     * endpoint suffix keeps their presence files and HELLO ids distinct.
+     * Internal ids (companions, tasks, claims) are unaffected.
+     */
+    private static MspConfig effectiveNode(MspConfig base) {
+        if (!base.autoSuffix()) return base;
+        Path dir = base.nodesPath();
+        // 8 hex chars; re-roll if a stale/live presence file already uses it.
+        for (int attempt = 0; attempt < 16; attempt++) {
+            String suffix = UUID.randomUUID().toString().replace("-", "").substring(0, 8);
+            String id = base.nodeId() + "-" + suffix;
+            if (!Files.exists(dir.resolve(id + ".json"))) {
+                return base.withNodeId(id);
+            }
+        }
+        return base.withNodeId(base.nodeId() + "-" +
+                UUID.randomUUID().toString().replace("-", "").substring(0, 12));
     }
 
     public MspConfig config() {
