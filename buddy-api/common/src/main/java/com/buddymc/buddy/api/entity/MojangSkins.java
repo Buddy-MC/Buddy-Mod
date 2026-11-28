@@ -14,9 +14,9 @@ public final class MojangSkins {
 
     private MojangSkins() {}
 
-    /** 合法的正版玩家名:3~16 位字母/数字/下划线。 */
+    /** 合法的身体名:1~16 位 Unicode 字母/数字/下划线。中文名没有 Mojang 皮肤，会回退到默认皮肤。 */
     public static boolean validName(String s) {
-        return s != null && s.matches("[A-Za-z0-9_]{3,16}");
+        return s != null && s.matches("[\\p{L}\\p{N}_]{1,16}");
     }
 
 }

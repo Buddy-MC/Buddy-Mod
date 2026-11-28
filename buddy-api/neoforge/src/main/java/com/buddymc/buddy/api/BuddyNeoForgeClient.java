@@ -81,6 +81,9 @@ public class BuddyNeoForgeClient {
         event.registerAboveAll(
                 ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "message_notices"),
                 (g, delta) -> com.buddymc.buddy.api.client.notify.MessageNotices.renderHud(g));
+        event.registerAboveAll(
+                ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "companion_console"),
+                (g, delta) -> com.buddymc.buddy.api.client.hud.CompanionConsoleHud.render(g));
     }
 
     /** 消息通知开着界面时画在界面上面。 */

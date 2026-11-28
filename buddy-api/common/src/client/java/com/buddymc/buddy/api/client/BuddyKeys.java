@@ -101,5 +101,6 @@ public final class BuddyKeys {
             QuickVoice.release();
         }
         voiceWasDown = voiceDown;
+        com.buddymc.buddy.api.client.skin.AutoSkins.tick();
     }
 }
