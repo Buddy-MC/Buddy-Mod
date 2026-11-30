@@ -152,7 +152,7 @@ public final class DoubaoStt implements SttBackend {
                     .connectTimeout(Duration.ofSeconds(10));
             authHeaders(key).forEach(builder::header);
             return builder.buildAsync(URI.create(url), new Frames())
-                    .thenCompose(ws -> sendOn(ws, DoubaoFrames.fullClientRequest(next(), sessionJson())));
+                    .thenCompose(ws -> sendOn(ws, DoubaoFrames.fullClientRequest(0, sessionJson())));
         }
 
         @Override

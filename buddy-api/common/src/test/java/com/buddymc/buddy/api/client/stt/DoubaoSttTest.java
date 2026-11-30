@@ -37,7 +37,7 @@ class DoubaoSttTest {
         byte[] frame = DoubaoFrames.fullClientRequest(1, "{}");
 
         assertEquals(0x11, frame[0] & 0xFF, "协议版本 1 + 头长 1(单位 4 字节)");
-        assertEquals(0x11, frame[1] & 0xFF, "首帧 = 类型 0b0001 + 带正序号 0b0001");
+        assertEquals(0x10, frame[1] & 0xFF, "首帧 = 类型 0b0001 + 不带序号");
         assertEquals(0x11, frame[2] & 0xFF, "JSON + gzip");
         assertEquals(0x00, frame[3] & 0xFF, "保留位");
     }
@@ -77,8 +77,8 @@ class DoubaoSttTest {
 
     @Test
     void theFirstFrameCarriesTheSessionJson() {
-        String json = new String(gunzip(payloadOf(
-                DoubaoFrames.fullClientRequest(1, DoubaoStt.sessionJson()))), StandardCharsets.UTF_8);
+        String json = new String(gunzip(payloadOfNoSeq(
+                DoubaoFrames.fullClientRequest(0, DoubaoStt.sessionJson()))), StandardCharsets.UTF_8);
         assertEquals(DoubaoStt.sessionJson(), json);
     }
 
@@ -243,6 +243,13 @@ class DoubaoSttTest {
     private static byte[] payloadOf(byte[] frame) {
         byte[] out = new byte[frame.length - 12];
         System.arraycopy(frame, 12, out, 0, out.length);
+        return out;
+    }
+
+    /** FULL_CLIENT_REQUEST 没有序号字段：4 字节头 + 4 字节长度。 */
+    private static byte[] payloadOfNoSeq(byte[] frame) {
+        byte[] out = new byte[frame.length - 8];
+        System.arraycopy(frame, 8, out, 0, out.length);
         return out;
     }
 

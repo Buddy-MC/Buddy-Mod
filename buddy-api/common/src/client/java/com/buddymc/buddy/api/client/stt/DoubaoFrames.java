@@ -57,10 +57,17 @@ final class DoubaoFrames {
     private static final int JSON = 0b0001;
     private static final int GZIP = 0b0001;
 
-    /** 会话首帧:把音频格式和识别选项交上去。 */
-    static byte[] fullClientRequest(int seq, String json) {
-        return frame(FULL_CLIENT_REQUEST, POS_SEQUENCE, seq,
-                gzip(json.getBytes(StandardCharsets.UTF_8)));
+    /**
+     * 会话首帧:把音频格式和识别选项交上去。
+     *
+     * <p>官方 V1 协议里配置包<b>不带序号</b>(FLAG_NO_SEQ);音频包才从
+     * <b>1</b> 开始递增。配置包若带正序号,服务端会自己分配一个序号,
+     * 随后音频包的序号必然错位,报
+     * {@code autoAssignedSequence mismatch sequence in request}。
+     */
+    static byte[] fullClientRequest(int ignoredSeq, String json) {
+        return frame(FULL_CLIENT_REQUEST, 0, 0,
+                gzip(json.getBytes(StandardCharsets.UTF_8)), false);
     }
 
     /**
@@ -71,19 +78,18 @@ final class DoubaoFrames {
         return frame(AUDIO_ONLY_REQUEST,
                 last ? NEG_WITH_SEQUENCE : POS_SEQUENCE,
                 last ? -seq : seq,
-                gzip(pcm));
+                gzip(pcm), true);
     }
 
-    private static byte[] frame(int messageType, int flags, int seq, byte[] payload) {
-        return ByteBuffer.allocate(12 + payload.length)
+    private static byte[] frame(int messageType, int flags, int seq, byte[] payload, boolean withSeq) {
+        int size = 8 + (withSeq ? 4 : 0) + payload.length;
+        ByteBuffer buf = ByteBuffer.allocate(size)
                 .put((byte) ((PROTOCOL_V1 << 4) | HEADER_WORDS))
                 .put((byte) ((messageType << 4) | flags))
                 .put((byte) ((JSON << 4) | GZIP))
-                .put((byte) 0)
-                .putInt(seq)
-                .putInt(payload.length)
-                .put(payload)
-                .array();
+                .put((byte) 0);
+        if (withSeq) buf.putInt(seq);
+        return buf.putInt(payload.length).put(payload).array();
     }
 
     /**
