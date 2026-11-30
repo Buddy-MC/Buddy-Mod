@@ -70,8 +70,22 @@ public final class MapsCatalog {
             if (Files.isRegularFile(overlay)) return overlay;
             return platform.modResource(modId, path);
         };
+
+        // A MAPS package can be tested before the target mod exists. If a
+        // config drop-in has a modcard, include it as an overlay-only catalog
+        // entry; it can describe knowledge, but cannot perform actions.
+        java.util.LinkedHashSet<String> ids = new java.util.LinkedHashSet<>(platform.modIds());
+        try (var dirs = Files.list(overlayRoot)) {
+            dirs.filter(Files::isDirectory).forEach(dir -> {
+                if (Files.isRegularFile(dir.resolve("modcard.json"))) {
+                    ids.add(dir.getFileName().toString());
+                }
+            });
+        } catch (Exception ignored) {
+            // no config overlay yet
+        }
         return scan(
-                platform.modIds(),
+                List.copyOf(ids),
                 source,
                 platform::modVersion,
                 platform::modName
