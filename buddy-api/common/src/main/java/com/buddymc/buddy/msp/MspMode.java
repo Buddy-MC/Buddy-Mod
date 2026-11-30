@@ -1,9 +1,7 @@
 package com.buddymc.buddy.msp;
 
 import com.buddymc.buddy.api.Constants;
-import com.buddymc.buddy.api.entity.Attendance;
 import com.buddymc.buddy.api.entity.BuddyPlayer;
-import com.buddymc.buddy.api.entity.CompanionRegistry;
 import com.buddymc.buddy.api.entity.Companions;
 import com.buddymc.buddy.api.home.Home;
 import com.buddymc.buddy.api.platform.ServerLifecycle;
@@ -161,8 +159,12 @@ public final class MspMode {
         java.util.concurrent.CompletableFuture<Boolean> done = new java.util.concurrent.CompletableFuture<>();
         server.execute(() -> {
             try {
-                CompanionRegistry.get(server).markOutside(companion, Attendance.Outside.byOwner());
-                Companions.reconcileCompanion(server, companion);
+                // The same path as the panel's offline button and /buddy player
+                // despawn: mark outside, log out, and push the new roster to the
+                // keepers. Bypassing it leaves the client roster thinking the
+                // body is still live, so buddy_list/buddy_claim keep succeeding
+                // on a body that is no longer in the world.
+                Companions.offline(server, List.of(companion));
                 done.complete(true);
             } catch (RuntimeException failed) {
                 Constants.LOG.warn("[buddy-msp] could not despawn {}", companion, failed);

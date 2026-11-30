@@ -17,6 +17,11 @@ plugins {
 // 得有张兼容表,而那张表不存在。锁步之后这个问题不成立:模组 0.1.3 就配 api 0.1.3。
 allprojects { ext.mod_id = 'buddy' }
 
+// Mod-page copy lives in this UTF-8 Groovy source, not gradle.properties:
+// Java properties are ISO-8859-1, so Chinese text there reaches the TOML as
+// mojibake. buildSrc expands this into META-INF/neoforge.mods.toml.
+ext.mod_description = 'Buddy：Minecraft 的外部大脑同伴框架。Agent 的身份、人格与记忆由 Buddy-Brain 持有；模组通过 MSP 驱动服务端假玩家，让同一 Agent 在不同世界进入/退出并保留 playerdata，支持寻路、采矿、建造、合成、战斗、容器、语音与多 Agent 协作。模组本身不内置 LLM。 / Body-only AI companion framework: the external Buddy-Brain owns each Agent\'s identity and memory, while the mod provides its body in any world over MSP.'
+
 // dependencies {} 里要取别的项目的源码集或任务,写 rootProject.project(路径):那里的 project(路径) 是依赖处理器的方法,
 // 返回的是项目依赖,不是项目本身。
 
