@@ -13,42 +13,47 @@ import java.util.function.Consumer;
 /**
  * 每同伴一条的流式语音管线：LLM 的 SSE content delta →
  * {@link SentenceDivider} 分句 → {@link VoiceTextSanitizer} 清洗 →
- * 段队列 → 并发预取合成（{@link TtsBackend}）→ <b>按序</b>从同伴身体位置播放
- * （{@link EntityVoiceSound}）。首句在首个逗号级边界就切出去送合成,
- * 开口延迟 ≈ LLM 首句时延 + 单句 TTS 时延。
+ * 段队列 → 并发预取合成（{@link TtsBackend}）→ <b>按序</b>从同伴身体位置播放。
+ *
+ * <p>对支持 {@link StreamingTtsBackend} 的后端（SiliconFlow 的
+ * {@code stream=true, response_format=pcm}），一句话的 PCM 分片到达就开始播，
+ * 不再等整句 WAV 合成完；分片进 {@link PcmQueueAudioStream}，声音引擎按实时
+ * 节奏取数。不支持流式的后端仍走整段 WAV 解码。
  *
  * <h2>代际失效（generation）</h2>
  * 每次 {@link #beginTurn} / {@link #interrupt} 递增 {@link #generation}；
- * 开轮时捕获的 gen 随着增量去处、合成完成回调一路携带,落地时对不上号
- * 即整体丢弃。主人夺话的新 turn、主人打断（Stop）、同伴死亡立即停播清队;
- * 事件触发的新 turn 只清未播段,正在播的句子说完再接(句界衔接)。
+ * 开轮时捕获的 gen 随着增量去处、合成完成回调一路携带，落地时对不上号
+ * 即整体丢弃。主人夺话的新 turn、主人打断（Stop）、同伴死亡立即停播清队；
+ * 事件触发的新 turn 只清未播段，正在播的句子说完再接（句界衔接）。
  * 同伴不在世（客户端解析不到实体）时只清不播。
  *
- * <h2>线程模型</h2>
- * 所有可变状态只在客户端主线程上碰：
- * <ul>
- *   <li>正文增量随循环内核的事件在主线程到达,直接喂 divider;</li>
- *   <li>合成完成同样蹦回主线程落格;</li>
- *   <li>{@link #tick} / {@link #interrupt} 本来就在主线程。</li>
- * </ul>
- *
  * <h2>预取</h2>
- * 队首 {@value #PREFETCH} 段并发合成——下一段在上一段还在播时就开始请求,
- * 播完即接。更深的窗口对本地 GPT-SoVITS 只会造成排队,对按量计费的云服务
- * 则是白花钱（打断时丢弃）,2 是个经验平衡点。
+ * 队首 {@value #PREFETCH} 段并发合成——下一段在上一段还在播时就开始请求。
+ * 流式后端的首包通常远早于整句，预取让句间尽量无缝。
  */
 public final class VoicePipeline {
 
     /** 同时在途的合成请求上限（含正在播的下一段）。 */
     private static final int PREFETCH = 2;
+    /** 开播前先攒这么多音频，网络抖动时不至于一小段一断。 */
+    private static final long PREBUFFER_MS = 400;
 
     /** 一段文本的三态：待合成 → 音频就绪 / 失败。 */
     private static final class Segment {
         final String text;
         boolean synthStarted;
+        boolean streaming;
+        /** 流式后端的分片队列；首包到后才建。 */
+        PcmQueueAudioStream stream;
+        boolean started;
+        boolean synthDone;
+        /** 非流式后端的整段音频。 */
         PcmAudio audio;
         boolean failed;
-        Segment(String text) { this.text = text; }
+
+        Segment(String text) {
+            this.text = text;
+        }
     }
 
     private final UUID entityUuid;
@@ -57,8 +62,11 @@ public final class VoicePipeline {
 
     private TtsBackend backend;
     private float volume = 1.0f;
-    private int generation;
+    private volatile int generation;
     private EntityVoiceSound playing;
+    /** 正在播的那一段；非夺话的新回合清队列时要留下它的流，让这句说完。 */
+    private Segment playingSegment;
+    private long playingStartedAt;
 
     public VoicePipeline(UUID entityUuid) {
         this.entityUuid = entityUuid;
@@ -76,7 +84,7 @@ public final class VoicePipeline {
         if (bargeIn) {
             stopAndClear();
         } else {
-            queue.clear();
+            clearQueue();
             divider.reset();
         }
         this.backend = cfg.createBackend();
@@ -158,76 +166,227 @@ public final class VoicePipeline {
             if (seg.synthStarted) continue;
             seg.synthStarted = true;
             final Segment target = seg;
-            final long t0 = System.nanoTime();
-            backend.synthesize(seg.text).whenComplete((wav, err) -> {
-                PcmAudio decoded = null;
-                Throwable failure = err;
-                if (err == null) {
-                    try {
-                        if (wav == null || wav.length == 0) {
-                            throw VoiceError.of(VoiceError.EMPTY_AUDIO);
-                        }
-                        // 归一化+用户增益烙进采样(MC 实例音量被引擎钳在 1.0,只能在这做响度)。
-                        decoded = WavCodec.decode(wav).amplified(volume);
-                    } catch (Exception ex) {
-                        failure = ex;
-                    }
-                }
-                final PcmAudio audio = decoded;
-                final Throwable fail = failure;
+            // 流式分片到达极不均匀，实际听感是断断续续；按用户要求回到
+            // 「整句合成完再播」。StreamingTtsBackend 代码保留，供以后有稳定
+            // 分片源时再启用。
+            startBatch(target, gen);
+        }
+    }
+
+    /** SiliconFlow 这类：PCM 分片一到就进队列，首片到达即可开播。 */
+    private void startStreaming(StreamingTtsBackend backend, Segment target, int gen) {
+        target.streaming = true;
+        final long t0 = System.nanoTime();
+        backend.synthesizeStreaming(target.text, new StreamingTtsBackend.Sink() {
+            @Override
+            public void onChunk(byte[] pcm, int sampleRate) {
                 Minecraft.getInstance().execute(() -> {
-                    if (gen != generation) return;   // 本轮已被打断,结果作废
-                    if (fail != null) {
+                    if (gen != generation || target.failed) return;
+                    if (target.stream == null) {
+                        target.stream = new PcmQueueAudioStream(sampleRate, volume);
+                        Constants.LOG.info("[buddy-voice#{}] first PCM chunk after {}ms, {} bytes",
+                                entityUuid, (System.nanoTime() - t0) / 1_000_000, pcm.length);
+                    }
+                    target.stream.push(pcm);
+                    pumpPlayback();
+                });
+            }
+
+            @Override
+            public void onDone() {
+                Minecraft.getInstance().execute(() -> {
+                    if (gen != generation) return;
+                    target.synthDone = true;
+                    if (target.stream == null || !target.stream.hasData()) {
                         target.failed = true;
-                        Constants.LOG.warn("[buddy-voice#{}] synthesis failed ({}), skipping this sentence ({} chars): {}",
-                                entityUuid, backend.describe(), target.text.length(), unwrap(fail));
+                        Constants.LOG.warn("[buddy-voice#{}] streaming TTS returned no audio ({} chars)",
+                                entityUuid, target.text.length());
                     } else {
-                        target.audio = audio;
-                        // INFO 而非 debug:每句一行,是"流式分句确实在 LLM 说完前就开始
-                        // 合成"的唯一运行时证据,也是合成延迟的常驻观测点。
-                        Constants.LOG.info("[buddy-voice#{}] synthesized in {}ms, {}ms of audio, {} chars",
-                                entityUuid, (System.nanoTime() - t0) / 1_000_000,
-                                audio.durationMs(), target.text.length());
+                        target.stream.finish();
+                        Constants.LOG.info("[buddy-voice#{}] stream complete in {}ms, {} chars",
+                                entityUuid, (System.nanoTime() - t0) / 1_000_000, target.text.length());
                     }
                     pumpSynthesis();
                     pumpPlayback();
                 });
+            }
+
+            @Override
+            public void onError(Throwable error) {
+                Minecraft.getInstance().execute(() -> {
+                    if (gen != generation) return;
+                    if (target.stream == null || !target.stream.hasData()) {
+                        target.failed = true;
+                    } else {
+                        target.stream.finish();   // 已到的分片照常播完
+                    }
+                    target.synthDone = true;
+                    Constants.LOG.warn("[buddy-voice#{}] streaming synthesis failed ({}): {}",
+                            entityUuid, backend.describe(), unwrap(error));
+                    pumpSynthesis();
+                    pumpPlayback();
+                });
+            }
+
+            @Override
+            public boolean cancelled() {
+                return gen != generation;
+            }
+        });
+    }
+
+    /** 老后端：整段 WAV 合成完再解码（保留作兼容路径）。 */
+    private void startBatch(Segment target, int gen) {
+        final long t0 = System.nanoTime();
+        backend.synthesize(target.text).whenComplete((wav, err) -> {
+            PcmAudio decoded = null;
+            Throwable failure = err;
+            if (err == null) {
+                try {
+                    if (wav == null || wav.length == 0) {
+                        throw VoiceError.of(VoiceError.EMPTY_AUDIO);
+                    }
+                    decoded = WavCodec.decode(wav).amplified(volume);
+                } catch (Exception ex) {
+                    failure = ex;
+                }
+            }
+            final PcmAudio audio = decoded;
+            final Throwable fail = failure;
+            Minecraft.getInstance().execute(() -> {
+                if (gen != generation) return;
+                if (fail != null) {
+                    target.failed = true;
+                    Constants.LOG.warn("[buddy-voice#{}] synthesis failed ({}), skipping this sentence ({} chars): {}",
+                            entityUuid, backend.describe(), target.text.length(), unwrap(fail));
+                } else {
+                    target.audio = audio;
+                    Constants.LOG.info("[buddy-voice#{}] synthesized in {}ms, {}ms of audio, {} chars",
+                            entityUuid, (System.nanoTime() - t0) / 1_000_000,
+                            audio.durationMs(), target.text.length());
+                }
+                pumpSynthesis();
+                pumpPlayback();
             });
-        }
+        });
     }
 
     /** 上一段播完且队首音频就绪 → 从同伴当前位置接着播。 */
     private void pumpPlayback() {
         Minecraft mc = Minecraft.getInstance();
         if (playing != null) {
-            if (mc.getSoundManager().isActive(playing)) return;   // 还在播
+            if (mc.getSoundManager().isActive(playing)) {
+                // 兜底：某些声音引擎实现遇到空 buffer 不把流判停。分片已经
+                // 全部到齐、超过它应有的时长还在 active 时，主动收掉，别堵住下一句。
+                PcmQueueAudioStream stream = playingSegment == null ? null : playingSegment.stream;
+                if (stream != null && stream.isFinished()
+                        && System.currentTimeMillis() - playingStartedAt > stream.receivedDurationMs() + 500) {
+                    Constants.LOG.warn("[buddy-voice#{}] sound stayed active after its stream ended; stopping it",
+                            entityUuid);
+                    mc.getSoundManager().stop(playing);
+                } else {
+                    return;   // 还在播
+                }
+            }
             playing = null;
+            playingSegment = null;
         }
         while (!queue.isEmpty() && queue.peek().failed) {
-            queue.poll();   // 失败段直接跳过,继续后面的
+            Segment dead = queue.poll();
+            closeStream(dead);
             pumpSynthesis();
         }
         Segment head = queue.peek();
-        if (head == null || head.audio == null) return;   // 空了,或还在合成
+        if (head == null) return;
 
+        if (head.streaming) {
+            if (head.started) {
+                // 声音已经结束；正常情况是 stream 也 finish 了，队列可以前进。
+                if (head.synthDone) {
+                    queue.poll();
+                    closeStream(head);
+                    pumpPlayback();
+                } else {
+                    // 声音意外停了而网络还没结束：放弃这一段，免得卡住整条队列。
+                    head.failed = true;
+                    queue.poll();
+                    closeStream(head);
+                    pumpSynthesis();
+                    pumpPlayback();
+                }
+                return;
+            }
+            if (head.stream == null || (!head.stream.hasData() && !head.synthDone)) {
+                return;   // 还在等首包
+            }
+            if (!head.synthDone && head.stream.bufferedDurationMs() < PREBUFFER_MS) {
+                return;   // 先攒 400ms，别让网络抖动变成断音
+            }
+            if (!head.stream.hasData() && head.synthDone) {
+                head.failed = true;
+                queue.poll();
+                closeStream(head);
+                pumpPlayback();
+                return;
+            }
+            startStreamingPlayback(mc, head);
+            return;
+        }
+
+        if (head.audio == null) return;   // 空了,或还在合成
+        startBatchPlayback(mc, head);
+    }
+
+    private void startStreamingPlayback(Minecraft mc, Segment head) {
         AbstractClientPlayer body = ClientBuddyLookup.resolve(entityUuid);
         if (body == null) {
-            // 同伴不在世:只清不播。
+            Constants.LOG.info("[buddy-voice#{}] the entity is not here; dropped {} queued voice clip(s)",
+                    entityUuid, queue.size());
+            stopAndClear();
+            return;
+        }
+        final PcmQueueAudioStream stream = head.stream;
+        head.started = true;
+        playingSegment = head;
+        playingStartedAt = System.currentTimeMillis();
+        playing = com.buddymc.buddy.api.client.platform.ClientServices.VOICE
+                .entityVoice(entityUuid, body, () -> stream, 1.0f);
+        mc.getSoundManager().play(playing);
+        Constants.LOG.info("[buddy-voice#{}] streaming playback started, {} chars", entityUuid, head.text.length());
+    }
+
+    private void startBatchPlayback(Minecraft mc, Segment head) {
+        AbstractClientPlayer body = ClientBuddyLookup.resolve(entityUuid);
+        if (body == null) {
             Constants.LOG.info("[buddy-voice#{}] the entity is not here; dropped {} queued voice clip(s)",
                     entityUuid, queue.size());
             stopAndClear();
             return;
         }
         queue.poll();
-        // 经平台工厂创建:NeoForge 返回覆写官方 getStream 补丁钩子的子类,
-        // Fabric 返回原类走 vanilla mixin——取数机制两侧不同(见 IVoiceSoundFactory)。
-        // 响度已烙进 PCM(amplified),实例音量恒 1.0——只留 3D 距离衰减。
+        PcmAudio audio = head.audio;
         playing = com.buddymc.buddy.api.client.platform.ClientServices.VOICE
-                .entityVoice(entityUuid, body, head.audio, 1.0f);
+                .entityVoice(entityUuid, body, audio, 1.0f);
         mc.getSoundManager().play(playing);
         Constants.LOG.info("[buddy-voice#{}] playing {}ms, {} chars",
-                entityUuid, head.audio.durationMs(), head.text.length());
+                entityUuid, audio.durationMs(), head.text.length());
         pumpSynthesis();
+    }
+
+    private void clearQueue() {
+        for (Segment seg : queue) {
+            if (seg != playingSegment) {
+                closeStream(seg);
+            }
+        }
+        queue.clear();
+    }
+
+    private static void closeStream(Segment seg) {
+        if (seg.stream != null) {
+            seg.stream.finish();
+            seg.stream.close();
+        }
     }
 
     private void stopAndClear() {
@@ -235,7 +394,8 @@ public final class VoicePipeline {
             Minecraft.getInstance().getSoundManager().stop(playing);
             playing = null;
         }
-        queue.clear();
+        playingSegment = null;
+        clearQueue();
         divider.reset();
     }
 

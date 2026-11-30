@@ -49,6 +49,14 @@ final class TurnPresenter {
     private VoicePipeline voice;
     /** 这一次调模型的语音接线;{@link #beginTurn} 换上,{@link #endTurn} 收尾。 */
     private VoiceTurn voiceTurn = SILENT_VOICE;
+    /**
+     * 外接大脑逐句推来的语音正文。外接大脑没有 {@link Feed.TurnStart}/{@link Feed.Delta},
+     * 它用 {@code buddy_voice} 把模型增量按句送到这里;记下已经读过的部分,最后
+     * 那条完整的 {@code buddy_say} 只补聊天,不再把同一段读第二遍。
+     */
+    private String spokenStream = "";
+    private long spokenStreamAt;
+    private static final long SPOKEN_STREAM_WINDOW_MS = 30_000;
 
     /** 在飞回复的已到 content 增量(流式打字机的数据源)。增量随内核的事件到达,只来自当前这次调用;
      *  回复落库/失败/切断时清空——committed 消息接管显示,永不双份。 */
@@ -127,6 +135,8 @@ final class TurnPresenter {
      */
     private void beginTurn(boolean ownerBargeIn) {
         clearPartial();
+        spokenStream = "";
+        spokenStreamAt = 0;
         SpokenVoice cfg = SpokenVoice.of(entityUuid);
         if (cfg == null) {
             if (voice != null) voice.interrupt();   // 总开关关闭/解绑:静音存量队列
@@ -162,11 +172,11 @@ final class TurnPresenter {
     private void showReply(String content, boolean hasToolCalls) {
         // 没开过一轮就来的回复是外接大脑替她说的:没有增量可以边出边读,整段读出来(排到播放队尾,连续的话自然连播)
         boolean unprompted = voiceTurn == SILENT_VOICE;
-        endTurn();   // committed 消息接管显示,半截打字与在飞行摘掉
-        if (unprompted) {
-            readAloud(content);
-        }
         String shown = ChatDisplayModes.current().assistantText(content);
+        endTurn();   // committed 消息接管显示,半截打字与在飞行摘掉
+        if (unprompted && !shown.isBlank()) {
+            readAloud(shown);   // 读的就是聊天框里那一份
+        }
         if (!hasToolCalls) {
             Constants.LOG.info("[buddy-entity#{}] assistant (final): {} chars", entityUuid, content.length());
         }
@@ -198,8 +208,55 @@ final class TurnPresenter {
         return text.replaceAll("\\n\\s*\\n+", "\n");
     }
 
+    /**
+     * 外接大脑逐句推来的语音(不写聊天、不动气泡)。{@code reset} 是一次新回合的
+     * 开头/主人夺话:先停掉上一轮还在播的句子,再清掉已读记录。
+     */
+    void speakExternal(String text, boolean reset) {
+        if (reset) {
+            if (voice != null) {
+                voice.interrupt();
+            }
+            spokenStream = "";
+            spokenStreamAt = 0;
+            return;
+        }
+        if (text == null || text.isBlank()) {
+            return;
+        }
+        long now = System.currentTimeMillis();
+        if (now - spokenStreamAt > SPOKEN_STREAM_WINDOW_MS) {
+            spokenStream = "";
+        }
+        speakNow(text);
+    }
+
     /** 整段读出来:按当前绑定现取声线;未绑声线 = 静默(气泡与聊天行照旧)。 */
     private void readAloud(String text) {
+        if (text == null || text.isBlank()) {
+            return;
+        }
+        long now = System.currentTimeMillis();
+        if (now - spokenStreamAt <= SPOKEN_STREAM_WINDOW_MS && !spokenStream.isEmpty()) {
+            String already = stripSpace(spokenStream);
+            String whole = stripSpace(text);
+            if (whole.equals(already)) {
+                return;   // buddy_voice 已经把这段读完了:只补聊天
+            }
+            if (whole.startsWith(already)) {
+                text = text.substring(Math.min(text.length(), spokenStream.length())).strip();
+                if (text.isEmpty()) {
+                    return;
+                }
+            } else if (already.contains(whole)) {
+                return;   // 这句是流式段的一部分,已经读过
+            }
+        }
+        speakNow(text);
+    }
+
+    /** 真正把一段文字交给 TTS;未绑声线 = 静默。 */
+    private void speakNow(String text) {
         SpokenVoice cfg = SpokenVoice.of(entityUuid);
         if (cfg == null) {
             return;
@@ -208,6 +265,13 @@ final class TurnPresenter {
             voice = new VoicePipeline(entityUuid);
         }
         voice.sayAppend(cfg, text);
+        spokenStream += text;
+        spokenStreamAt = System.currentTimeMillis();
+    }
+
+    /** 比较/去重用的规范化:空白不算内容。 */
+    private static String stripSpace(String text) {
+        return text.replaceAll("\\s+", "");
     }
 
     /** 调用失败而且不再重试:必须让主人看见——沉进日志就是"已读不回"。 */
@@ -227,6 +291,8 @@ final class TurnPresenter {
     /** 语音闭嘴:停播 + 清队列(打断/死亡)。 */
     private void interruptVoice() {
         if (voice != null) voice.interrupt();
+        spokenStream = "";
+        spokenStreamAt = 0;
     }
 
     /** 半截打字作废:正文与思考流一起清。 */

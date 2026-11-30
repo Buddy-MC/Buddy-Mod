@@ -174,6 +174,7 @@ public final class ModLanguageData {
 
         /** Hotkey (hold): push-to-talk voice to the current interaction target. */
         public static final String KEY_QUICK_VOICE = "key.buddy.quick_voice";
+        public static final String KEY_SPECTATE_CYCLE = "key.buddy.spectate_cycle";
 
         /** Dedicated Minecraft Controls category so the hotkey gets its own "Buddy" section. */
         public static final String KEY_CATEGORY_BUDDY = "key.categories.buddy";
@@ -644,6 +645,7 @@ public final class ModLanguageData {
         adder.add(Keys.KEY_TALK_COMPANION, "Talk to Companion");
         adder.add(Keys.KEY_COMPANION_WHEEL, "Companion Wheel (hold)");
         adder.add(Keys.KEY_QUICK_VOICE, "Quick Voice (hold)");
+        adder.add(Keys.KEY_SPECTATE_CYCLE, "Spectate Cycle");
         adder.add(Keys.KEY_CATEGORY_BUDDY, "Buddy");
 
         // --- consolidated into the datagen source (persona / mcp / reasoning / tabs / status ...) ---
@@ -1411,6 +1413,7 @@ public final class ModLanguageData {
         adder.add(Keys.KEY_TALK_COMPANION, "与同伴对话");
         adder.add(Keys.KEY_COMPANION_WHEEL, "同伴轮盘(按住)");
         adder.add(Keys.KEY_QUICK_VOICE, "快捷语音(按住)");
+        adder.add(Keys.KEY_SPECTATE_CYCLE, "旁观轮换");
 
         // --- consolidated into the datagen source (persona / mcp / reasoning / tabs / status ...) ---
         adder.add("buddy.tab.settings", "设置");

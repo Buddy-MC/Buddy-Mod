@@ -87,6 +87,10 @@ public final class ClientCompanions {
             }
             presenter.on(feed);
         }, line -> TRANSCRIPTS.live(line.conv() == null ? companion.toString() : line.conv(), companion, line));
+        if (brain != null) {
+            // 外接大脑的 buddy_voice 逐句朗读口:只出声,不写聊天
+            brain.setExternalVoiceSink(presenter::speakExternal);
+        }
         FeedEncoder encoder = brain == null ? null : new FeedEncoder(brain, events -> self[0].apply(events));
         return new Entry(self[0], presenter, encoder);
     }
@@ -94,6 +98,10 @@ public final class ClientCompanions {
     /** 她不在了(遣散):放掉这头的视图。她的家由大脑那头收。 */
     public static void forget(UUID companion) {
         COMPANIONS.remove(companion);
+        LoopHost brain = ClientSeats.brain(companion);
+        if (brain != null) {
+            brain.setExternalVoiceSink(null);
+        }
     }
 
     /** 每个客户端刻一次:各只的大脑往前走一步,发生的事交给视图,表现层往前走一步(打字机、语音、说话状态)。 */
@@ -103,6 +111,13 @@ public final class ClientCompanions {
             return;
         }
         ClientSeats.tick();
+        // 重进世界后 COMPANIONS 是空的；不等面板打开，先把有本地大脑的同伴
+        // 的视图/FeedEncoder 接上，否则外接大脑的 buddy_say/bubble 没有人收。
+        for (BuddyRoster.Entry rosterEntry : BuddyRoster.instance().entries()) {
+            if (ClientSeats.brain(rosterEntry.uuid()) != null) {
+                getOrCreate(rosterEntry.uuid());
+            }
+        }
         for (Entry entry : COMPANIONS.values()) {
             if (entry.encoder() != null) {
                 entry.encoder().flush();

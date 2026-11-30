@@ -25,6 +25,13 @@ public class NeoForgeVoiceSoundFactory implements IVoiceSoundFactory {
     }
 
     @Override
+    public EntityVoiceSound entityVoice(UUID entityUuid, AbstractClientPlayer body,
+                                        java.util.function.Supplier<net.minecraft.client.sounds.AudioStream> stream,
+                                        float volume) {
+        return new NeoEntityVoiceSound(entityUuid, body, stream, volume);
+    }
+
+    @Override
     public VoicePreviewSound previewVoice(PcmAudio audio, float volume) {
         return new NeoVoicePreviewSound(audio, volume);
     }

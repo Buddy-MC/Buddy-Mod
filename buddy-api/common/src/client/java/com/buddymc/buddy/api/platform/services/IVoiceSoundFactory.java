@@ -28,6 +28,16 @@ public interface IVoiceSoundFactory {
     /** 挂在同伴身上的一句 3D 空间语音(跟随实体、距离衰减)。 */
     EntityVoiceSound entityVoice(UUID entityUuid, AbstractClientPlayer body, PcmAudio audio, float volume);
 
+    /**
+     * 流式语音:音频分片还在路上时就把声音源挂上去,引擎每帧从队列取数。
+     * 默认实现走 common 原类;NeoForge 必须覆写以走它补丁后的官方取数钩子。
+     */
+    default EntityVoiceSound entityVoice(UUID entityUuid, AbstractClientPlayer body,
+                                         java.util.function.Supplier<net.minecraft.client.sounds.AudioStream> stream,
+                                         float volume) {
+        return new EntityVoiceSound(entityUuid, body, stream, volume);
+    }
+
     /** 设置界面试听的一句 2D 就地播放(不挂实体、无衰减)。 */
     VoicePreviewSound previewVoice(PcmAudio audio, float volume);
 }

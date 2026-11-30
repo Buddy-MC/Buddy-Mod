@@ -32,7 +32,29 @@ public record SpokenVoice(VoiceProfile profile, String apiKey) {
         }
         CompanionState.Binding bound = ClientCompanions.getOrCreate(companion).binding(Slot.VOICE);
         ClientLibraries.Voice voice = bound == null ? null : ClientLibraries.voice(bound.bound(), me);
-        return voice == null ? null : new SpokenVoice(voice.profile(), ClientMachines.get().keychain().get(voice.profile().keyService()));
+        VoiceProfile profile = voice != null ? voice.profile() : localProfile(bound, me);
+        return profile == null ? null : new SpokenVoice(profile, ClientMachines.get().keychain().get(profile.keyService()));
+    }
+
+    /**
+     * 界面没打开过声线页时，{@code ClientLibraries} 手里还没有服务端推来的整表，
+     * 但声线本来就住在这台电脑的库里。直接读本机货架，别让第一次开口因为
+     * 「表还没拉」而静音。
+     */
+    private static VoiceProfile localProfile(CompanionState.Binding bound, UUID viewer) {
+        if (bound == null || !bound.bound().by().equals(viewer)) {
+            return null;
+        }
+        com.buddymc.buddy.api.library.Library.Entry entry =
+                ClientMachines.get().library(VoiceProfile.KIND).find(bound.bound().id());
+        if (entry == null) {
+            return null;
+        }
+        try {
+            return VoiceProfile.read(entry.text());
+        } catch (RuntimeException unreadable) {
+            return null;
+        }
     }
 
     public float volume() {

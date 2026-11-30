@@ -2,6 +2,9 @@ package com.buddymc.buddy.api.client.voice;
 
 import com.google.gson.JsonObject;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.PushbackInputStream;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
@@ -15,7 +18,7 @@ import java.util.concurrent.CompletableFuture;
  * <p>URL 组装与 LLM 侧同一套宽容规则：填站点根（https://api.siliconflow.cn）、
  * 填到 /v1、或直接填完整 /v1/audio/speech 都行。
  */
-public final class OpenAiCompatibleTts implements TtsBackend {
+public final class OpenAiCompatibleTts implements TtsBackend, StreamingTtsBackend {
 
     private static final String SPEECH_SUFFIX = "/audio/speech";
 
@@ -76,6 +79,84 @@ public final class OpenAiCompatibleTts implements TtsBackend {
                     }
                     return resp.body();
                 });
+    }
+
+    /**
+     * 流式合成：SiliconFlow 的 {@code stream=true, response_format=pcm} 会按
+     * HTTP chunk 直接推 24k/16-bit/单声道 PCM；这里逐块交给播放层。
+     *
+     * <p>别家 OpenAI 兼容服务若不认这两个参数，可能仍回一整段 WAV；检测到
+     * RIFF 头就解码后一次性交给 {@link Sink}，至少不把 WAV 头当 PCM 播。
+     */
+    @Override
+    public void synthesizeStreaming(String text, StreamingTtsBackend.Sink sink) {
+        JsonObject body = new JsonObject();
+        body.addProperty("model", model);
+        body.addProperty("input", text);
+        body.addProperty("voice", voice);
+        body.addProperty("response_format", "pcm");
+        body.addProperty("sample_rate", 24_000);
+        body.addProperty("stream", true);
+
+        HttpRequest request;
+        try {
+            HttpRequest.Builder rb = HttpRequest.newBuilder()
+                    .uri(VoiceHttp.uriOf(url))
+                    .timeout(VoiceHttp.REQUEST_TIMEOUT)
+                    .header("Content-Type", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString(body.toString(), StandardCharsets.UTF_8));
+            if (apiKey != null && !apiKey.isBlank()) {
+                rb.header("Authorization", "Bearer " + apiKey);
+            }
+            request = rb.build();
+        } catch (RuntimeException e) {
+            sink.onError(e);
+            return;
+        }
+
+        VoiceHttp.CLIENT.sendAsync(request, HttpResponse.BodyHandlers.ofInputStream())
+                .thenAccept(resp -> pump(resp, sink))
+                .exceptionally(t -> {
+                    sink.onError(t);
+                    return null;
+                });
+    }
+
+    private static void pump(HttpResponse<InputStream> resp, StreamingTtsBackend.Sink sink) {
+        try (InputStream raw = resp.body()) {
+            if (resp.statusCode() / 100 != 2) {
+                byte[] err = raw.readNBytes(600);
+                sink.onError(VoiceError.http("TTS", resp.statusCode(),
+                        new String(err, StandardCharsets.UTF_8)));
+                return;
+            }
+            PushbackInputStream in = new PushbackInputStream(raw, 4);
+            byte[] head = in.readNBytes(4);
+            if (head.length == 4 && head[0] == 'R' && head[1] == 'I' && head[2] == 'F' && head[3] == 'F') {
+                in.unread(head);
+                PcmAudio audio = WavCodec.decode(in.readAllBytes());
+                if (!sink.cancelled()) {
+                    sink.onChunk(audio.data(), audio.sampleRate());
+                    sink.onDone();
+                }
+                return;
+            }
+            if (head.length > 0) {
+                in.unread(head);
+            }
+            byte[] buf = new byte[4096];
+            int n;
+            while (!sink.cancelled() && (n = in.read(buf)) > 0) {
+                byte[] chunk = new byte[n];
+                System.arraycopy(buf, 0, chunk, 0, n);
+                sink.onChunk(chunk, 24_000);
+            }
+            if (!sink.cancelled()) {
+                sink.onDone();
+            }
+        } catch (IOException | RuntimeException e) {
+            sink.onError(e);
+        }
     }
 
     @Override

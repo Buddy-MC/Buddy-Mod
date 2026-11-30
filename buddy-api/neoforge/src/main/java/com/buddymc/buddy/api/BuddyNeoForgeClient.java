@@ -67,6 +67,7 @@ public class BuddyNeoForgeClient {
         event.register(com.buddymc.buddy.api.client.BuddyKeys.COMPANION_WHEEL);
         event.register(com.buddymc.buddy.api.client.BuddyKeys.TALK_COMPANION);
         event.register(com.buddymc.buddy.api.client.BuddyKeys.QUICK_VOICE);
+        event.register(com.buddymc.buddy.api.client.BuddyKeys.SPECTATE_CYCLE);
     }
 
     static void registerGuiLayers(net.neoforged.neoforge.client.event.RegisterGuiLayersEvent event) {
@@ -113,6 +114,7 @@ public class BuddyNeoForgeClient {
         com.buddymc.buddy.api.client.agent.KnownSkins.clear();
         com.buddymc.buddy.api.client.hud.SpeechBubbles.clear();
         com.buddymc.buddy.api.client.chat.QuickVoice.clear();
+        com.buddymc.buddy.api.client.chat.SpectateCycle.clear();
         com.buddymc.buddy.api.client.chat.ChatLines.clearLive();
         com.buddymc.buddy.api.client.agent.BuddyRoster.instance().clear();
         com.buddymc.buddy.api.client.consent.ConsentCards.clear();

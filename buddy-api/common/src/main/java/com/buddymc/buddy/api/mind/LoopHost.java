@@ -148,6 +148,8 @@ public final class LoopHost implements ClientContext {
     private final Clock clock = new Clock();
     /** 外部大脑（MSP）接管头顶气泡正文的全文；空串 = 不接管。 */
     private volatile String externalBubbleText = "";
+    /** 外部大脑逐句送来的朗读请求;客户端表现层（TurnPresenter）挂上来的唯一出口。 */
+    private volatile ExternalVoiceSink externalVoiceSink;
     /** 外部大脑此刻在思考：头顶状态行画「正在思考」。 */
     private volatile boolean externalThinking;
 
@@ -667,6 +669,36 @@ public final class LoopHost implements ClientContext {
             read.complete(runtimeState());
         }));
         return read;
+    }
+
+    /** 外接大脑逐句朗读的出口:只出声,不写聊天、不动气泡。 */
+    public interface ExternalVoiceSink {
+        /**
+         * @param text  要读的正文;{@code reset} 时为 {@code null} 或空串
+         * @param reset 新回合/主人夺话:停掉上一轮还在播的语音
+         */
+        void speak(String text, boolean reset);
+    }
+
+    /** 客户端表现层挂上朗读出口;{@code null} 取消。 */
+    public void setExternalVoiceSink(ExternalVoiceSink sink) {
+        this.externalVoiceSink = sink;
+    }
+
+    /**
+     * 外接大脑逐句推来的朗读:不写聊天、不进会话,只让客户端 TTS 排队。
+     * {@code reset} 用来在回合开头/主人夺话时切掉上一轮。
+     */
+    public boolean externalVoice(String text, boolean reset) {
+        if (!reset && (text == null || text.isBlank())) {
+            return false;
+        }
+        ExternalVoiceSink sink = externalVoiceSink;
+        if (sink == null) {
+            return false;
+        }
+        sink.speak(text == null ? "" : text, reset);
+        return true;
     }
 
     /** 外接大脑替她说话:和内脑的一条回复同一个出口,见 {@link AgentLoop#said}。 */

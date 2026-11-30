@@ -53,6 +53,12 @@ public final class BuddyKeys {
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V,
             CATEGORY);
 
+    /** L — 旁观模式轮换同伴视角；Shift+L 回到自己。 */
+    public static final KeyMapping SPECTATE_CYCLE = new KeyMapping(
+            com.buddymc.buddy.api.data.ModLanguageData.Keys.KEY_SPECTATE_CYCLE,
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_M,
+            CATEGORY);
+
     private static boolean voiceWasDown;
 
     private BuddyKeys() {}
@@ -92,6 +98,16 @@ public final class BuddyKeys {
                 continue;
             }
             mc.setScreen(new CompanionChatScreen(target));
+        }
+        while (SPECTATE_CYCLE.consumeClick()) {
+            if (mc.player == null || mc.screen != null) {
+                continue;
+            }
+            if (mc.player.isSpectator() && mc.player.isShiftKeyDown()) {
+                com.buddymc.buddy.api.client.chat.SpectateCycle.backToSelf();
+            } else {
+                com.buddymc.buddy.api.client.chat.SpectateCycle.next();
+            }
         }
         // 快捷语音:按下沿开录,抬起沿(或任何界面弹开)收音发送
         boolean voiceDown = QUICK_VOICE.isDown() && mc.player != null && mc.screen == null;

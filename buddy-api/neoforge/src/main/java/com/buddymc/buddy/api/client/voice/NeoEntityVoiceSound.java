@@ -21,6 +21,11 @@ public final class NeoEntityVoiceSound extends EntityVoiceSound {
         super(entityUuid, body, audio, volume);
     }
 
+    public NeoEntityVoiceSound(UUID entityUuid, AbstractClientPlayer body,
+                               java.util.function.Supplier<AudioStream> stream, float volume) {
+        super(entityUuid, body, stream, volume);
+    }
+
     @Override
     public CompletableFuture<AudioStream> getStream(SoundBufferLibrary loader, Sound sound, boolean looping) {
         return openStream();

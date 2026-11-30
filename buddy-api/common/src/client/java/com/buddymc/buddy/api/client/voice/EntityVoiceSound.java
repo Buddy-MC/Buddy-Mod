@@ -60,15 +60,22 @@ import java.util.concurrent.CompletableFuture;
 public class EntityVoiceSound extends AbstractTickableSoundInstance implements VoicePcmSource {
 
     private final UUID entityUuid;
-    private final PcmAudio audio;
+    /** 这句语音的取数方式:整段 PCM,或边收边播的队列流。 */
+    private final java.util.function.Supplier<AudioStream> streamFactory;
     private AbstractClientPlayer body;
 
     /** 经 {@code ClientServices.VOICE} 工厂创建(loader 子类需要,故 public)。 */
     public EntityVoiceSound(UUID entityUuid, AbstractClientPlayer body, PcmAudio audio, float volume) {
+        this(entityUuid, body, () -> new PcmAudioStream(audio), volume);
+    }
+
+    /** 流式语音:每次取数都向工厂要一条已经连着合成队列的流。 */
+    public EntityVoiceSound(UUID entityUuid, AbstractClientPlayer body,
+                            java.util.function.Supplier<AudioStream> streamFactory, float volume) {
         super(VoicePcmSource.SOUND_EVENT, SoundSource.VOICE, SoundInstance.createUnseededRandom());
         this.entityUuid = entityUuid;
         this.body = body;
-        this.audio = audio;
+        this.streamFactory = streamFactory;
         this.volume = volume;
         this.looping = false;
         this.delay = 0;
@@ -103,6 +110,6 @@ public class EntityVoiceSound extends AbstractTickableSoundInstance implements V
      */
     @Override
     public CompletableFuture<AudioStream> openStream() {
-        return CompletableFuture.completedFuture(new PcmAudioStream(audio));
+        return CompletableFuture.completedFuture(streamFactory.get());
     }
 }

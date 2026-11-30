@@ -739,5 +739,6 @@
   "key.buddy.open_roster": "打开同伴名册",
   "key.buddy.quick_voice": "快捷语音(按住)",
   "key.buddy.talk_companion": "与同伴对话",
-  "key.categories.buddy": "Buddy"
+  "key.categories.buddy": "Buddy",
+  "key.buddy.spectate_cycle": "旁观轮换"
 }

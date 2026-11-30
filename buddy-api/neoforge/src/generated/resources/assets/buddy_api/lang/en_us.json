@@ -739,5 +739,6 @@
   "key.buddy.open_roster": "Open Companion Roster",
   "key.buddy.quick_voice": "Quick Voice (hold)",
   "key.buddy.talk_companion": "Talk to Companion",
-  "key.categories.buddy": "Buddy"
+  "key.categories.buddy": "Buddy",
+  "key.buddy.spectate_cycle": "Spectate Cycle"
 }

@@ -66,6 +66,14 @@ public interface ExternalHands {
     CompletableFuture<Boolean> say(UUID companion, String text);
 
     /**
+     * 只让她的声线朗读一句,不写聊天、不动气泡——外接大脑把模型的文本增量按句
+     * 送进来,先开口,再等整段落库。{@code reset} 停掉上一轮还在播的语音。
+     */
+    default CompletableFuture<Boolean> voice(UUID companion, String text, boolean reset) {
+        return CompletableFuture.completedFuture(false);
+    }
+
+    /**
      * 只改她头顶气泡的正文(不进聊天、不出声):外部大脑把思考或回复的全文放在这里。
      * 空串交还给内置的那条线。
      */
