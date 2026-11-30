@@ -1,7 +1,12 @@
 package com.buddymc.buddy.msp;
 
 import com.buddymc.buddy.api.Constants;
+import com.buddymc.buddy.api.entity.Attendance;
+import com.buddymc.buddy.api.entity.BuddyPlayer;
+import com.buddymc.buddy.api.entity.CompanionRegistry;
+import com.buddymc.buddy.api.entity.Companions;
 import com.buddymc.buddy.api.home.Home;
+import com.buddymc.buddy.api.platform.ServerLifecycle;
 import com.buddymc.buddy.api.mcp.server.ExternalHands;
 import com.buddymc.buddy.api.mind.ConsentVenues;
 import com.google.gson.JsonArray;
@@ -9,6 +14,7 @@ import com.google.gson.JsonObject;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -109,6 +115,66 @@ public final class MspMode {
 
     public String lastError() {
         return lastError;
+    }
+
+    /**
+     * The world this Hand currently serves. Stable across restarts of this
+     * world: keyed by level name + seed, not by the mutable folder name alone.
+     * The Brain stores {{@code agentId + worldKey -> bodyUuid}} bindings.
+     */
+    public JsonObject worldDescriptor() {
+        JsonObject o = new JsonObject();
+        net.minecraft.server.MinecraftServer server = ServerLifecycle.running();
+        if (server == null) {
+            o.addProperty("connected", false);
+            return o;
+        }
+        String name = server.getWorldData().getLevelName();
+        long seed = server.overworld().getSeed();
+        UUID id = UUID.nameUUIDFromBytes(("buddy-world:" + name + ":" + seed)
+                .getBytes(StandardCharsets.UTF_8));
+        o.addProperty("connected", true);
+        o.addProperty("world_key", "mc:" + id);
+        o.addProperty("display_name", name);
+        o.addProperty("kind", "neoforge");
+        o.addProperty("account_model", "generated-body");
+        o.addProperty("persistence", "local-playerdata");
+        o.addProperty("online", rosterSnapshot.size());
+        JsonArray caps = new JsonArray();
+        for (String cap : List.of("status", "scan", "move", "work", "fight", "inv", "gear",
+                "container", "furnace", "time", "use", "build", "shape", "locate",
+                "bubble", "think", "consent", "skin", "voice")) {
+            caps.add(cap);
+        }
+        o.add("capabilities", caps);
+        return o;
+    }
+
+    /**
+     * Log a Buddy out like a real player: mark it outside, keep its
+     * playerdata, then reconcile. The next summon reuses the same UUID and
+     * restores position/inventory from playerdata.
+     */
+    public boolean despawn(UUID companion) {
+        net.minecraft.server.MinecraftServer server = ServerLifecycle.running();
+        if (server == null) return false;
+        java.util.concurrent.CompletableFuture<Boolean> done = new java.util.concurrent.CompletableFuture<>();
+        server.execute(() -> {
+            try {
+                CompanionRegistry.get(server).markOutside(companion, Attendance.Outside.byOwner());
+                Companions.reconcileCompanion(server, companion);
+                done.complete(true);
+            } catch (RuntimeException failed) {
+                Constants.LOG.warn("[buddy-msp] could not despawn {}", companion, failed);
+                done.complete(false);
+            }
+        });
+        try {
+            return done.get(15, TimeUnit.SECONDS);
+        } catch (Exception failed) {
+            Constants.LOG.warn("[buddy-msp] despawn {} timed out", companion, failed);
+            return false;
+        }
     }
 
     public String endpoint() {

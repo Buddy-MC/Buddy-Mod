@@ -28,6 +28,8 @@ final class MspTools {
 
     List<MspManifest.ToolSpec> specs() {
         List<MspManifest.ToolSpec> out = new ArrayList<>();
+        out.add(tool("buddy_world", "Describe this Hand's world: stable world key, name, kind, capabilities and body-account model.",
+                schema(object(), List.of())));
         out.add(tool("buddy_list", "List the live buddies and who has claimed them.",
                 schema(object(), List.of())));
         out.add(tool("buddy_claim", "Claim a buddy for this connection before driving it.",
@@ -44,6 +46,13 @@ final class MspTools {
         out.add(tool("buddy_say", "Make a buddy speak in game. Requires a claim.",
                 schema(objectOf("companion", "string", "Buddy id or name.", "text", "string", "What to say."),
                         List.of("companion", "text"))));
+        out.add(tool("buddy_voice", "Speak a text chunk through the buddy's bound voice without adding a chat line. "
+                        + "Use this for sentence-level streaming from the model; set reset=true at a new turn to stop "
+                        + "the previous turn's audio. Requires a claim.",
+                schema(objectOf("companion", "string", "Buddy id or name.",
+                                "text", "string", "Text chunk to speak; omit when reset=true.",
+                                "reset", "boolean", "Stop the previous turn before speaking."),
+                        List.of("companion"))));
         out.add(tool("buddy_bubble", "Set the companion's head-bubble body text (client-side; no chat, no voice). "
                         + "Empty clears it.",
                 schema(objectOf("companion", "string", "Buddy id or name.", "text", "string", "Full text to show."),
@@ -53,6 +62,8 @@ final class MspTools {
                         List.of("companion", "thinking"))));
         out.add(tool("buddy_create", "Summon a new buddy by name.",
                 schema(objectOf("name", "string", "3-16 letters, digits or underscore."), List.of("name"))));
+        out.add(tool("buddy_despawn", "Log a buddy out like a real player. Keeps playerdata and inventory; summon brings it back.",
+                schema(objectOf("companion", "string", "Buddy id or name."), List.of("companion"))));
         out.add(tool("buddy_delete", "Dismiss a buddy permanently. Requires a claim.",
                 schema(objectOf("companion", "string", "Buddy id or name."), List.of("companion"))));
         out.add(tool("buddy_call", "Run a quick body tool and wait up to a few seconds. Long tools: use buddy_do.",
@@ -77,6 +88,7 @@ final class MspTools {
 
     JsonElement call(MspConnection conn, String name, JsonObject args) {
         return switch (name) {
+            case "buddy_world" -> mode.worldDescriptor();
             case "buddy_list" -> list();
             case "buddy_claim" -> mode.claim(conn, resolve(required(args, "companion")), optStr(args, "token"));
             case "buddy_release" -> {
@@ -104,6 +116,14 @@ final class MspTools {
                 o.addProperty("ok", Boolean.TRUE.equals(await(hands.say(c, required(args, "text")), 10)));
                 yield o;
             }
+            case "buddy_voice" -> {
+                UUID c = requireClaim(conn, resolve(required(args, "companion")));
+                boolean reset = args.has("reset") && args.get("reset").getAsBoolean();
+                String text = optStr(args, "text");
+                JsonObject o = new JsonObject();
+                o.addProperty("ok", Boolean.TRUE.equals(await(hands.voice(c, text, reset), 10)));
+                yield o;
+            }
             case "buddy_bubble" -> {
                 UUID c = requireClaim(conn, resolve(required(args, "companion")));
                 JsonObject o = new JsonObject();
@@ -120,6 +140,12 @@ final class MspTools {
             case "buddy_create" -> {
                 JsonObject o = new JsonObject();
                 o.addProperty("ok", Boolean.TRUE.equals(await(hands.create(required(args, "name")), 10)));
+                yield o;
+            }
+            case "buddy_despawn" -> {
+                UUID c = requireClaim(conn, resolve(required(args, "companion")));
+                JsonObject o = new JsonObject();
+                o.addProperty("ok", mode.despawn(c));
                 yield o;
             }
             case "buddy_delete" -> {
