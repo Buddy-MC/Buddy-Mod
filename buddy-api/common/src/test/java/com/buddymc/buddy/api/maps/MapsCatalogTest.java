@@ -93,6 +93,39 @@ class MapsCatalogTest {
         assertTrue(rain.getAsJsonArray("nodes").size() >= 1);
     }
 
+    @Test
+    void scansTheFullFlavorParentExampleWhenPresent() throws Exception {
+        Path example = Path.of("..", "..", "..", "MAPS", "examples",
+                "flavor-immersed-daily");
+        Assumptions.assumeTrue(Files.exists(example.resolve("modcard.json")),
+                "MAPS parent example checkout is not beside Buddy-Mod");
+
+        Path parentRoot = root.resolve("parent-root");
+        Path agent = parentRoot.resolve("agent");
+        Files.createDirectories(agent);
+        Files.copy(example.resolve("modcard.json"), agent.resolve("modcard.json"));
+        copyTree(example.resolve("playbook"), agent.resolve("playbook"));
+        copyTree(example.resolve("knowledge"), agent.resolve("knowledge"));
+
+        MapsCatalog catalog = MapsCatalog.scan(List.of("flavor_immersed_daily"),
+                (modId, path) -> parentRoot.resolve(path));
+
+        JsonObject mod = catalog.catalogJson().getAsJsonArray("mods").get(0).getAsJsonObject();
+        JsonObject counts = mod.getAsJsonObject("counts");
+        assertEquals(18, counts.get("sections").getAsInt());
+        assertEquals(11, counts.get("procedures").getAsInt());
+        assertEquals(4, counts.get("pitfalls").getAsInt());
+        assertEquals(27, counts.get("items").getAsInt());
+        assertEquals(24, counts.get("blocks").getAsInt());
+        assertEquals(10, catalog.coverage("flavor_immersed_daily")
+                .getAsJsonArray("mods").get(0).getAsJsonObject().get("deep_dives").getAsInt());
+
+        JsonObject board = catalog.search(JsonParser.parseString("""
+                {"mod":"flavor_immersed_daily","kind":"procedure","query":"砧板"}
+                """).getAsJsonObject());
+        assertTrue(board.getAsJsonArray("nodes").size() >= 1);
+    }
+
     private static void copyTree(Path from, Path to) throws Exception {
         Files.walk(from).forEach(source -> {
             try {

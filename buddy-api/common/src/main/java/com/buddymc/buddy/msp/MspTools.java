@@ -43,6 +43,8 @@ final class MspTools {
                                 "body", "boolean", "Include the markdown body."), List.of("id"))));
         out.add(tool("maps_coverage", "Show MAPS coverage counts for one or all mods.",
                 schema(objectOf("mod", "string", "Optional mod id."), List.of())));
+        out.add(tool("maps_reload", "Rescan MAPS drop-in files and return the new catalog.",
+                schema(object(), List.of())));
         out.add(tool("buddy_list", "List the live buddies and who has claimed them.",
                 schema(object(), List.of())));
         out.add(tool("buddy_claim", "Claim a buddy for this connection before driving it.",
@@ -108,6 +110,10 @@ final class MspTools {
                     args.has("body") && args.get("body").getAsBoolean());
             case "maps_coverage" -> MapsCatalog.shared().coverage(optStr(args, "mod") == null
                     ? "" : optStr(args, "mod"));
+            case "maps_reload" -> {
+                MapsCatalog.reload();
+                yield MapsCatalog.shared().catalogJson();
+            }
             case "buddy_list" -> list();
             case "buddy_claim" -> mode.claim(conn, resolve(required(args, "companion")), optStr(args, "token"));
             case "buddy_release" -> {
