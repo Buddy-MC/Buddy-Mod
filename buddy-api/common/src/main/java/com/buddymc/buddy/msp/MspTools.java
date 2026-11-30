@@ -1,6 +1,7 @@
 package com.buddymc.buddy.msp;
 
 import com.buddymc.buddy.api.agent.tool.BuddyTool;
+import com.buddymc.buddy.api.maps.MapsCatalog;
 import com.buddymc.buddy.api.mcp.server.ExternalHands;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
@@ -30,6 +31,18 @@ final class MspTools {
         List<MspManifest.ToolSpec> out = new ArrayList<>();
         out.add(tool("buddy_world", "Describe this Hand's world: stable world key, name, kind, capabilities and body-account model.",
                 schema(object(), List.of())));
+        out.add(tool("maps_catalog", "List installed mods that ship MAPS cards, with counts and priorities.",
+                schema(object(), List.of())));
+        out.add(tool("maps_search", "Search MAPS nodes by mod, kind, priority, stage or text; returns summaries.",
+                schema(objectOf("mod", "string", "Mod id.", "kind", "string", "section/procedure/...",
+                                "priority", "string", "P0/P1/P2", "stage", "string", "stage id",
+                                "query", "string", "Text filter.", "limit", "integer", "Max results."),
+                        List.of())));
+        out.add(tool("maps_get", "Read one MAPS node by id, optionally with its body.",
+                schema(objectOf("id", "string", "Node id, e.g. proc:watering-can.",
+                                "body", "boolean", "Include the markdown body."), List.of("id"))));
+        out.add(tool("maps_coverage", "Show MAPS coverage counts for one or all mods.",
+                schema(objectOf("mod", "string", "Optional mod id."), List.of())));
         out.add(tool("buddy_list", "List the live buddies and who has claimed them.",
                 schema(object(), List.of())));
         out.add(tool("buddy_claim", "Claim a buddy for this connection before driving it.",
@@ -89,6 +102,12 @@ final class MspTools {
     JsonElement call(MspConnection conn, String name, JsonObject args) {
         return switch (name) {
             case "buddy_world" -> mode.worldDescriptor();
+            case "maps_catalog" -> MapsCatalog.shared().catalogJson();
+            case "maps_search" -> MapsCatalog.shared().search(args);
+            case "maps_get" -> MapsCatalog.shared().get(required(args, "id"),
+                    args.has("body") && args.get("body").getAsBoolean());
+            case "maps_coverage" -> MapsCatalog.shared().coverage(optStr(args, "mod") == null
+                    ? "" : optStr(args, "mod"));
             case "buddy_list" -> list();
             case "buddy_claim" -> mode.claim(conn, resolve(required(args, "companion")), optStr(args, "token"));
             case "buddy_release" -> {
