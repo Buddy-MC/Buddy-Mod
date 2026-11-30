@@ -5,8 +5,12 @@ package com.buddymc.buddy.api.entity;
  * {@link Companions#reconcile} 的事,所有时机(登入登出、外部大脑连上断开、来访开始结束、下线命令、召唤)都只调它。
  *
  * <pre>
- * 该在线 = 名册里有她  且  主人在场({@code OwnerPresence.present})  且  没有被留在外面
+ * 该在线 = 名册里有她  且  主人在场({@code OwnerPresence.present})
+ *          且  有外接大脑持有她({@code BodyLease})  且  没有被留在外面
  * </pre>
+ *
+ * <p>最后一条“有大脑持有”把身体的所有权交回 Brain：没有 Brain 启动、没有
+ * claim 时，主人进入世界不会再自动把名册里的同伴全部带回来。
  */
 public final class Attendance {
 
@@ -51,10 +55,11 @@ public final class Attendance {
      *
      * @param outside      名册上她被留在外面的状态
      * @param ownerPresent 主人在不在场
+     * @param brainActive  Brain 是否正持有这只身体（{@link BodyLease}）
      * @param inWorld      她的身体此刻在不在世界里
      */
-    public static Move move(Outside outside, boolean ownerPresent, boolean inWorld) {
-        boolean shouldBeOnline = ownerPresent && !outside.isOutside();
+    public static Move move(Outside outside, boolean ownerPresent, boolean brainActive, boolean inWorld) {
+        boolean shouldBeOnline = ownerPresent && brainActive && !outside.isOutside();
         if (shouldBeOnline == inWorld) {
             return Move.STAY;
         }

@@ -345,7 +345,8 @@ public final class Companions {
         }
         BuddyPlayer body = BuddyPlayer.findByUuid(server, companionUuid);
         boolean ownerPresent = com.buddymc.buddy.api.owner.OwnerPresence.present(companionUuid);
-        switch (Attendance.move(entry.outside(), ownerPresent, body != null)) {
+        boolean brainActive = BodyLease.active(companionUuid);
+        switch (Attendance.move(entry.outside(), ownerPresent, brainActive, body != null)) {
             case BRING -> bringBack(server, companionUuid);
             case LOG_OUT -> logOut(server, body);
             case STAY -> { }

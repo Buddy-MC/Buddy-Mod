@@ -1,6 +1,7 @@
 package com.buddymc.buddy.msp;
 
 import com.buddymc.buddy.api.Constants;
+import com.buddymc.buddy.api.entity.BodyLease;
 import com.buddymc.buddy.api.entity.BuddyPlayer;
 import com.buddymc.buddy.api.entity.Companions;
 import com.buddymc.buddy.api.home.Home;
@@ -165,6 +166,7 @@ public final class MspMode {
                 // body is still live, so buddy_list/buddy_claim keep succeeding
                 // on a body that is no longer in the world.
                 Companions.offline(server, List.of(companion));
+                BodyLease.release(companion);
                 done.complete(true);
             } catch (RuntimeException failed) {
                 Constants.LOG.warn("[buddy-msp] could not despawn {}", companion, failed);
@@ -274,6 +276,7 @@ public final class MspMode {
             if (!rosterSnapshot.containsKey(c)) {
                 claims.remove(c);
                 stopTap(c);
+                BodyLease.release(c);
             }
         }
     }
@@ -302,6 +305,7 @@ public final class MspMode {
         if (s != null) s.stop();
         MspPublisher pub = publisher;
         if (pub != null) pub.close();
+        for (UUID leased : List.copyOf(claims.keySet())) BodyLease.release(leased);
         claims.clear();
         server = null;
         publisher = null;
@@ -351,6 +355,9 @@ public final class MspMode {
             startTap(companion);
             Constants.LOG.info("[buddy-msp] {} claimed by {}", nameOf(companion), peer);
         }
+        // The Brain now owns this body's online lifetime. Without this lease
+        // the next reconcile would treat her as un-driven and log her out.
+        BodyLease.lease(companion);
         JsonObject ok = new JsonObject();
         ok.addProperty("ok", true);
         ok.addProperty("companion", companion.toString());
@@ -367,6 +374,10 @@ public final class MspMode {
         if (config.cancelOnRelease() && tasks != null && tasks.runningFor(companion) > 0) {
             tasks.cancelRunning(companion);
         }
+        // Release is the end of the Brain's lease. A deliberate despawn already
+        // logged her out; a bare release logs her out on the next server tick.
+        BodyLease.release(companion);
+        reconcileOnServer(companion);
         Constants.LOG.info("[buddy-msp] {} released by {}", nameOf(companion), existing.peer());
     }
 
@@ -378,8 +389,17 @@ public final class MspMode {
                 if (config.cancelOnRelease() && tasks != null && tasks.runningFor(e.getKey()) > 0) {
                     tasks.cancelRunning(e.getKey());
                 }
+                BodyLease.release(e.getKey());
+                reconcileOnServer(e.getKey());
             }
         }
+    }
+
+    /** No Brain, no body: reconcile after a lease change on the server thread. */
+    private static void reconcileOnServer(UUID companion) {
+        net.minecraft.server.MinecraftServer server = ServerLifecycle.running();
+        if (server == null) return;
+        server.execute(() -> Companions.reconcileCompanion(server, companion));
     }
 
     public boolean claimedBy(MspConnection conn, UUID companion) {
