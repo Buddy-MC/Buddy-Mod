@@ -9,13 +9,18 @@ import com.buddymc.buddy.api.sdk.Pending;
 import com.buddymc.buddy.api.sdk.ServerCall;
 import com.buddymc.buddy.script.ApiError;
 import com.buddymc.buddy.script.ErrorKind;
+import com.buddymc.maps.api.MapsAction;
+import com.buddymc.maps.api.MapsActionScope;
+import com.buddymc.maps.api.MapsActionResult;
 import com.buddymc.maps.api.MapsApi;
+import com.buddymc.maps.api.MapsContext;
 import com.buddymc.maps.api.MapsEvent;
 import com.buddymc.maps.api.MapsObservation;
 import com.buddymc.maps.api.SubjectRef;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
+import net.minecraft.server.level.ServerPlayer;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -106,6 +111,57 @@ public final class MapsTools {
                     }));
         }
         return pending;
+    }
+
+    /** 对一个已打开的机器执行语义动作；菜单作用域的动作要求菜单仍属于这台机器。 */
+    public record Act(
+            @Doc("Action id, e.g. digital_miner.set_radius.") String action,
+            @Doc("Dimension id; omit for the dimension you are in.") Optional<String> dimension,
+            @Doc("Block x.") int x,
+            @Doc("Block y.") int y,
+            @Doc("Block z.") int z,
+            @Doc("New radius for set_radius.") Optional<Integer> radius,
+            @Doc("New min Y for set_y_range.") Optional<Integer> min_y,
+            @Doc("New max Y for set_y_range.") Optional<Integer> max_y) {}
+
+    /** 动作结果；字段值统一转成字符串。 */
+    public record Acted(boolean ok, String failure_code, String message, Map<String, String> data) {}
+
+    @Fn("Act on a machine through its open menu; menu-scoped actions fail if the menu is closed or belongs to another block.")
+    @Example("buddy.maps.act({action=\"digital_miner.set_radius\", x=120, y=64, z=-35, radius=8})")
+    @Note("Open the machine first with buddy.use.block. Actions never write to a machine remotely.")
+    public static Acted act(ServerCall call, Act args) {
+        BuddyPlayer her = call.her();
+        SubjectRef subject = subject(her, args.dimension(), args.x(), args.y(), args.z());
+        Optional<MapsAction> found = MapsApi.action(subject, args.action());
+        if (found.isEmpty()) {
+            return new Acted(false, "no_action", "no action " + args.action() + " for " + subject.shortName(), Map.of());
+        }
+        MapsAction action = found.get();
+        boolean menuOpen = her.containerMenu != null && her.containerMenu.stillValid(her);
+        if (action.scope() == MapsActionScope.MENU) {
+            if (!menuOpen) {
+                return new Acted(false, "menu_closed", "open the machine menu first", Map.of());
+            }
+            if (!her.canInteractWithBlock(new net.minecraft.core.BlockPos(args.x(), args.y(), args.z()), 0.0)) {
+                return new Acted(false, "out_of_reach", "move closer to the machine", Map.of());
+            }
+        }
+        Map<String, Object> actionArgs = new LinkedHashMap<>();
+        args.radius().ifPresent(value -> actionArgs.put("radius", value));
+        args.min_y().ifPresent(value -> actionArgs.put("min_y", value));
+        args.max_y().ifPresent(value -> actionArgs.put("max_y", value));
+        MapsContext context = new MapsContext(
+                her.getUUID().toString(),
+                her.getServer() == null ? "server" : her.getServer().getWorldData().getLevelName(),
+                call.callId(),
+                menuOpen,
+                her.containerMenu,
+                her);
+        MapsActionResult result = MapsApi.act(context, subject, args.action(), actionArgs);
+        Map<String, String> data = new LinkedHashMap<>();
+        result.data().forEach((key, value) -> data.put(key, String.valueOf(value)));
+        return new Acted(result.ok(), result.failureCode(), result.message(), data);
     }
 
     private static SubjectRef subject(BuddyPlayer her, Optional<String> dimension, int x, int y, int z) {
