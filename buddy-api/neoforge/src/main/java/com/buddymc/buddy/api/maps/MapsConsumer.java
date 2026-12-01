@@ -1,6 +1,7 @@
 package com.buddymc.buddy.api.maps;
 
 import com.buddymc.buddy.api.BuddyPlugins;
+import com.buddymc.buddy.api.script.BuiltinModules;
 
 /**
  * 把可选的 maps-api 观察入口接到 Buddy 的脚本 API。
@@ -14,7 +15,55 @@ public final class MapsConsumer {
 
     public static void install() {
         BuddyPlugins.registerHost(buddy -> buddy.api("maps",
-                "Read-only MAPS Part II observations. Available only when the maps-api mod is installed.",
+                "Read-only MAPS Part II observations and script-scoped event waits. "
+                        + "Call buddy.maps.observe(...) to read, buddy.maps.await(...) to wait for one event; "
+                        + "available only when the maps-api mod is installed.",
                 MapsTools.class));
+        BuiltinModules.register("buddy.event", """
+                ---Script-scoped MAPS event callbacks.
+                ---Register handlers, then call buddy.event.wait(...) to wait for one event and dispatch it.
+                local M = {}
+                local handlers = {}
+
+                ---@param event_type string|nil nil or "" means every event
+                ---@param subject table|nil reserved for future subject filters
+                ---@param fn function receives the event; return true when handled
+                function M.on(event_type, subject, fn)
+                  handlers[#handlers + 1] = { type = event_type, subject = subject, fn = fn }
+                  return #handlers
+                end
+
+                ---Wait for one MAPS event and call the matching handlers.
+                ---@param opts table passed to buddy.maps.await
+                function M.wait(opts)
+                  local ev = buddy.maps.await(opts)
+                  if not ev.ok then
+                    return ev
+                  end
+                  ev.handled = false
+                  for _, h in ipairs(handlers) do
+                    if h.type == nil or h.type == "" or h.type == ev.type then
+                      local handled = h.fn(ev)
+                      if handled then
+                        ev.handled = true
+                      end
+                    end
+                  end
+                  return ev
+                end
+
+                ---Keep waiting, dispatching each event until one fails.
+                ---@param opts table passed to buddy.maps.await
+                function M.loop(opts)
+                  while true do
+                    local ev = M.wait(opts)
+                    if not ev.ok then
+                      return ev
+                    end
+                  end
+                end
+
+                return M
+                """);
     }
 }

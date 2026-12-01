@@ -79,8 +79,10 @@ public class BuddyMod {
                     .getMethod("install")
                     .invoke(null);
         } catch (ReflectiveOperationException | LinkageError failure) {
+            Throwable cause = failure instanceof java.lang.reflect.InvocationTargetException invocation
+                    && invocation.getCause() != null ? invocation.getCause() : failure;
             Constants.LOG.warn("[buddy] maps-api is loaded but its Buddy consumer could not be installed: {}",
-                    failure.toString());
+                    cause.toString(), cause);
         }
     }
 
