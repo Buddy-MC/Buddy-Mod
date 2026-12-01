@@ -60,3 +60,10 @@ include('plugins:ftbquests')
 include('plugins:kubejs')
 // JEI 联动:纯客户端模组,NeoForge 与 Fabric 共用一份,编译对着原版与 JEI 的公共 API(见 plugins/jei/build.gradle)
 include('plugins:jei')
+
+// maps-api 独立构建:Buddy 只在其存在时消费，不内嵌、不硬依赖。
+includeBuild('../maps-api') {
+    dependencySubstitution {
+        substitute module('com.buddymc.maps:common') using project(':common')
+    }
+}

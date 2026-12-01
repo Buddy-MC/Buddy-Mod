@@ -62,7 +62,26 @@ public class BuddyMod {
                         com.buddymc.buddy.api.platform.ServerLifecycle.fireReloaded()));
 
         CommonClass.init();
+        installOptionalMapsConsumer();
         Constants.LOG.info("Buddy mod initialised on NeoForge.");
+    }
+
+    /**
+     * maps-api 是可选模组。这里用反射加载消费者，避免它缺席时 Buddy 在
+     * 类验证阶段因为缺 maps-api 类型而启动失败。
+     */
+    private static void installOptionalMapsConsumer() {
+        if (!net.neoforged.fml.ModList.get().isLoaded("maps_api")) {
+            return;
+        }
+        try {
+            Class.forName("com.buddymc.buddy.api.maps.MapsConsumer")
+                    .getMethod("install")
+                    .invoke(null);
+        } catch (ReflectiveOperationException | LinkageError failure) {
+            Constants.LOG.warn("[buddy] maps-api is loaded but its Buddy consumer could not be installed: {}",
+                    failure.toString());
+        }
     }
 
     private static void registerPayloads(RegisterPayloadHandlersEvent event) {
