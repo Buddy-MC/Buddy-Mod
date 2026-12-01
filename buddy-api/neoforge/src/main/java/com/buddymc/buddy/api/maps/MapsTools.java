@@ -113,6 +113,42 @@ public final class MapsTools {
         return pending;
     }
 
+    /** 打开哪个方块的菜单。 */
+    public record Open(
+            @Doc("Dimension id; omit for the dimension you are in.") Optional<String> dimension,
+            @Doc("Block x.") int x,
+            @Doc("Block y.") int y,
+            @Doc("Block z.") int z) {}
+
+    /** 打开结果。 */
+    public record Opened(boolean ok, String failure_code, String message, String menu_class) {}
+
+    @Fn("Open a block's menu like a player, keeping it open for maps.act.")
+    @Example("buddy.maps.open({x=120, y=64, z=-35})")
+    @Note("The block must have a MAPS Provider that supports opening and be within reach. Close it with buddy.maps.close().")
+    public static Opened open(ServerCall call, Open args) {
+        BuddyPlayer her = call.her();
+        SubjectRef subject = subject(her, args.dimension(), args.x(), args.y(), args.z());
+        MapsContext context = new MapsContext(
+                her.getUUID().toString(),
+                her.getServer() == null ? "server" : her.getServer().getWorldData().getLevelName(),
+                call.callId(), false, her.containerMenu, her);
+        MapsActionResult result = MapsApi.open(context, subject);
+        return new Opened(result.ok(), result.failureCode(), result.message(),
+                String.valueOf(result.data().getOrDefault("menu", "")));
+    }
+
+    @Fn("Close the menu opened by buddy.maps.open.")
+    @Example("buddy.maps.close()")
+    public static boolean close(ServerCall call) {
+        BuddyPlayer her = call.her();
+        if (her.containerMenu != null && her.containerMenu != her.inventoryMenu) {
+            her.closeContainer();
+            return true;
+        }
+        return false;
+    }
+
     /** 对一个已打开的机器执行语义动作；菜单作用域的动作要求菜单仍属于这台机器。 */
     public record Act(
             @Doc("Action id, e.g. digital_miner.set_radius.") String action,
