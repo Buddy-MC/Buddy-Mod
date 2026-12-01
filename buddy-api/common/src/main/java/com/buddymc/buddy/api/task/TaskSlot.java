@@ -88,7 +88,7 @@ final class TaskSlot {
 
     /** 被抢占这一刻不算它的预算:deadline 往后推一刻(只会往后,不会往前)。 */
     void freeze() {
-        if (record != null && record.getState() == TaskState.RUNNING) {
+        if (record != null && record.getState() == TaskState.RUNNING && record.extendDeadlineWhenFrozen()) {
             record.extendDeadlineTo(record.getDeadlineGameTime() + 1);
         }
     }
@@ -99,7 +99,16 @@ final class TaskSlot {
      * 结果送出为止,不能等这个槽下次赢了才结算。
      */
     void settleIfTerminal(BuddyPlayer companion) {
-        if (record != null && record.getState().isTerminal()) {
+        if (record == null) {
+            return;
+        }
+        // 等待类任务的 deadline 不随抢占续命；即使这一刻没拿到身体，也要按绝对时间收尾。
+        if (record.getState() == TaskState.RUNNING
+                && !record.extendDeadlineWhenFrozen()
+                && companion.level().getGameTime() >= record.getDeadlineGameTime()) {
+            record.setState(TaskState.TIMEOUT);
+        }
+        if (record.getState().isTerminal()) {
             settle(companion);
         }
     }

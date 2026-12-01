@@ -26,6 +26,11 @@ public final class WaitTaskRecord extends TaskRecord<Double> {
     }
 
     @Override
+    public boolean extendDeadlineWhenFrozen() {
+        return false;
+    }
+
+    @Override
     public String describe() {
         return getToolName() + " " + seconds + "s";
     }

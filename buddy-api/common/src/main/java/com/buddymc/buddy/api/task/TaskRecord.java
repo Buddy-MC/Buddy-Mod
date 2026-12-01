@@ -121,6 +121,16 @@ public abstract class TaskRecord<V> {
         return (V) done.value();
     }
 
+    /**
+     * 被反射抢占、这一槽没拿到身体时，deadline 要不要跟着往后推。
+     *
+     * <p>大多数任务要：被抢占不是它的错，等它重新拿到身体再算预算。等待类任务不要——它等的就是绝对时间，
+     * 否则一个夜里一直有怪、 reflector 一直抢身体，wait 就会被无限续命，永远不结束。
+     */
+    public boolean extendDeadlineWhenFrozen() {
+        return true;
+    }
+
     /** Push the deadline later (never earlier). Tick-thread only, like all reads. */
     public final void extendDeadlineTo(long gameTime) {
         if (gameTime > deadlineGameTime) deadlineGameTime = gameTime;
