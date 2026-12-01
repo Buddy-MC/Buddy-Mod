@@ -28,8 +28,6 @@ include('buddy:common')
 include('buddy:neoforge')
 include('buddy-api:common')
 include('buddy-api:neoforge')
-// maps-api: Map Agent Playability Specification 的 Part II 中性接口。纯 JVM，独立于 Buddy。
-include('maps-api:common')
 // buddy-store:落盘的两种基础件(只追加日志、小文档),纯 JVM、只依赖 Gson,被 ai 依赖(详见 store/build.gradle 头注)。
 include('store')
 // buddy-ai:LLM 连接层,纯 JVM、与 MC 版本无关(详见 ai/build.gradle 头注)。
