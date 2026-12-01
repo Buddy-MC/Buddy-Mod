@@ -81,6 +81,7 @@ jar {
 }
 
 processResources {
+    filteringCharset = 'UTF-8'
     var expandProps = [
             'version'                      : version,
             'group'                        : project.group, //Else we target the task's group.
