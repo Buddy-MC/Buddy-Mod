@@ -33,10 +33,21 @@ public final class MapsConsumer {
                   return #handlers
                 end
 
+                local function wait_opts(opts)
+                  return {
+                    event_type = opts.event_type,
+                    dimension = opts.dimension,
+                    x = opts.x,
+                    y = opts.y,
+                    z = opts.z,
+                    seconds = opts.seconds
+                  }
+                end
+
                 ---Wait for one MAPS event and call the matching handlers.
                 ---@param opts table passed to buddy.maps.await
                 function M.wait(opts)
-                  local ev = buddy.maps.await(opts)
+                  local ev = buddy.maps.await(wait_opts(opts))
                   if not ev.ok then
                     return ev
                   end
@@ -52,15 +63,21 @@ public final class MapsConsumer {
                   return ev
                 end
 
-                ---Keep waiting, dispatching each event until one fails.
-                ---@param opts table passed to buddy.maps.await
+                ---Keep waiting, dispatching each event until a wait fails or max_events is reached.
+                ---@param opts table passed to buddy.maps.await, plus max_events (default 100)
                 function M.loop(opts)
-                  while true do
+                  local max_events = opts.max_events or 100
+                  for _ = 1, max_events do
                     local ev = M.wait(opts)
                     if not ev.ok then
                       return ev
                     end
                   end
+                  return {
+                    ok = false,
+                    failure_code = "loop_limit",
+                    message = "event loop reached max_events=" .. max_events
+                  }
                 end
 
                 return M
