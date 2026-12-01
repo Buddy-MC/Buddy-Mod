@@ -38,6 +38,11 @@ group = 'com.buddymc.buddy'
 base { archivesName = "buddy-plugin-${project.name}-${minecraft_version}" }
 java { toolchain.languageVersion = JavaLanguageVersion.of(java_version) }
 
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs.add('-parameters')
+}
+
 dependencies {
     // 复现第三方插件的类路径:ai / script / agent / permission / ui 是他们经 POM 传递依赖拿到的模块
     // (BuddyTool 继承的 IToolSpec 在 ai 里)。瘦 api jar 由联动按平台自己挑,见上。
