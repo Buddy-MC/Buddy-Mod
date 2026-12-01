@@ -141,7 +141,11 @@ public final class MapsTools {
             return new Acted(false, "no_action", "no action " + args.action() + " for " + subject.shortName(), Map.of());
         }
         MapsAction action = found.get();
-        boolean menuOpen = her.containerMenu != null && her.containerMenu.stillValid(her);
+        // A fake player always has its own InventoryMenu when no container is open.
+        // Treating that as "a menu is open" made every action fail as wrong_menu.
+        boolean menuOpen = her.containerMenu != null
+                && her.containerMenu != her.inventoryMenu
+                && her.containerMenu.stillValid(her);
         if (action.scope() == MapsActionScope.MENU) {
             if (!menuOpen) {
                 return new Acted(false, "menu_closed", "open the machine menu first", Map.of());
