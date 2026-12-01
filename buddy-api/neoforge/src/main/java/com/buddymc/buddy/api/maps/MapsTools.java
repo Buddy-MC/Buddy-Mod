@@ -122,7 +122,10 @@ public final class MapsTools {
             @Doc("Block z.") int z,
             @Doc("New radius for set_radius.") Optional<Integer> radius,
             @Doc("New min Y for set_y_range.") Optional<Integer> min_y,
-            @Doc("New max Y for set_y_range.") Optional<Integer> max_y) {}
+            @Doc("New max Y for set_y_range.") Optional<Integer> max_y,
+            @Doc("Exact item id for add_item_filter.") Optional<String> item,
+            @Doc("Item tag for add_tag_filter, e.g. c:ores.") Optional<String> tag,
+            @Doc("Mod id for add_modid_filter.") Optional<String> mod_id) {}
 
     /** 动作结果；字段值统一转成字符串。 */
     public record Acted(boolean ok, String failure_code, String message, Map<String, String> data) {}
@@ -151,6 +154,9 @@ public final class MapsTools {
         args.radius().ifPresent(value -> actionArgs.put("radius", value));
         args.min_y().ifPresent(value -> actionArgs.put("min_y", value));
         args.max_y().ifPresent(value -> actionArgs.put("max_y", value));
+        args.item().ifPresent(value -> actionArgs.put("item", value));
+        args.tag().ifPresent(value -> actionArgs.put("tag", value));
+        args.mod_id().ifPresent(value -> actionArgs.put("mod_id", value));
         MapsContext context = new MapsContext(
                 her.getUUID().toString(),
                 her.getServer() == null ? "server" : her.getServer().getWorldData().getLevelName(),
