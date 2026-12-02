@@ -17,7 +17,7 @@ public final class MapsConsumer {
         BuddyPlugins.registerHost(buddy -> buddy.api("maps",
                 "Read-only MAPS Part II observations and script-scoped event waits. "
                         + "Call buddy.maps.observe(...) to read, buddy.maps.await(...) to wait for one event, "
-                        + "buddy.maps.open(...) then buddy.maps.act(...) to configure an open machine, buddy.maps.open_item(...) for a worn backpack; "
+                        + "buddy.maps.open(...) then buddy.maps.act(...) to configure an open machine, buddy.maps.open_item(...) for a worn backpack, then buddy.maps.backpack_act(...); "
                         + "available only when the maps-api mod is installed.",
                 MapsTools.class));
         BuiltinModules.register("buddy.event", """

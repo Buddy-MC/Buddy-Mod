@@ -196,6 +196,44 @@ public final class MapsTools {
         return new Observed(observation.ok(), observation.failureCode(), observation.message(), state);
     }
 
+    /** 对已打开的胸甲槽背包执行动作。 */
+    public record BackpackAct(
+            @Doc("Action id: backpack.insert, backpack.take or backpack.list.") String action,
+            @Doc("Item id for insert/take.") Optional<String> item,
+            @Doc("How many.") Optional<Integer> count) {}
+
+    @Fn("Act on the worn backpack's open menu: insert, take or list.")
+    @Example("buddy.maps.backpack_act({action=\"backpack.insert\", item=\"minecraft:iron_ingot\", count=3})")
+    @Note("Call buddy.maps.open_item({slot=\"chest\"}) first; use buddy.maps.close() afterwards.")
+    public static Acted backpack_act(ServerCall call, BackpackAct args) {
+        BuddyPlayer her = call.her();
+        String owner = her.getUUID().toString();
+        String dimension = her.level().dimension().location().toString();
+        SubjectRef subject = SubjectRef.item(
+                her.getServer() == null ? "server" : her.getServer().getWorldData().getLevelName(),
+                dimension, owner, "chest");
+        Optional<MapsAction> found = MapsApi.action(subject, args.action());
+        if (found.isEmpty()) {
+            return new Acted(false, "no_action", "no action " + args.action() + " for " + subject.shortName(), Map.of());
+        }
+        boolean menuOpen = her.containerMenu != null
+                && her.containerMenu != her.inventoryMenu
+                && her.containerMenu.stillValid(her);
+        if (found.get().scope() == MapsActionScope.MENU && !menuOpen) {
+            return new Acted(false, "menu_closed", "open the backpack first", Map.of());
+        }
+        Map<String, Object> actionArgs = new LinkedHashMap<>();
+        args.item().ifPresent(value -> actionArgs.put("item", value));
+        args.count().ifPresent(value -> actionArgs.put("count", value));
+        MapsContext context = new MapsContext(owner,
+                her.getServer() == null ? "server" : her.getServer().getWorldData().getLevelName(),
+                call.callId(), menuOpen, her.containerMenu, her);
+        MapsActionResult result = MapsApi.act(context, subject, args.action(), actionArgs);
+        Map<String, String> data = new LinkedHashMap<>();
+        result.data().forEach((key, value) -> data.put(key, String.valueOf(value)));
+        return new Acted(result.ok(), result.failureCode(), result.message(), data);
+    }
+
     /** 对一个已打开的机器执行语义动作；菜单作用域的动作要求菜单仍属于这台机器。 */
     public record Act(
             @Doc("Action id, e.g. digital_miner.set_radius.") String action,
