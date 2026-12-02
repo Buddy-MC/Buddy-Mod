@@ -18,6 +18,7 @@ import com.buddymc.maps.api.MapsEvent;
 import com.buddymc.maps.api.MapsObservation;
 import com.buddymc.maps.api.SubjectRef;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.server.level.ServerPlayer;
@@ -194,6 +195,33 @@ public final class MapsTools {
         Map<String, String> state = new LinkedHashMap<>();
         observation.state().forEach((key, value) -> state.put(key, String.valueOf(value)));
         return new Observed(observation.ok(), observation.failureCode(), observation.message(), state);
+    }
+
+    /** 查询这台机器/物品当前可用的动作。 */
+    public record Actions(
+            @Doc("Currently only block.") Optional<String> kind,
+            @Doc("Dimension id; omit for the dimension you are in.") Optional<String> dimension,
+            @Doc("Block x.") int x,
+            @Doc("Block y.") int y,
+            @Doc("Block z.") int z) {}
+
+    public record ActionInfo(String id, String summary, String scope) {}
+
+    public record Available(boolean ok, String failure_code, String message, List<ActionInfo> actions) {}
+
+    @Fn("List the MAPS actions available for this block, without loading every action in the world.")
+    @Example("buddy.maps.actions({x=120, y=64, z=-35})")
+    @Note("Call this near/open on a machine before guessing an action id; the list is per subject.")
+    public static Available actions(ServerCall call, Actions args) {
+        BuddyPlayer her = call.her();
+        SubjectRef subject = subject(her, args.dimension(), args.x(), args.y(), args.z());
+        if (MapsApi.find(subject).isEmpty()) {
+            return new Available(false, "no_provider", "no MAPS provider supports " + subject.shortName(), List.of());
+        }
+        List<ActionInfo> actions = MapsApi.actions(subject).stream()
+                .map(action -> new ActionInfo(action.id(), action.summary(), action.scope().name().toLowerCase()))
+                .toList();
+        return new Available(true, "", "", actions);
     }
 
     /** 对已打开的胸甲槽背包执行动作。 */
