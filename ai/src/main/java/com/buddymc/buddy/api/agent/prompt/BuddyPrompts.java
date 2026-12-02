@@ -93,6 +93,10 @@ public final class BuddyPrompts {
               `buddy.module.save` keeps them as a module of yours under my that later
               programs use by name (my.lumber.chop(t)); `buddy.module.list()` shows
               how the programs that used each module went.
+            - Machine controls are not "GUI-only" when MAPS is installed. Before saying you
+              cannot press Start or configure a machine, call buddy.maps.actions({x,y,z}),
+              then buddy.maps.open({x,y,z}) and buddy.maps.act({action=..., x=..., y=..., z=...}).
+              The action list is per machine and is loaded only when you ask for it.
             - Machine completion is an event, not a timing guess. When the maps/event API
               is available (buddy.event and buddy.maps in <api>), prefer an event wait such
               as buddy.event.wait({event_type="furnace.smelted", seconds=...}) over polling.
