@@ -149,6 +149,53 @@ public final class MapsTools {
         return false;
     }
 
+    /** 打开哪个物品绑定的界面，目前是胸甲槽背包。 */
+    public record OpenItem(
+            @Doc("Owner UUID; omit for this body.") Optional<String> owner,
+            @Doc("Item slot, currently chest.") Optional<String> slot,
+            @Doc("Dimension id; omit for the dimension you are in.") Optional<String> dimension) {}
+
+    @Fn("Open a worn backpack in the chest slot, like its B-key menu.")
+    @Example("buddy.maps.open_item({slot=\"chest\"})")
+    @Note("The actor must own the backpack. Close it with buddy.maps.close().")
+    public static Opened open_item(ServerCall call, OpenItem args) {
+        BuddyPlayer her = call.her();
+        String owner = args.owner().orElse(her.getUUID().toString());
+        String slot = args.slot().orElse("chest");
+        String dimension = args.dimension().orElseGet(() -> her.level().dimension().location().toString());
+        SubjectRef subject = SubjectRef.item(
+                her.getServer() == null ? "server" : her.getServer().getWorldData().getLevelName(),
+                dimension, owner, slot);
+        MapsContext context = new MapsContext(her.getUUID().toString(),
+                her.getServer() == null ? "server" : her.getServer().getWorldData().getLevelName(),
+                call.callId(), false, her.containerMenu, her);
+        MapsActionResult result = MapsApi.open(context, subject);
+        return new Opened(result.ok(), result.failureCode(), result.message(),
+                String.valueOf(result.data().getOrDefault("menu", "")));
+    }
+
+    /** 观察一个物品绑定的界面。 */
+    public record ObserveItem(
+            @Doc("Owner UUID; omit for this body.") Optional<String> owner,
+            @Doc("Item slot, currently chest.") Optional<String> slot,
+            @Doc("Dimension id; omit for the dimension you are in.") Optional<String> dimension) {}
+
+    @Fn("Read a worn backpack subject without opening it.")
+    @Example("buddy.maps.observe_item({slot=\"chest\"})")
+    public static Observed observe_item(ServerCall call, ObserveItem args) {
+        BuddyPlayer her = call.her();
+        String owner = args.owner().orElse(her.getUUID().toString());
+        String slot = args.slot().orElse("chest");
+        String dimension = args.dimension().orElseGet(() -> her.level().dimension().location().toString());
+        SubjectRef subject = SubjectRef.item(
+                her.getServer() == null ? "server" : her.getServer().getWorldData().getLevelName(),
+                dimension, owner, slot);
+        MapsObservation observation = MapsApi.observe(subject);
+        Map<String, String> state = new LinkedHashMap<>();
+        observation.state().forEach((key, value) -> state.put(key, String.valueOf(value)));
+        return new Observed(observation.ok(), observation.failureCode(), observation.message(), state);
+    }
+
     /** 对一个已打开的机器执行语义动作；菜单作用域的动作要求菜单仍属于这台机器。 */
     public record Act(
             @Doc("Action id, e.g. digital_miner.set_radius.") String action,
