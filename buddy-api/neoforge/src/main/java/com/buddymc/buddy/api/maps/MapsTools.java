@@ -161,7 +161,9 @@ public final class MapsTools {
             @Doc("New max Y for set_y_range.") Optional<Integer> max_y,
             @Doc("Exact item id for add_item_filter.") Optional<String> item,
             @Doc("Item tag for add_tag_filter, e.g. c:ores.") Optional<String> tag,
-            @Doc("Mod id for add_modid_filter.") Optional<String> mod_id) {}
+            @Doc("Mod id for add_modid_filter.") Optional<String> mod_id,
+            @Doc("Upgrade name for install_upgrade/remove_upgrade, e.g. speed.") Optional<String> upgrade,
+            @Doc("Number of upgrades.") Optional<Integer> count) {}
 
     /** 动作结果；字段值统一转成字符串。 */
     public record Acted(boolean ok, String failure_code, String message, Map<String, String> data) {}
@@ -197,6 +199,8 @@ public final class MapsTools {
         args.item().ifPresent(value -> actionArgs.put("item", value));
         args.tag().ifPresent(value -> actionArgs.put("tag", value));
         args.mod_id().ifPresent(value -> actionArgs.put("mod_id", value));
+        args.upgrade().ifPresent(value -> actionArgs.put("upgrade", value));
+        args.count().ifPresent(value -> actionArgs.put("count", value));
         MapsContext context = new MapsContext(
                 her.getUUID().toString(),
                 her.getServer() == null ? "server" : her.getServer().getWorldData().getLevelName(),
