@@ -1,0 +1,9 @@
+{
+  "id": "stage:fishing",
+  "goal": "完成第一次钓鱼并理解战斗输入",
+  "requires": ["stage:first-day"],
+  "actions": ["craft_rod", "cast", "fight", "land"],
+  "done_when": "成功钓到一条鱼，知道客户端输入的必要性",
+  "next": ["stage:economy"],
+  "pitfalls": ["pitfall:fishing-fake-player"]
+}

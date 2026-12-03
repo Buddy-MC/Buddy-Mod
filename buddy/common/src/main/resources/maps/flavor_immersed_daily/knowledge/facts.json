@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "mod": "flavor_immersed_daily",
+  "source": "guide:2026-11-27",
+  "namespaces": {
+    "main": "flavor_immersed_daily",
+    "kitchen": "fidworkblock"
+  },
+  "loaders": {
+    "neoforge": {
+      "minecraft": "1.21.1",
+      "block_interaction": ["useItemOn", "useWithoutItem"],
+      "empty_hand_without_item": true
+    },
+    "forge": {
+      "minecraft": "1.20.1",
+      "block_interaction": ["use(Level, BlockPos, Player, InteractionHand, BlockHitResult)"]
+    }
+  },
+  "appliances": [
+    "choppingboard",
+    "meatmincer",
+    "mortar",
+    "squeezingmachine",
+    "jar",
+    "teapot",
+    "pot",
+    "pressurecooker",
+    "dryer",
+    "wok",
+    "fryingpan",
+    "steambox"
+  ],
+  "heating_blocks": [
+    "fidworkblock:stove",
+    "fidworkblock:dryer",
+    "minecraft:magma_block",
+    "farm_and_charm:stove",
+    "farmersdelight:stove",
+    "kaleidoscope_cookery:stove"
+  ],
+  "slots": {
+    "pot": {
+      "inputs": "0..5",
+      "container": 6,
+      "output": 7
+    },
+    "fridge": {
+      "storage": "0..26",
+      "tempering_input": 27,
+      "tempering_output": 28,
+      "freezing_input": 29,
+      "freezing_output": 30
+    },
+    "meatmincer": {
+      "note": "read the block entity/state; cover is a separate item"
+    }
+  },
+  "menus": [
+    "fidworkblock:cooking",
+    "flavor_immersed_daily:fridge_menu",
+    "flavor_immersed_daily:egg_breaking_machine_menu",
+    "flavor_immersed_daily:crop_conversion_menu",
+    "flavor_immersed_daily:mooncake_mold_menu",
+    "flavor_immersed_daily:raddles_owner_menu"
+  ],
+  "recipe_types": {
+    "flavor_immersed_daily:egg_breaking": 33,
+    "flavor_immersed_daily:fridge_tempering": 1,
+    "flavor_immersed_daily:fridge_freezing": 2,
+    "flavor_immersed_daily:wood_basin": "runtime",
+    "flavor_immersed_daily:crop_conversion": 79,
+    "fidworkblock:cooking": 398
+  },
+  "data_dirs": [
+    "data/<namespace>/recipe/ (Neo)",
+    "data/<namespace>/recipes/ (Forge)",
+    "data/<namespace>/butchering/*.json",
+    "data/<namespace>/choppingboard_mob/*.json",
+    "data/<namespace>/basin_wash/*.json",
+    "data/flavor_immersed_daily/drop_tables/butcher/*.json"
+  ],
+  "no_unified_api": true,
+  "notes": [
+    "RecipeManager and runtime registry are authoritative.",
+    "Argo is optional and not part of this package.",
+    "Many outputs spawn as ItemEntity near the device."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "flavor_immersed_daily",
+  "name": "烟火凡人心 / Flavor Immersed Daily",
+  "version": "1.21.1-neoforge-2026.11.26",
+  "environment": "both",
+  "minecraft": "1.21.1 / 1.20.1",
+  "loaders": ["neoforge", "forge"],
+  "optional": ["farmersdelight", "kaleidoscope_cookery", "farm_and_charm", "thirst", "botanypots"],
+  "summary": "以食材、屠宰、厨具和加工链为核心的烹饪生活模组；厨具在 fidworkblock 命名空间。",
+  "agent": {
+    "one_liner": "先分清 flavor_immersed_daily 与 fidworkblock，再按“投料→启动→等待→领取→核验”使用每台设备。",
+    "entrypoints": [
+      "knowledge:playbook",
+      "knowledge:recipes",
+      "knowledge:menus"
+    ],
+    "domains": ["cooking", "food", "farming", "animals", "processing", "decoration"],
+    "knowledge": ["recipes", "uses", "info", "playbook", "menus"],
+    "good_at": [
+      "把砧板、绞肉机、煮锅、挂钩、木盆等设备的交互拆成可验证步骤",
+      "读取设备状态、菜单槽位和配方类型",
+      "识别 NeoForge 1.21.1 与 Forge 1.20.1 的交互差异"
+    ],
+    "not_good_at": [
+      "把 fidworkblock 的厨具当成 flavor_immersed_daily 的物品",
+      "把右键 SUCCESS 直接当成加工成功",
+      "在没有真实菜单/ServerPlayer 时假定 GUI 已可用",
+      "假设 Argo 一定已安装"
+    ],
+    "permissions": ["owner", "claims", "consent"],
+    "limitations": [
+      "没有统一 fid:interact 命令、HTTP 接口或全设备 RPC",
+      "很多设备产物直接掉地，不进入机器输出槽",
+      "Neo/Forge 的空手与 useItemOn 路由不同",
+      "数据包、KubeJS、配置和第三方模组会改变配方与可用物品"
+    ]
+  },
+  "maps": {
+    "level": 1,
+    "spec": "0.1"
+  }
+}

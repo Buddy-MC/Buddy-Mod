@@ -1,0 +1,10 @@
+{
+  "id": "pitfall:trough-capability",
+  "symptom": "漏斗/管道无法自动给食槽投料",
+  "cause": "食槽 BE 只持有 SimpleContainer，未发现标准 ItemHandler.BLOCK 注册",
+  "fix": "玩家右键投料，或为 BE 写专用适配并 setChanged；不要假设通用能力",
+  "severity": "medium",
+  "irreversible": false,
+  "source": "herding/FeedingTroughBlockEntity.java",
+  "confidence": "medium"
+}

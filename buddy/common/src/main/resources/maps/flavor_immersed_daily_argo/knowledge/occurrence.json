@@ -1,0 +1,7 @@
+{
+  "occurrences": [],
+  "notes": [
+    "这份源码扫描指南没有给出作物/动物的生物群系、Y 范围或结构分布。",
+    "occurrence 需要 worldgen 数据、实际 scan/locate 或额外的整合包知识；不能用未验证文本补。"
+  ]
+}

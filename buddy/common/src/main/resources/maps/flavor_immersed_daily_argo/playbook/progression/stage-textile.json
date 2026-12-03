@@ -1,0 +1,18 @@
+{
+  "id": "stage:textile",
+  "goal": "建立蚕/丝绸/缝纫循环",
+  "requires": [
+    "stage:farm"
+  ],
+  "actions": [
+    "insect_net",
+    "incubator",
+    "silk",
+    "sewing"
+  ],
+  "done_when": "能产出丝绸并完成一次缝纫",
+  "next": [
+    "stage:vehicles"
+  ],
+  "priority": "P2"
+}

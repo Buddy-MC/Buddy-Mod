@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "mod": "flavor_immersed_daily_argo",
+  "notes": [
+    "This is a capability index, not a stable public SDK.",
+    "Use player-equivalent interactions; internal manager methods are version-specific."
+  ],
+  "capabilities": [
+    {
+      "id": "sickle",
+      "applies_to": { "item": "flavor_immersed_daily_argo:sickle" },
+      "trigger": {
+        "kind": "useOn",
+        "target": "block",
+        "hand": "either",
+        "event": "RightClickBlock@HIGH",
+        "side": "server"
+      },
+      "player": { "type": "Player", "fake_player": "untested" },
+      "automation": {
+        "menu": "none",
+        "inventory_capability": "none",
+        "server_thread": "required"
+      },
+      "observe": {
+        "success": ["crop_age_reset", "drops", "durability_minus_one"],
+        "failure": ["PASS", "no_drops"]
+      },
+      "source": "item/SickleItem.java",
+      "confidence": "high"
+    },
+    {
+      "id": "watering-can",
+      "applies_to": { "item": "flavor_immersed_daily_argo:watering_can" },
+      "trigger": {
+        "kind": "useOn",
+        "target": "block",
+        "hand": "either",
+        "cadence": 4,
+        "event": "RightClickBlock@HIGH",
+        "side": "server"
+      },
+      "player": { "type": "Player", "fake_player": "untested" },
+      "automation": {
+        "menu": "none",
+        "inventory_capability": "none",
+        "server_thread": "required",
+        "tick_dependent": true
+      },
+      "observe": {
+        "success": ["water_damage", "crop_growth", "durability_delta"],
+        "failure": ["no_water", "progress_reset"]
+      },
+      "source": "item/WateringCanItem.java",
+      "confidence": "high"
+    },
+    {
+      "id": "feeding-trough",
+      "applies_to": { "block": "flavor_immersed_daily_argo:feeding_trough" },
+      "trigger": {
+        "kind": "useOn",
+        "target": "block",
+        "hand": "either",
+        "side": "server"
+      },
+      "player": { "type": "Player", "fake_player": "untested" },
+      "automation": {
+        "menu": "none",
+        "inventory_capability": "none",
+        "server_thread": "required",
+        "tick_dependent": true
+      },
+      "observe": {
+        "success": ["trough_slot", "animal_satiety", "animal_walks"],
+        "failure": ["SLOT_REJECTED", "no_random_tick"]
+      },
+      "source": "herding/FeedingTroughBlock.java",
+      "confidence": "medium"
+    },
+    {
+      "id": "chicken-coop",
+      "applies_to": { "block": "flavor_immersed_daily_argo:chicken_coop" },
+      "trigger": {
+        "kind": "useWithoutItem",
+        "target": "block",
+        "side": "server"
+      },
+      "player": {
+        "type": "ServerPlayer",
+        "fake_player": "limited",
+        "requires_client": true
+      },
+      "automation": {
+        "menu": "required",
+        "inventory_capability": "none",
+        "server_thread": "required",
+        "tick_dependent": true
+      },
+      "observe": {
+        "success": ["menu_open", "slot_0_hatch", "baby_entity"],
+        "failure": ["menu_rejected", "egg_not_mapped"]
+      },
+      "source": "herding/ChickenCoopBlock.java",
+      "confidence": "medium"
+    },
+    {
+      "id": "fishing-rod",
+      "applies_to": { "item": "flavor_immersed_daily_argo:fishing_rod" },
+      "trigger": {
+        "kind": "use",
+        "target": "air",
+        "hand": "either",
+        "side": "both"
+      },
+      "player": {
+        "type": "ServerPlayer",
+        "fake_player": "unsupported",
+        "requires_client": true
+      },
+      "automation": {
+        "menu": "none",
+        "inventory_capability": "none",
+        "server_thread": "required",
+        "tick_dependent": true
+      },
+      "observe": {
+        "success": ["hook", "fight_input", "catch"],
+        "failure": ["no_bite", "fight_lost", "client_input_missing"]
+      },
+      "source": "fishing/ModFishingHook.java",
+      "confidence": "medium"
+    },
+    {
+      "id": "atm-card",
+      "applies_to": { "item": "flavor_immersed_daily_argo:credit_card" },
+      "trigger": {
+        "kind": "menuButton",
+        "target": "menu",
+        "side": "server"
+      },
+      "player": {
+        "type": "ServerPlayer",
+        "fake_player": "limited",
+        "requires_client": true
+      },
+      "automation": {
+        "menu": "required",
+        "inventory_capability": "none",
+        "server_thread": "required"
+      },
+      "observe": {
+        "success": ["card_account", "card_items", "menu_message"],
+        "failure": ["not_owner", "wrong_slot", "menu_closed"]
+      },
+      "source": "economy/AtmMenu.java",
+      "confidence": "high"
+    }
+  ]
+}

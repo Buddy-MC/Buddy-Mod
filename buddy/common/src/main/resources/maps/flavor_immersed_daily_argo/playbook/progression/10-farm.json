@@ -1,0 +1,9 @@
+{
+  "id": "stage:farm",
+  "goal": "建立稳定作物与灌溉循环",
+  "requires": ["stage:first-day"],
+  "actions": ["find_crops", "craft_sickle", "plant", "water", "harvest"],
+  "done_when": "有可重复收获的作物，并知道洒水壶/灌溉的正确入口",
+  "next": ["stage:animals"],
+  "pitfalls": ["pitfall:sickle-wrong-block", "pitfall:watering-single-use"]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "stage:economy",
+  "goal": "理解银行卡/ATM/商店的最小资金流",
+  "requires": ["stage:farm", "stage:fishing"],
+  "actions": ["get_card", "deposit", "withdraw", "buy"],
+  "done_when": "卡面账户与卡内纸币的区别清楚，完成一次存取或购买",
+  "next": []
+}

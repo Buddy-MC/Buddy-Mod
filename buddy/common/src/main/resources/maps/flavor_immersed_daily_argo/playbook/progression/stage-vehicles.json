@@ -1,0 +1,15 @@
+{
+  "id": "stage:vehicles",
+  "goal": "使用无人机/手推车/收割机",
+  "requires": [
+    "stage:animals"
+  ],
+  "actions": [
+    "uav",
+    "handcart",
+    "harvester"
+  ],
+  "done_when": "至少一种载具能完成一次任务",
+  "next": [],
+  "priority": "P2"
+}

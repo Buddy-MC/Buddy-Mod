@@ -1,0 +1,1830 @@
+{
+  "schema": 1,
+  "mod": "flavor_immersed_daily_argo",
+  "source": "guide:2026-11-27 appendix",
+  "files": [
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/block/DosingTubeBlock.java",
+      "methods": [
+        {
+          "line": 179,
+          "signature": "protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/block/DosingTubeBlockEntity.java",
+      "methods": [
+        {
+          "line": 35,
+          "signature": "public static void tick(Level level, BlockPos pos, DosingTubeBlockEntity tube) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/block/EntityFoodDishBlock.java",
+      "methods": [
+        {
+          "line": 122,
+          "signature": "protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/block/FertileFarmlandBlock.java",
+      "methods": [
+        {
+          "line": 53,
+          "signature": "protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/block/FruitingLeavesBlock.java",
+      "methods": [
+        {
+          "line": 97,
+          "signature": "protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {"
+        },
+        {
+          "line": 174,
+          "signature": "protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,"
+        },
+        {
+          "line": 195,
+          "signature": "protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/block/HangingFruitBlock.java",
+      "methods": [
+        {
+          "line": 95,
+          "signature": "protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {"
+        },
+        {
+          "line": 131,
+          "signature": "protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/block/HopCropBlock.java",
+      "methods": [
+        {
+          "line": 120,
+          "signature": "public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {"
+        },
+        {
+          "line": 193,
+          "signature": "protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,"
+        },
+        {
+          "line": 250,
+          "signature": "protected net.minecraft.world.InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,"
+        },
+        {
+          "line": 306,
+          "signature": "public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {"
+        },
+        {
+          "line": 316,
+          "signature": "public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/block/MultiStageFoodBlock.java",
+      "methods": [
+        {
+          "line": 130,
+          "signature": "protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/block/ShepherdsPurseCropBlock.java",
+      "methods": [
+        {
+          "line": 76,
+          "signature": "public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,"
+        },
+        {
+          "line": 86,
+          "signature": "protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/block/WaterPipeBlock.java",
+      "methods": [
+        {
+          "line": 440,
+          "signature": "public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {"
+        },
+        {
+          "line": 460,
+          "signature": "public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/block/WaterSprinklerBlock.java",
+      "methods": [
+        {
+          "line": 112,
+          "signature": "public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {"
+        },
+        {
+          "line": 119,
+          "signature": "public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {"
+        },
+        {
+          "line": 130,
+          "signature": "private static void serverTick(ServerLevel level, BlockPos pos, BlockState state) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/block/WaterwheelBlockEntity.java",
+      "methods": [
+        {
+          "line": 31,
+          "signature": "public static void tick(Level level, BlockPos pos, BlockState state, WaterwheelBlockEntity waterwheel) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/block/WeatherInstrumentBlockEntity.java",
+      "methods": [
+        {
+          "line": 21,
+          "signature": "public static <T extends BlockEntity> void tick(Level level, BlockPos pos, BlockState state, T blockEntity) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/butchering/DeadAnimalEvents.java",
+      "methods": [
+        {
+          "line": 45,
+          "signature": "[事件] private static Map<EntityType<?>, Supplier<Item>> deadByAnimal() {"
+        },
+        {
+          "line": 72,
+          "signature": "[事件] public static void onAttackEntity(AttackEntityEvent event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/compat/ParentChoppingboardEvents.java",
+      "methods": [
+        {
+          "line": 16,
+          "signature": "[事件] public static void onRightClick(PlayerInteractEvent.RightClickBlock event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/creative/CreativeTabBanners.java",
+      "methods": [
+        {
+          "line": 63,
+          "signature": "[事件] public static void onScreenOpening(ScreenEvent.Opening event) {"
+        },
+        {
+          "line": 101,
+          "signature": "[事件] public static void onRenderBackground(ContainerScreenEvent.Render.Background event) {"
+        },
+        {
+          "line": 116,
+          "signature": "[事件] public static void onRenderForeground(ContainerScreenEvent.Render.Foreground event) {"
+        },
+        {
+          "line": 138,
+          "signature": "[事件] public static void onMousePressed(ScreenEvent.MouseButtonPressed.Pre event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/economy/AtmBlock.java",
+      "methods": [
+        {
+          "line": 90,
+          "signature": "protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,"
+        },
+        {
+          "line": 103,
+          "signature": "protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/economy/AtmMenu.java",
+      "methods": [
+        {
+          "line": 99,
+          "signature": "public boolean mayPlace(ItemStack s) {"
+        },
+        {
+          "line": 182,
+          "signature": "public boolean clickMenuButton(Player player, int id) {"
+        },
+        {
+          "line": 273,
+          "signature": "public ItemStack quickMoveStack(Player player, int index) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/economy/CateringBusinessLicenseBlock.java",
+      "methods": [
+        {
+          "line": 151,
+          "signature": "protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,"
+        },
+        {
+          "line": 160,
+          "signature": "protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,"
+        },
+        {
+          "line": 185,
+          "signature": "protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {"
+        },
+        {
+          "line": 198,
+          "signature": "protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/economy/CreditCardItem.java",
+      "methods": [
+        {
+          "line": 146,
+          "signature": "public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/economy/DeliveryCompassHud.java",
+      "methods": [
+        {
+          "line": 49,
+          "signature": "[事件] public static void onRenderGui(RenderGuiEvent.Post event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/economy/DeliveryManager.java",
+      "methods": [
+        {
+          "line": 198,
+          "signature": "public static void tick(MinecraftServer server) {"
+        },
+        {
+          "line": 231,
+          "signature": "[事件] public static void onServerTick(ServerTickEvent.Post event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/economy/EconomyCommands.java",
+      "methods": [
+        {
+          "line": 42,
+          "signature": "[事件] public static void onRegisterCommands(RegisterCommandsEvent event) {"
+        },
+        {
+          "line": 42,
+          "signature": "public static void onRegisterCommands(RegisterCommandsEvent event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/economy/MarketMenu.java",
+      "methods": [
+        {
+          "line": 38,
+          "signature": "public ItemStack quickMoveStack(Player player, int index) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/economy/NavPhoneItem.java",
+      "methods": [
+        {
+          "line": 37,
+          "signature": "public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/economy/OrderRecipeKeyMapping.java",
+      "methods": [
+        {
+          "line": 38,
+          "signature": "[事件] public static void onClientTick(ClientTickEvent.Post event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/economy/product/AutomaticProductDiscovery.java",
+      "methods": [
+        {
+          "line": 67,
+          "signature": "[事件] public static void onServerStarted(ServerStartedEvent event) {"
+        },
+        {
+          "line": 73,
+          "signature": "[事件] public static void onServerStopped(ServerStoppedEvent event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/economy/ReceiptPrinterBlock.java",
+      "methods": [
+        {
+          "line": 127,
+          "signature": "protected InteractionResult useWithoutItem("
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/economy/ReceiptPrinterBlockEntity.java",
+      "methods": [
+        {
+          "line": 189,
+          "signature": "public static void serverTick(Level level, BlockPos pos, BlockState state, ReceiptPrinterBlockEntity printer) {"
+        },
+        {
+          "line": 193,
+          "signature": "private void tick(Level level, BlockPos pos, BlockState state) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/economy/ReceiptPrinterMenu.java",
+      "methods": [
+        {
+          "line": 106,
+          "signature": "public boolean clickMenuButton(Player player, int id) {"
+        },
+        {
+          "line": 117,
+          "signature": "public ItemStack quickMoveStack(Player player, int index) {"
+        },
+        {
+          "line": 136,
+          "signature": "public boolean mayPlace(ItemStack stack) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/economy/RiderHintHud.java",
+      "methods": [
+        {
+          "line": 44,
+          "signature": "[事件] public static void onRenderGui(RenderGuiEvent.Post event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/economy/SeatCushionEvents.java",
+      "methods": [
+        {
+          "line": 15,
+          "signature": "[事件] public static void onBlockBreak(BlockEvent.BreakEvent event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/economy/ShopDataEvents.java",
+      "methods": [
+        {
+          "line": 25,
+          "signature": "[事件] public static void onAddReloadListener(AddReloadListenerEvent event) {"
+        },
+        {
+          "line": 36,
+          "signature": "[事件] public static void onTagsUpdated(TagsUpdatedEvent event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/economy/ShoppingComputerBlock.java",
+      "methods": [
+        {
+          "line": 112,
+          "signature": "protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,"
+        },
+        {
+          "line": 122,
+          "signature": "protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/entity/Carton.java",
+      "methods": [
+        {
+          "line": 71,
+          "signature": "public void tick() {"
+        },
+        {
+          "line": 85,
+          "signature": "public InteractionResult interact(Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/entity/Customer.java",
+      "methods": [
+        {
+          "line": 238,
+          "signature": "public void tick() {"
+        },
+        {
+          "line": 281,
+          "signature": "public void tick() {"
+        },
+        {
+          "line": 305,
+          "signature": "public InteractionResult mobInteract(Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/entity/DeliveryPoint.java",
+      "methods": [
+        {
+          "line": 53,
+          "signature": "public void tick() {"
+        },
+        {
+          "line": 62,
+          "signature": "public InteractionResult interact(Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/entity/DeliveryRider.java",
+      "methods": [
+        {
+          "line": 132,
+          "signature": "public void tick() {"
+        },
+        {
+          "line": 150,
+          "signature": "public InteractionResult mobInteract(Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/entity/FallingFruit.java",
+      "methods": [
+        {
+          "line": 76,
+          "signature": "public void tick() {"
+        },
+        {
+          "line": 107,
+          "signature": "public InteractionResult interact(Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/entity/FishBucketEvents.java",
+      "methods": [
+        {
+          "line": 31,
+          "signature": "[事件] public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/entity/FishingFloatingPlatform.java",
+      "methods": [
+        {
+          "line": 70,
+          "signature": "public void tick() {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/entity/Handcart.java",
+      "methods": [
+        {
+          "line": 258,
+          "signature": "public void tick() {"
+        },
+        {
+          "line": 504,
+          "signature": "public InteractionResult interact(Player player, InteractionHand hand) {"
+        },
+        {
+          "line": 537,
+          "signature": "public InteractionResult interactAt(Player player, Vec3 hitOffset, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/entity/Harvester.java",
+      "methods": [
+        {
+          "line": 342,
+          "signature": "public InteractionResult mobInteract(Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/entity/Mouse.java",
+      "methods": [
+        {
+          "line": 245,
+          "signature": "public void tick() {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/entity/MouseSpawning.java",
+      "methods": [
+        {
+          "line": 72,
+          "signature": "[事件] public static void onServerTick(ServerTickEvent.Post event) {"
+        },
+        {
+          "line": 146,
+          "signature": "[事件] public static void onEntityJoin(EntityJoinLevelEvent event) {"
+        },
+        {
+          "line": 162,
+          "signature": "[事件] public static void onRegisterCommands(RegisterCommandsEvent event) {"
+        },
+        {
+          "line": 162,
+          "signature": "public static void onRegisterCommands(RegisterCommandsEvent event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/entity/PoisonBaitStation.java",
+      "methods": [
+        {
+          "line": 47,
+          "signature": "public InteractionResult interact(Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/entity/Poop.java",
+      "methods": [
+        {
+          "line": 63,
+          "signature": "public InteractionResult interact(Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/entity/Scarecrow.java",
+      "methods": [
+        {
+          "line": 98,
+          "signature": "public void tick() {"
+        },
+        {
+          "line": 123,
+          "signature": "public InteractionResult interact(Player player, InteractionHand hand) {"
+        },
+        {
+          "line": 172,
+          "signature": "[事件] public static void onFarmlandTrample(BlockEvent.FarmlandTrampleEvent event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/entity/ScarecrowClient.java",
+      "methods": [
+        {
+          "line": 25,
+          "signature": "[事件] public static void onInteractEntity(PlayerInteractEvent.EntityInteract event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/entity/Swordfish.java",
+      "methods": [
+        {
+          "line": 192,
+          "signature": "public void tick() {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/entity/TakeawayBag.java",
+      "methods": [
+        {
+          "line": 53,
+          "signature": "public void tick() {"
+        },
+        {
+          "line": 63,
+          "signature": "public InteractionResult interact(Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/entity/Uav.java",
+      "methods": [
+        {
+          "line": 542,
+          "signature": "public void tick() {"
+        },
+        {
+          "line": 829,
+          "signature": "public InteractionResult interact(Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/fishing/FishDisplayBoardBlock.java",
+      "methods": [
+        {
+          "line": 158,
+          "signature": "protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,"
+        },
+        {
+          "line": 187,
+          "signature": "protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/fishing/FishDisplayBoardHud.java",
+      "methods": [
+        {
+          "line": 39,
+          "signature": "[事件] public static void onRenderGui(RenderGuiEvent.Post event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/fishing/FishingBoxBlock.java",
+      "methods": [
+        {
+          "line": 104,
+          "signature": "protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/fishing/FishingBoxMenu.java",
+      "methods": [
+        {
+          "line": 74,
+          "signature": "public ItemStack quickMoveStack(Player player, int index) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/fishing/FishingCaughtRecords.java",
+      "methods": [
+        {
+          "line": 76,
+          "signature": "[事件] public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/fishing/FishingDataEvents.java",
+      "methods": [
+        {
+          "line": 24,
+          "signature": "[事件] public static void onAddReloadListener(AddReloadListenerEvent event) {"
+        },
+        {
+          "line": 32,
+          "signature": "[事件] public static void onDatapackSync(OnDatapackSyncEvent event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/fishing/FishingFightClient.java",
+      "methods": [
+        {
+          "line": 142,
+          "signature": "[事件] public static void onClientTick(ClientTickEvent.Post event) {"
+        },
+        {
+          "line": 365,
+          "signature": "[事件] public static void onCalculatePlayerTurn(CalculatePlayerTurnEvent event) {"
+        },
+        {
+          "line": 392,
+          "signature": "[事件] public static void onRenderGui(RenderGuiEvent.Post event) {"
+        },
+        {
+          "line": 444,
+          "signature": "[事件] public static void onComputeCameraAngles(ViewportEvent.ComputeCameraAngles event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/fishing/FishingHandbookResource.java",
+      "methods": [
+        {
+          "line": 38,
+          "signature": "[事件] public static void onClientTick(ClientTickEvent.Post event) {"
+        },
+        {
+          "line": 46,
+          "signature": "[事件] public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/fishing/FishingRodInteractEvents.java",
+      "methods": [
+        {
+          "line": 27,
+          "signature": "[事件] public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/fishing/FishingRodKeyMapping.java",
+      "methods": [
+        {
+          "line": 30,
+          "signature": "[事件] public static void onClientTick(ClientTickEvent.Post event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/fishing/FishingRodModMenu.java",
+      "methods": [
+        {
+          "line": 128,
+          "signature": "public ItemStack quickMoveStack(Player player, int index) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/fishing/FishProtectionBlock.java",
+      "methods": [
+        {
+          "line": 178,
+          "signature": "protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/fishing/ModFishingHook.java",
+      "methods": [
+        {
+          "line": 103,
+          "signature": "public void tick() {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/fishing/RodPodBlock.java",
+      "methods": [
+        {
+          "line": 115,
+          "signature": "protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,"
+        },
+        {
+          "line": 147,
+          "signature": "protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/fishing/RodPodBlockEntity.java",
+      "methods": [
+        {
+          "line": 156,
+          "signature": "public static void serverTick(Level level, BlockPos pos, BlockState state, RodPodBlockEntity pod) {"
+        },
+        {
+          "line": 160,
+          "signature": "private void tick(Level level, BlockPos pos) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/fishing/SteelyardItem.java",
+      "methods": [
+        {
+          "line": 37,
+          "signature": "public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {"
+        },
+        {
+          "line": 79,
+          "signature": "[事件] public static void onTooltip(ItemTooltipEvent event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/fishing/SteelyardMenu.java",
+      "methods": [
+        {
+          "line": 66,
+          "signature": "public ItemStack quickMoveStack(Player player, int index) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/flavor_immersed_daily_argoClient.java",
+      "methods": [
+        {
+          "line": 409,
+          "signature": "[事件] public BlockEntityWithoutLevelRenderer getCustomRenderer() {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/forestry/ForestryCommands.java",
+      "methods": [
+        {
+          "line": 37,
+          "signature": "[事件] public static void onRegisterCommands(RegisterCommandsEvent event) {"
+        },
+        {
+          "line": 37,
+          "signature": "public static void onRegisterCommands(RegisterCommandsEvent event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/forestry/ForestryEffects.java",
+      "methods": [
+        {
+          "line": 56,
+          "signature": "[事件] public static void onCropGrow(CropGrowEvent.Pre event) {"
+        },
+        {
+          "line": 72,
+          "signature": "[事件] public static void onItemFished(ItemFishedEvent event) {"
+        },
+        {
+          "line": 98,
+          "signature": "[事件] public static void onLivingDrops(LivingDropsEvent event) {"
+        },
+        {
+          "line": 122,
+          "signature": "[事件] public static void onTradeWithVillager(TradeWithVillagerEvent event) {"
+        },
+        {
+          "line": 143,
+          "signature": "[事件] public static void onBlockDrops(BlockDropsEvent event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/forestry/ForestryNetworkManager.java",
+      "methods": [
+        {
+          "line": 111,
+          "signature": "[事件] public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {"
+        },
+        {
+          "line": 120,
+          "signature": "[事件] public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {"
+        },
+        {
+          "line": 433,
+          "signature": "[事件] public static void onServerTick(ServerTickEvent.Post event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/forestry/FruitTreeInteractHandler.java",
+      "methods": [
+        {
+          "line": 45,
+          "signature": "[事件] public static void onBoneMealTrunk(PlayerInteractEvent.RightClickBlock event) {"
+        },
+        {
+          "line": 75,
+          "signature": "[事件] public static void onStickHarvestTrunk(PlayerInteractEvent.RightClickBlock event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/forestry/InsectIncubatorBlock.java",
+      "methods": [
+        {
+          "line": 94,
+          "signature": "protected InteractionResult useWithoutItem("
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/forestry/InsectIncubatorBlockEntity.java",
+      "methods": [
+        {
+          "line": 101,
+          "signature": "public static void serverTick(Level level, BlockPos pos, BlockState state, InsectIncubatorBlockEntity incubator) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/forestry/InsectIncubatorMenu.java",
+      "methods": [
+        {
+          "line": 133,
+          "signature": "public ItemStack quickMoveStack(Player player, int index) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/forestry/RangingRopeRenderer.java",
+      "methods": [
+        {
+          "line": 56,
+          "signature": "[事件] public static void onRenderLevel(RenderLevelStageEvent event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/AnimalSpawning.java",
+      "methods": [
+        {
+          "line": 68,
+          "signature": "[事件] public static void onServerTick(ServerTickEvent.Post event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/AnimalStatsClient.java",
+      "methods": [
+        {
+          "line": 22,
+          "signature": "[事件] public static void onInteractEntity(PlayerInteractEvent.EntityInteract event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/AnimalStatsEvents.java",
+      "methods": [
+        {
+          "line": 45,
+          "signature": "[事件] public static void onEntityTick(EntityTickEvent.Post event) {"
+        },
+        {
+          "line": 55,
+          "signature": "[事件] public static void onBabySpawn(BabyEntitySpawnEvent event) {"
+        },
+        {
+          "line": 63,
+          "signature": "[事件] public static void onInteractEntity(PlayerInteractEvent.EntityInteract event) {"
+        },
+        {
+          "line": 94,
+          "signature": "[事件] public static void onServerStopped(ServerStoppedEvent event) {"
+        },
+        {
+          "line": 99,
+          "signature": "[事件] public static void confirmPlayerFeeds(ServerTickEvent.Post event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/AnimalStatsHud.java",
+      "methods": [
+        {
+          "line": 102,
+          "signature": "[事件] public static void onClientTick(ClientTickEvent.Post event) {"
+        },
+        {
+          "line": 116,
+          "signature": "[事件] public static void onRenderGui(RenderGuiEvent.Post event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/AnimalStatsManager.java",
+      "methods": [
+        {
+          "line": 331,
+          "signature": "public static void serverTick(LivingEntity entity) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/AquaticSpawningHandler.java",
+      "methods": [
+        {
+          "line": 21,
+          "signature": "[事件] public static void onEffectExpired(MobEffectEvent.Expired event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/ChickenCoopBlock.java",
+      "methods": [
+        {
+          "line": 93,
+          "signature": "protected InteractionResult useWithoutItem("
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/ChickenCoopBlockEntity.java",
+      "methods": [
+        {
+          "line": 102,
+          "signature": "public static void serverTick(Level level, BlockPos pos, BlockState state, ChickenCoopBlockEntity coop) {"
+        },
+        {
+          "line": 108,
+          "signature": "private void tick() {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/ChickenCoopMenu.java",
+      "methods": [
+        {
+          "line": 52,
+          "signature": "public boolean mayPlace(ItemStack stack) {"
+        },
+        {
+          "line": 86,
+          "signature": "public ItemStack quickMoveStack(Player player, int index) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/FeedAttractionEvents.java",
+      "methods": [
+        {
+          "line": 33,
+          "signature": "[事件] public static void onEntityJoin(EntityJoinLevelEvent event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/FeedingTroughBlock.java",
+      "methods": [
+        {
+          "line": 121,
+          "signature": "protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {"
+        },
+        {
+          "line": 152,
+          "signature": "protected ItemInteractionResult useItemOn("
+        },
+        {
+          "line": 167,
+          "signature": "protected InteractionResult useWithoutItem("
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/FeedingTroughBlockEntity.java",
+      "methods": [
+        {
+          "line": 86,
+          "signature": "public static void serverTick(Level level, BlockPos pos, BlockState state, FeedingTroughBlockEntity trough) {"
+        },
+        {
+          "line": 181,
+          "signature": "private void tick() {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/FishingNetBlock.java",
+      "methods": [
+        {
+          "line": 170,
+          "signature": "protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/HerdingHintHud.java",
+      "methods": [
+        {
+          "line": 43,
+          "signature": "[事件] public static void onRenderGui(RenderGuiEvent.Post event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/MethaneTankBlock.java",
+      "methods": [
+        {
+          "line": 92,
+          "signature": "protected InteractionResult useWithoutItem("
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/NaturalAnimalSpawnLimits.java",
+      "methods": [
+        {
+          "line": 44,
+          "signature": "[事件] public static void onFinalizeSpawn(net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent event) {"
+        },
+        {
+          "line": 207,
+          "signature": "[事件] public static void onPositionCheck(MobSpawnEvent.PositionCheck event) {"
+        },
+        {
+          "line": 218,
+          "signature": "[事件] public static void onJoin(EntityJoinLevelEvent event) {"
+        },
+        {
+          "line": 244,
+          "signature": "[事件] public static void onLeave(EntityLeaveLevelEvent event) {"
+        },
+        {
+          "line": 263,
+          "signature": "[事件] public static void onServerStopped(ServerStoppedEvent event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/PetNestBlockEntity.java",
+      "methods": [
+        {
+          "line": 68,
+          "signature": "public static void serverTick(Level level, BlockPos pos, BlockState state, PetNestBlockEntity nest) {"
+        },
+        {
+          "line": 72,
+          "signature": "private void tick() {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/PetNestEvents.java",
+      "methods": [
+        {
+          "line": 36,
+          "signature": "[事件] public static void onEntityJoin(EntityJoinLevelEvent event) {"
+        },
+        {
+          "line": 48,
+          "signature": "[事件] public static void onLivingDeath(LivingDeathEvent event) {"
+        },
+        {
+          "line": 73,
+          "signature": "[事件] public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/PoopSplashHud.java",
+      "methods": [
+        {
+          "line": 35,
+          "signature": "[事件] public static void onClientTick(ClientTickEvent.Post event) {"
+        },
+        {
+          "line": 42,
+          "signature": "[事件] public static void onRenderGui(RenderGuiEvent.Post event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/PregnancyHandler.java",
+      "methods": [
+        {
+          "line": 37,
+          "signature": "[事件] public static void onEffectExpired(MobEffectEvent.Expired event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/PurchasingBoxBlock.java",
+      "methods": [
+        {
+          "line": 49,
+          "signature": "protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/PurchasingBoxMenu.java",
+      "methods": [
+        {
+          "line": 83,
+          "signature": "public ItemStack quickMoveStack(Player player, int index) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/RiverSiltBlock.java",
+      "methods": [
+        {
+          "line": 85,
+          "signature": "protected ItemInteractionResult useItemOn("
+        },
+        {
+          "line": 137,
+          "signature": "protected InteractionResult useWithoutItem("
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/RiverSiltBlockEntity.java",
+      "methods": [
+        {
+          "line": 125,
+          "signature": "public static void serverTick(Level level, BlockPos pos, BlockState state, RiverSiltBlockEntity silt) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/SaltPanBlock.java",
+      "methods": [
+        {
+          "line": 73,
+          "signature": "protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/SaltPileBlock.java",
+      "methods": [
+        {
+          "line": 58,
+          "signature": "protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/SepticTankBlock.java",
+      "methods": [
+        {
+          "line": 239,
+          "signature": "protected ItemInteractionResult useItemOn("
+        },
+        {
+          "line": 257,
+          "signature": "protected InteractionResult useWithoutItem("
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/SepticTankBlockEntity.java",
+      "methods": [
+        {
+          "line": 78,
+          "signature": "public static void serverTick(Level level, BlockPos pos, BlockState state, SepticTankBlockEntity tank) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/herding/SyringeHandler.java",
+      "methods": [
+        {
+          "line": 44,
+          "signature": "[事件] public static void onAttackEntity(AttackEntityEvent event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/integration/jei/ChoppingboardDisplayClient.java",
+      "methods": [
+        {
+          "line": 25,
+          "signature": "[事件] public static void onTagsUpdated(TagsUpdatedEvent event) {"
+        },
+        {
+          "line": 30,
+          "signature": "[事件] public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/integration/jei/JeiRecipeSyncEvents.java",
+      "methods": [
+        {
+          "line": 17,
+          "signature": "[事件] public static void onRecipesUpdated(RecipesUpdatedEvent event) {"
+        },
+        {
+          "line": 24,
+          "signature": "[事件] public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/AnimalFeedItem.java",
+      "methods": [
+        {
+          "line": 71,
+          "signature": "public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/AquaticFeedItem.java",
+      "methods": [
+        {
+          "line": 60,
+          "signature": "public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/FireExtinguisherItem.java",
+      "methods": [
+        {
+          "line": 25,
+          "signature": "public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {"
+        },
+        {
+          "line": 32,
+          "signature": "public InteractionResult useOn(UseOnContext context) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/FishingFloatingPlatformItem.java",
+      "methods": [
+        {
+          "line": 48,
+          "signature": "public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {"
+        },
+        {
+          "line": 55,
+          "signature": "public InteractionResult useOn(UseOnContext context) {"
+        },
+        {
+          "line": 79,
+          "signature": "public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/FishingHandbookItem.java",
+      "methods": [
+        {
+          "line": 19,
+          "signature": "public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/FishingNetItem.java",
+      "methods": [
+        {
+          "line": 108,
+          "signature": "public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target,"
+        },
+        {
+          "line": 126,
+          "signature": "public InteractionResult useOn(UseOnContext context) {"
+        },
+        {
+          "line": 145,
+          "signature": "public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/FleaTreatmentItem.java",
+      "methods": [
+        {
+          "line": 27,
+          "signature": "public InteractionResult interactLivingEntity("
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/GuideBookItem.java",
+      "methods": [
+        {
+          "line": 67,
+          "signature": "public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/HandcartItem.java",
+      "methods": [
+        {
+          "line": 25,
+          "signature": "public InteractionResult useOn(UseOnContext context) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/HarrowItem.java",
+      "methods": [
+        {
+          "line": 64,
+          "signature": "public InteractionResult useOn(UseOnContext context) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/HarvesterSpawnEggItem.java",
+      "methods": [
+        {
+          "line": 29,
+          "signature": "public InteractionResult useOn(UseOnContext context) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/HerbicideItem.java",
+      "methods": [
+        {
+          "line": 25,
+          "signature": "public InteractionResult useOn(UseOnContext context) {"
+        },
+        {
+          "line": 38,
+          "signature": "public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/HopSeedItem.java",
+      "methods": [
+        {
+          "line": 29,
+          "signature": "public net.minecraft.world.InteractionResult useOn(net.minecraft.world.item.context.UseOnContext context) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/InsectNetHarvest.java",
+      "methods": [
+        {
+          "line": 29,
+          "signature": "[事件] public static void onBlockDrops(BlockDropsEvent event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/JinkelaItem.java",
+      "methods": [
+        {
+          "line": 36,
+          "signature": "public InteractionResult useOn(UseOnContext context) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/LivestockBrushItem.java",
+      "methods": [
+        {
+          "line": 37,
+          "signature": "public InteractionResult interactLivingEntity("
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/MarshGasItem.java",
+      "methods": [
+        {
+          "line": 23,
+          "signature": "public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/MilkDrinkItem.java",
+      "methods": [
+        {
+          "line": 25,
+          "signature": "public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/MilkerItem.java",
+      "methods": [
+        {
+          "line": 48,
+          "signature": "public InteractionResult interactLivingEntity("
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/ModFishingRodItem.java",
+      "methods": [
+        {
+          "line": 56,
+          "signature": "public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/PoisonBaitStationItem.java",
+      "methods": [
+        {
+          "line": 31,
+          "signature": "[事件] public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/PoopItem.java",
+      "methods": [
+        {
+          "line": 28,
+          "signature": "public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {"
+        },
+        {
+          "line": 49,
+          "signature": "public InteractionResult useOn(UseOnContext context) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/PoultryCatchingNetItem.java",
+      "methods": [
+        {
+          "line": 71,
+          "signature": "[事件] public static void onDonkeyInteract(PlayerInteractEvent.EntityInteract event) {"
+        },
+        {
+          "line": 111,
+          "signature": "public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {"
+        },
+        {
+          "line": 127,
+          "signature": "public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/PoultryEggItem.java",
+      "methods": [
+        {
+          "line": 22,
+          "signature": "public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/RangerClipboardItem.java",
+      "methods": [
+        {
+          "line": 27,
+          "signature": "public InteractionResult useOn(UseOnContext context) {"
+        },
+        {
+          "line": 41,
+          "signature": "public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/ScarecrowItem.java",
+      "methods": [
+        {
+          "line": 28,
+          "signature": "public InteractionResult useOn(UseOnContext context) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/SeatCushionItem.java",
+      "methods": [
+        {
+          "line": 18,
+          "signature": "public InteractionResult useOn(UseOnContext context) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/SickleItem.java",
+      "methods": [
+        {
+          "line": 75,
+          "signature": "[事件] public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {"
+        },
+        {
+          "line": 95,
+          "signature": "public InteractionResult useOn(UseOnContext context) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/StockWhipItem.java",
+      "methods": [
+        {
+          "line": 40,
+          "signature": "public InteractionResult interactLivingEntity("
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/StrawHatItem.java",
+      "methods": [
+        {
+          "line": 82,
+          "signature": "[事件] public static void onBlockDrops(BlockDropsEvent event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/TreePaintItem.java",
+      "methods": [
+        {
+          "line": 21,
+          "signature": "public InteractionResult useOn(UseOnContext context) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/UavItem.java",
+      "methods": [
+        {
+          "line": 25,
+          "signature": "public InteractionResult useOn(UseOnContext context) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/UavRangeModuleItem.java",
+      "methods": [
+        {
+          "line": 34,
+          "signature": "public InteractionResult useOn(UseOnContext context) {"
+        },
+        {
+          "line": 64,
+          "signature": "public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/WateringCanItem.java",
+      "methods": [
+        {
+          "line": 80,
+          "signature": "[事件] public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {"
+        },
+        {
+          "line": 112,
+          "signature": "public InteractionResult useOn(UseOnContext context) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/WaterLevelGaugeItem.java",
+      "methods": [
+        {
+          "line": 25,
+          "signature": "public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/WaterQualityDetectorItem.java",
+      "methods": [
+        {
+          "line": 29,
+          "signature": "public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/WaterTreatmentItem.java",
+      "methods": [
+        {
+          "line": 84,
+          "signature": "public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/WaterwheelItem.java",
+      "methods": [
+        {
+          "line": 22,
+          "signature": "public InteractionResult useOn(UseOnContext context) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/item/WhistleItem.java",
+      "methods": [
+        {
+          "line": 36,
+          "signature": "public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/recipe/ChoppingboardDisplayEvents.java",
+      "methods": [
+        {
+          "line": 14,
+          "signature": "[事件] public static void onAddReloadListener(AddReloadListenerEvent event) {"
+        },
+        {
+          "line": 18,
+          "signature": "[事件] public static void onDatapackSync(OnDatapackSyncEvent event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/textile/BasinSoakHandler.java",
+      "methods": [
+        {
+          "line": 43,
+          "signature": "[事件] public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/textile/SewingMachineBlock.java",
+      "methods": [
+        {
+          "line": 87,
+          "signature": "protected ItemInteractionResult useItemOn("
+        },
+        {
+          "line": 107,
+          "signature": "protected InteractionResult useWithoutItem("
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/textile/SewingMachineMenu.java",
+      "methods": [
+        {
+          "line": 170,
+          "signature": "public boolean mayPlace(ItemStack stack) {"
+        },
+        {
+          "line": 284,
+          "signature": "public boolean clickMenuButton(Player player, int id) {"
+        },
+        {
+          "line": 348,
+          "signature": "public ItemStack quickMoveStack(Player player, int index) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/textile/SilkItem.java",
+      "methods": [
+        {
+          "line": 38,
+          "signature": "public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {"
+        },
+        {
+          "line": 58,
+          "signature": "public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/uav/UavClient.java",
+      "methods": [
+        {
+          "line": 110,
+          "signature": "[事件] public static void onClientTick(ClientTickEvent.Pre event) {"
+        },
+        {
+          "line": 167,
+          "signature": "[事件] public static void onMovementInputUpdate(MovementInputUpdateEvent event) {"
+        },
+        {
+          "line": 190,
+          "signature": "[事件] public static void onInteractionKey(InputEvent.InteractionKeyMappingTriggered event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/uav/UavHighlightRenderer.java",
+      "methods": [
+        {
+          "line": 66,
+          "signature": "[事件] public static void onRenderLevel(RenderLevelStageEvent event) {"
+        }
+      ]
+    },
+    {
+      "path": "src/main/java/com/flavor_immersed_daily_argo/uav/UavMenu.java",
+      "methods": [
+        {
+          "line": 65,
+          "signature": "public boolean mayPlace(ItemStack stack) {"
+        },
+        {
+          "line": 106,
+          "signature": "public ItemStack quickMoveStack(Player player, int index) {"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Source-scan candidates, not callable SDK."
+  ]
+}

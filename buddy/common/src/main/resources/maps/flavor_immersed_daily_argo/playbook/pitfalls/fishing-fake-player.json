@@ -1,0 +1,10 @@
+{
+  "id": "pitfall:fishing-fake-player",
+  "symptom": "服务器假玩家抛竿后永远钓不上来",
+  "cause": "咬钩后的搏鱼进度依赖客户端发送的 correct 输入；假玩家没有镜头/按键",
+  "fix": "使用真实客户端输入桥，或明确禁用该自动化；竿架也不能替代战斗输入",
+  "severity": "high",
+  "irreversible": false,
+  "source": "fishing/ModFishingHook.java",
+  "confidence": "high"
+}

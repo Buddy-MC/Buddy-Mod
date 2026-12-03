@@ -1,0 +1,369 @@
+{
+  "schema": 1,
+  "mod": "flavor_immersed_daily",
+  "part": "playbook",
+  "entry": "entry.md",
+  "entries": [
+    {
+      "id": "guide:entry",
+      "kind": "section",
+      "path": "entry.md",
+      "priority": "P0",
+      "stage": "stage:first-day",
+      "source": "guide:README/§0",
+      "confidence": "high"
+    },
+    {
+      "id": "guide:model",
+      "kind": "section",
+      "path": "sections/00-model.md",
+      "priority": "P0",
+      "stage": "stage:first-day",
+      "source": "guide:§0",
+      "confidence": "high"
+    },
+    {
+      "id": "guide:choppingboard",
+      "kind": "section",
+      "path": "sections/01-choppingboard.md",
+      "priority": "P0",
+      "stage": "stage:kitchen",
+      "source": "guide:§2",
+      "confidence": "high",
+      "covered_by": "proc:choppingboard"
+    },
+    {
+      "id": "guide:meatmincer",
+      "kind": "section",
+      "path": "sections/02-meatmincer.md",
+      "priority": "P0",
+      "stage": "stage:meat",
+      "source": "guide:§3",
+      "confidence": "high",
+      "covered_by": "proc:meatmincer"
+    },
+    {
+      "id": "guide:mortar-squeezing",
+      "kind": "section",
+      "path": "sections/03-mortar-squeezing.md",
+      "priority": "P1",
+      "stage": "stage:kitchen",
+      "source": "guide:§4",
+      "confidence": "high",
+      "covered_by": "proc:mortar-squeezing"
+    },
+    {
+      "id": "guide:jar-teapot",
+      "kind": "section",
+      "path": "sections/04-jar-teapot.md",
+      "priority": "P1",
+      "stage": "stage:kitchen",
+      "source": "guide:§5",
+      "confidence": "high",
+      "covered_by": "proc:jar-teapot"
+    },
+    {
+      "id": "guide:pot-pressure",
+      "kind": "section",
+      "path": "sections/05-pot-pressure.md",
+      "priority": "P0",
+      "stage": "stage:kitchen",
+      "source": "guide:§6",
+      "confidence": "high",
+      "covered_by": "proc:pot-pressure"
+    },
+    {
+      "id": "guide:wok-frying-steam",
+      "kind": "section",
+      "path": "sections/06-wok-frying-steam.md",
+      "priority": "P1",
+      "stage": "stage:kitchen",
+      "source": "guide:§7",
+      "confidence": "high",
+      "covered_by": "proc:wok-frying-steam"
+    },
+    {
+      "id": "guide:bighook",
+      "kind": "section",
+      "path": "sections/07-bighook.md",
+      "priority": "P0",
+      "stage": "stage:meat",
+      "source": "guide:§8",
+      "confidence": "high",
+      "covered_by": "proc:bighook"
+    },
+    {
+      "id": "guide:woodbasin",
+      "kind": "section",
+      "path": "sections/08-woodbasin.md",
+      "priority": "P0",
+      "stage": "stage:meat",
+      "source": "guide:§9",
+      "confidence": "high",
+      "covered_by": "proc:woodbasin"
+    },
+    {
+      "id": "guide:fridge-eggbreaker",
+      "kind": "section",
+      "path": "sections/09-fridge-eggbreaker.md",
+      "priority": "P0",
+      "stage": "stage:kitchen",
+      "source": "guide:§10",
+      "confidence": "high",
+      "covered_by": "proc:eggbreaker"
+    },
+    {
+      "id": "guide:tableware",
+      "kind": "section",
+      "path": "sections/10-tableware.md",
+      "priority": "P1",
+      "stage": "stage:meal",
+      "source": "guide:§11",
+      "confidence": "high"
+    },
+    {
+      "id": "guide:farming",
+      "kind": "section",
+      "path": "sections/11-farming.md",
+      "priority": "P0",
+      "stage": "stage:farm",
+      "source": "guide:§12",
+      "confidence": "high",
+      "covered_by": "proc:crop-harvest"
+    },
+    {
+      "id": "guide:special-plants",
+      "kind": "section",
+      "path": "sections/12-special-plants.md",
+      "priority": "P1",
+      "stage": "stage:farm",
+      "source": "guide:§12",
+      "confidence": "high"
+    },
+    {
+      "id": "guide:developer",
+      "kind": "section",
+      "path": "sections/13-developer.md",
+      "priority": "P2",
+      "stage": "stage:developer",
+      "source": "guide:§13",
+      "confidence": "high"
+    },
+    {
+      "id": "guide:network",
+      "kind": "section",
+      "path": "sections/14-network.md",
+      "priority": "P2",
+      "stage": "stage:developer",
+      "source": "guide:§14",
+      "confidence": "high"
+    },
+    {
+      "id": "guide:data-recipes",
+      "kind": "section",
+      "path": "sections/15-data-recipes.md",
+      "priority": "P1",
+      "stage": "stage:developer",
+      "source": "guide:§15",
+      "confidence": "high"
+    },
+    {
+      "id": "guide:task-template",
+      "kind": "section",
+      "path": "sections/16-task-template.md",
+      "priority": "P0",
+      "stage": "stage:first-day",
+      "source": "guide:§16",
+      "confidence": "high"
+    },
+    {
+      "id": "proc:choppingboard",
+      "kind": "procedure",
+      "path": "procedures/choppingboard.md",
+      "priority": "P0",
+      "stage": "stage:kitchen",
+      "source": "guide:§2 + §15",
+      "confidence": "high"
+    },
+    {
+      "id": "proc:meatmincer",
+      "kind": "procedure",
+      "path": "procedures/meatmincer.md",
+      "priority": "P0",
+      "stage": "stage:meat",
+      "source": "guide:§3",
+      "confidence": "high"
+    },
+    {
+      "id": "proc:mortar-squeezing",
+      "kind": "procedure",
+      "path": "procedures/mortar-squeezing.md",
+      "priority": "P1",
+      "stage": "stage:kitchen",
+      "source": "guide:§4",
+      "confidence": "high"
+    },
+    {
+      "id": "proc:jar-teapot",
+      "kind": "procedure",
+      "path": "procedures/jar-teapot.md",
+      "priority": "P1",
+      "stage": "stage:kitchen",
+      "source": "guide:§5",
+      "confidence": "high"
+    },
+    {
+      "id": "proc:pot-pressure",
+      "kind": "procedure",
+      "path": "procedures/pot-pressure.md",
+      "priority": "P0",
+      "stage": "stage:kitchen",
+      "source": "guide:§6",
+      "confidence": "high"
+    },
+    {
+      "id": "proc:wok-frying-steam",
+      "kind": "procedure",
+      "path": "procedures/wok-frying-steam.md",
+      "priority": "P1",
+      "stage": "stage:kitchen",
+      "source": "guide:§7",
+      "confidence": "high"
+    },
+    {
+      "id": "proc:bighook",
+      "kind": "procedure",
+      "path": "procedures/bighook.md",
+      "priority": "P0",
+      "stage": "stage:meat",
+      "source": "guide:§8",
+      "confidence": "high"
+    },
+    {
+      "id": "proc:woodbasin",
+      "kind": "procedure",
+      "path": "procedures/woodbasin.md",
+      "priority": "P0",
+      "stage": "stage:meat",
+      "source": "guide:§9",
+      "confidence": "high"
+    },
+    {
+      "id": "proc:eggbreaker",
+      "kind": "procedure",
+      "path": "procedures/eggbreaker.md",
+      "priority": "P0",
+      "stage": "stage:kitchen",
+      "source": "guide:§10",
+      "confidence": "high"
+    },
+    {
+      "id": "proc:fridge",
+      "kind": "procedure",
+      "path": "procedures/fridge.md",
+      "priority": "P0",
+      "stage": "stage:kitchen",
+      "source": "guide:§10",
+      "confidence": "high"
+    },
+    {
+      "id": "proc:crop-harvest",
+      "kind": "procedure",
+      "path": "procedures/crop-harvest.md",
+      "priority": "P0",
+      "stage": "stage:farm",
+      "source": "guide:§12",
+      "confidence": "high"
+    },
+    {
+      "id": "example:cod-chopping",
+      "kind": "example",
+      "path": "examples/cod-chopping.md",
+      "priority": "P1",
+      "stage": "stage:kitchen",
+      "source": "guide:附录D",
+      "confidence": "medium"
+    },
+    {
+      "id": "example:eggbreaker-batch",
+      "kind": "example",
+      "path": "examples/eggbreaker-batch.md",
+      "priority": "P1",
+      "stage": "stage:kitchen",
+      "source": "guide:§10",
+      "confidence": "medium"
+    },
+    {
+      "id": "pitfall:success-not-proof",
+      "kind": "pitfall",
+      "path": "pitfalls/success-not-proof.md",
+      "priority": "P0",
+      "stage": "stage:first-day",
+      "source": "guide:§0.2",
+      "confidence": "high"
+    },
+    {
+      "id": "pitfall:wrong-namespace",
+      "kind": "pitfall",
+      "path": "pitfalls/wrong-namespace.md",
+      "priority": "P0",
+      "stage": "stage:first-day",
+      "source": "guide:§0.1",
+      "confidence": "high"
+    },
+    {
+      "id": "pitfall:wrong-slot",
+      "kind": "pitfall",
+      "path": "pitfalls/wrong-slot.md",
+      "priority": "P1",
+      "stage": "stage:kitchen",
+      "source": "guide:§6/§10",
+      "confidence": "high"
+    },
+    {
+      "id": "pitfall:argo-assumption",
+      "kind": "pitfall",
+      "path": "pitfalls/argo-assumption.md",
+      "priority": "P0",
+      "stage": "stage:first-day",
+      "source": "guide:§0.1/§2",
+      "confidence": "high"
+    },
+    {
+      "id": "trouble:no-response",
+      "kind": "troubleshooting",
+      "path": "troubleshooting/no-response.md",
+      "priority": "P0",
+      "stage": "stage:first-day",
+      "source": "guide:§15",
+      "confidence": "high"
+    },
+    {
+      "id": "trouble:recipe-mismatch",
+      "kind": "troubleshooting",
+      "path": "troubleshooting/recipe-mismatch.md",
+      "priority": "P0",
+      "stage": "stage:kitchen",
+      "source": "guide:§15",
+      "confidence": "high"
+    },
+    {
+      "id": "trouble:no-progress",
+      "kind": "troubleshooting",
+      "path": "troubleshooting/no-progress.md",
+      "priority": "P0",
+      "stage": "stage:kitchen",
+      "source": "guide:§15",
+      "confidence": "high"
+    },
+    {
+      "id": "trouble:item-disappeared",
+      "kind": "troubleshooting",
+      "path": "troubleshooting/item-disappeared.md",
+      "priority": "P0",
+      "stage": "stage:kitchen",
+      "source": "guide:§15",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "stage:first-day",
+  "goal": "拿到基础工具、食物和安全落脚点",
+  "requires": [],
+  "actions": ["gather_wood", "craft_tools", "find_food", "build_shelter"],
+  "done_when": "有工具、食物、安全位置，知道附近水和村庄在哪",
+  "next": ["stage:farm"]
+}

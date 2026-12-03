@@ -1,0 +1,3916 @@
+{
+  "schema": 1,
+  "mod": "flavor_immersed_daily_argo",
+  "source": "guide:2026-11-27 appendix",
+  "counts": {
+    "items": 484,
+    "blocks": 62,
+    "entities": 60,
+    "menus": 11,
+    "data_components": 17,
+    "attachments": 3
+  },
+  "items": [
+    {
+      "id": "flavor_immersed_daily_argo:duck_spawn_egg",
+      "name": "鸭子刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:143",
+      "guide_line": 545
+    },
+    {
+      "id": "flavor_immersed_daily_argo:goose_spawn_egg",
+      "name": "鹅刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:146",
+      "guide_line": 546
+    },
+    {
+      "id": "flavor_immersed_daily_argo:quail_spawn_egg",
+      "name": "鹌鹑刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:149",
+      "guide_line": 547
+    },
+    {
+      "id": "flavor_immersed_daily_argo:pigeon_spawn_egg",
+      "name": "鸽子刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:152",
+      "guide_line": 548
+    },
+    {
+      "id": "flavor_immersed_daily_argo:turkey_spawn_egg",
+      "name": "火鸡刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:155",
+      "guide_line": 549
+    },
+    {
+      "id": "flavor_immersed_daily_argo:bullfrog_spawn_egg",
+      "name": "牛蛙刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:158",
+      "guide_line": 550
+    },
+    {
+      "id": "flavor_immersed_daily_argo:bamboorat_spawn_egg",
+      "name": "竹鼠刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:161",
+      "guide_line": 551
+    },
+    {
+      "id": "flavor_immersed_daily_argo:mouse_spawn_egg",
+      "name": "老鼠刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:164",
+      "guide_line": 552
+    },
+    {
+      "id": "flavor_immersed_daily_argo:grass_carp_spawn_egg",
+      "name": "草鲩刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:167",
+      "guide_line": 553
+    },
+    {
+      "id": "flavor_immersed_daily_argo:tench_spawn_egg",
+      "name": "丁鱥刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:170",
+      "guide_line": 554
+    },
+    {
+      "id": "flavor_immersed_daily_argo:mandarin_fish_spawn_egg",
+      "name": "鳜鱼刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:173",
+      "guide_line": 555
+    },
+    {
+      "id": "flavor_immersed_daily_argo:loach_spawn_egg",
+      "name": "泥鳅刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:176",
+      "guide_line": 556
+    },
+    {
+      "id": "flavor_immersed_daily_argo:pleco_spawn_egg",
+      "name": "多辐翼甲鲶刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:179",
+      "guide_line": 557
+    },
+    {
+      "id": "flavor_immersed_daily_argo:goby_spawn_egg",
+      "name": "虾虎鱼刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:182",
+      "guide_line": 558
+    },
+    {
+      "id": "flavor_immersed_daily_argo:silver_carp_spawn_egg",
+      "name": "白鲢刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:185",
+      "guide_line": 559
+    },
+    {
+      "id": "flavor_immersed_daily_argo:tilapia_spawn_egg",
+      "name": "非洲鲫鱼刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:188",
+      "guide_line": 560
+    },
+    {
+      "id": "flavor_immersed_daily_argo:redfin_spawn_egg",
+      "name": "翘嘴红鲌刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:191",
+      "guide_line": 561
+    },
+    {
+      "id": "flavor_immersed_daily_argo:black_carp_spawn_egg",
+      "name": "螺蛳青刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:194",
+      "guide_line": 562
+    },
+    {
+      "id": "flavor_immersed_daily_argo:rectum_spawn_egg",
+      "name": "长江鮰鱼刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:197",
+      "guide_line": 563
+    },
+    {
+      "id": "flavor_immersed_daily_argo:bass_spawn_egg",
+      "name": "加州鲈刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:200",
+      "guide_line": 564
+    },
+    {
+      "id": "flavor_immersed_daily_argo:chinese_carp_spawn_egg",
+      "name": "中华鲤鱼刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:203",
+      "guide_line": 565
+    },
+    {
+      "id": "flavor_immersed_daily_argo:crucian_carp_spawn_egg",
+      "name": "河鲫鱼刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:206",
+      "guide_line": 566
+    },
+    {
+      "id": "flavor_immersed_daily_argo:catfish_spawn_egg",
+      "name": "八须鲶刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:209",
+      "guide_line": 567
+    },
+    {
+      "id": "flavor_immersed_daily_argo:bighead_carp_spawn_egg",
+      "name": "花鲢刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:212",
+      "guide_line": 568
+    },
+    {
+      "id": "flavor_immersed_daily_argo:black_fish_spawn_egg",
+      "name": "乌鳢刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:215",
+      "guide_line": 569
+    },
+    {
+      "id": "flavor_immersed_daily_argo:king_crab_spawn_egg",
+      "name": "帝王蟹刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:218",
+      "guide_line": 570
+    },
+    {
+      "id": "flavor_immersed_daily_argo:swordfish_spawn_egg",
+      "name": "剑鱼刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:221",
+      "guide_line": 571
+    },
+    {
+      "id": "flavor_immersed_daily_argo:hairtail_spawn_egg",
+      "name": "带鱼刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:224",
+      "guide_line": 572
+    },
+    {
+      "id": "flavor_immersed_daily_argo:tuna_spawn_egg",
+      "name": "金枪鱼刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:227",
+      "guide_line": 573
+    },
+    {
+      "id": "flavor_immersed_daily_argo:brown_crab_spawn_egg",
+      "name": "面包蟹刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:230",
+      "guide_line": 574
+    },
+    {
+      "id": "flavor_immersed_daily_argo:anglerfish_spawn_egg",
+      "name": "鮟鱇鱼刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:233",
+      "guide_line": 575
+    },
+    {
+      "id": "flavor_immersed_daily_argo:chinese_mackerel_spawn_egg",
+      "name": "鲅鱼刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:236",
+      "guide_line": 576
+    },
+    {
+      "id": "flavor_immersed_daily_argo:eel_spawn_egg",
+      "name": "鳗鱼刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:239",
+      "guide_line": 577
+    },
+    {
+      "id": "flavor_immersed_daily_argo:lobster_spawn_egg",
+      "name": "龙虾刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:242",
+      "guide_line": 578
+    },
+    {
+      "id": "flavor_immersed_daily_argo:turtle_spawn_egg",
+      "name": "中华鳖刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:245",
+      "guide_line": 579
+    },
+    {
+      "id": "flavor_immersed_daily_argo:hairy_crab_spawn_egg",
+      "name": "中华绒螯蟹刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:248",
+      "guide_line": 580
+    },
+    {
+      "id": "flavor_immersed_daily_argo:prawn_spawn_egg",
+      "name": "中国明对虾刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:251",
+      "guide_line": 581
+    },
+    {
+      "id": "flavor_immersed_daily_argo:swimming_crab_spawn_egg",
+      "name": "三疣梭子蟹刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:254",
+      "guide_line": 582
+    },
+    {
+      "id": "flavor_immersed_daily_argo:mud_crab_spawn_egg",
+      "name": "锯缘青蟹刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:257",
+      "guide_line": 583
+    },
+    {
+      "id": "flavor_immersed_daily_argo:sardine_spawn_egg",
+      "name": "沙丁鱼刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:260",
+      "guide_line": 584
+    },
+    {
+      "id": "flavor_immersed_daily_argo:grouper_spawn_egg",
+      "name": "老虎斑刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:263",
+      "guide_line": 585
+    },
+    {
+      "id": "flavor_immersed_daily_argo:pacific_saury_spawn_egg",
+      "name": "日本秋刀鱼刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:266",
+      "guide_line": 586
+    },
+    {
+      "id": "flavor_immersed_daily_argo:silvery_pomfret_spawn_egg",
+      "name": "银鲳刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:269",
+      "guide_line": 587
+    },
+    {
+      "id": "flavor_immersed_daily_argo:japanese_halfbeak_spawn_egg",
+      "name": "马步鱼刷怪蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:272",
+      "guide_line": 588
+    },
+    {
+      "id": "flavor_immersed_daily_argo:harvester_spawn_egg",
+      "name": "收割机",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:275",
+      "guide_line": 589
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_chinese_mackerel",
+      "name": "生蓝点马鲛鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:344",
+      "guide_line": 590
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_hairtail",
+      "name": "生舟山带鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:367",
+      "guide_line": 591
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_tuna",
+      "name": "生黄鳍金枪鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:375",
+      "guide_line": 592
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_eel",
+      "name": "生日本鳗鲡",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:383",
+      "guide_line": 593
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_anglerfish",
+      "name": "生鮟鱇鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:391",
+      "guide_line": 594
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_king_crab",
+      "name": "生阿拉斯加帝王蟹",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:399",
+      "guide_line": 595
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_lobster",
+      "name": "生美洲螯龙虾",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:407",
+      "guide_line": 596
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_brown_crab",
+      "name": "生面包蟹",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:415",
+      "guide_line": 597
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_swordfish",
+      "name": "生剑鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:423",
+      "guide_line": 598
+    },
+    {
+      "id": "flavor_immersed_daily_argo:grass_carp_bucket",
+      "name": "草鱼桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:482",
+      "guide_line": 599
+    },
+    {
+      "id": "flavor_immersed_daily_argo:tench_bucket",
+      "name": "丁桂鱼桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:486",
+      "guide_line": 600
+    },
+    {
+      "id": "flavor_immersed_daily_argo:mandarin_fish_bucket",
+      "name": "鳜鱼桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:490",
+      "guide_line": 601
+    },
+    {
+      "id": "flavor_immersed_daily_argo:black_fish_bucket",
+      "name": "黑鱼桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:494",
+      "guide_line": 602
+    },
+    {
+      "id": "flavor_immersed_daily_argo:rectum_bucket",
+      "name": "鮰鱼桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:498",
+      "guide_line": 603
+    },
+    {
+      "id": "flavor_immersed_daily_argo:crucian_carp_bucket",
+      "name": "鲫鱼桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:502",
+      "guide_line": 604
+    },
+    {
+      "id": "flavor_immersed_daily_argo:chinese_carp_bucket",
+      "name": "鲤鱼桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:506",
+      "guide_line": 605
+    },
+    {
+      "id": "flavor_immersed_daily_argo:silver_carp_bucket",
+      "name": "鲢鱼桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:510",
+      "guide_line": 606
+    },
+    {
+      "id": "flavor_immersed_daily_argo:bass_bucket",
+      "name": "鲈鱼桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:514",
+      "guide_line": 607
+    },
+    {
+      "id": "flavor_immersed_daily_argo:tilapia_bucket",
+      "name": "罗非鱼桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:518",
+      "guide_line": 608
+    },
+    {
+      "id": "flavor_immersed_daily_argo:loach_bucket",
+      "name": "泥鳅桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:522",
+      "guide_line": 609
+    },
+    {
+      "id": "flavor_immersed_daily_argo:catfish_bucket",
+      "name": "鲶鱼桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:526",
+      "guide_line": 610
+    },
+    {
+      "id": "flavor_immersed_daily_argo:goby_bucket",
+      "name": "虾虎鱼桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:530",
+      "guide_line": 611
+    },
+    {
+      "id": "flavor_immersed_daily_argo:redfin_bucket",
+      "name": "翘嘴桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:534",
+      "guide_line": 612
+    },
+    {
+      "id": "flavor_immersed_daily_argo:black_carp_bucket",
+      "name": "青鱼桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:538",
+      "guide_line": 613
+    },
+    {
+      "id": "flavor_immersed_daily_argo:pleco_bucket",
+      "name": "清道夫桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:542",
+      "guide_line": 614
+    },
+    {
+      "id": "flavor_immersed_daily_argo:bighead_carp_bucket",
+      "name": "鳙鱼桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:546",
+      "guide_line": 615
+    },
+    {
+      "id": "flavor_immersed_daily_argo:hairy_crab_bucket",
+      "name": "大闸蟹桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:550",
+      "guide_line": 616
+    },
+    {
+      "id": "flavor_immersed_daily_argo:prawn_bucket",
+      "name": "对虾桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:554",
+      "guide_line": 617
+    },
+    {
+      "id": "flavor_immersed_daily_argo:turtle_bucket",
+      "name": "甲鱼桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:558",
+      "guide_line": 618
+    },
+    {
+      "id": "flavor_immersed_daily_argo:mud_crab_bucket",
+      "name": "青蟹桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:562",
+      "guide_line": 619
+    },
+    {
+      "id": "flavor_immersed_daily_argo:swimming_crab_bucket",
+      "name": "梭子蟹桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:566",
+      "guide_line": 620
+    },
+    {
+      "id": "flavor_immersed_daily_argo:silvery_pomfret_bucket",
+      "name": "鲳鱼桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:570",
+      "guide_line": 621
+    },
+    {
+      "id": "flavor_immersed_daily_argo:pacific_saury_bucket",
+      "name": "秋刀鱼桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:574",
+      "guide_line": 622
+    },
+    {
+      "id": "flavor_immersed_daily_argo:sardine_bucket",
+      "name": "沙丁鱼桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:578",
+      "guide_line": 623
+    },
+    {
+      "id": "flavor_immersed_daily_argo:grouper_bucket",
+      "name": "石斑鱼桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:582",
+      "guide_line": 624
+    },
+    {
+      "id": "flavor_immersed_daily_argo:japanese_halfbeak_bucket",
+      "name": "马步鱼桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:586",
+      "guide_line": 625
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fresh_goat_milk",
+      "name": "新鲜羊奶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:637",
+      "guide_line": 626
+    },
+    {
+      "id": "flavor_immersed_daily_argo:camel_milk",
+      "name": "新鲜骆驼奶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:642",
+      "guide_line": 627
+    },
+    {
+      "id": "flavor_immersed_daily_argo:wild_dog_milk",
+      "name": "野生狗奶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:647",
+      "guide_line": 628
+    },
+    {
+      "id": "flavor_immersed_daily_argo:duck_egg",
+      "name": "鸭蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:657",
+      "guide_line": 629
+    },
+    {
+      "id": "flavor_immersed_daily_argo:goose_egg",
+      "name": "鹅蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:661",
+      "guide_line": 630
+    },
+    {
+      "id": "flavor_immersed_daily_argo:quail_egg",
+      "name": "鹌鹑蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:665",
+      "guide_line": 631
+    },
+    {
+      "id": "flavor_immersed_daily_argo:pigeon_egg",
+      "name": "鸽子蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:669",
+      "guide_line": 632
+    },
+    {
+      "id": "flavor_immersed_daily_argo:turkey_egg",
+      "name": "火鸡蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:673",
+      "guide_line": 633
+    },
+    {
+      "id": "flavor_immersed_daily_argo:chicken_coop",
+      "name": "鸡窝",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:701",
+      "guide_line": 634
+    },
+    {
+      "id": "flavor_immersed_daily_argo:feeding_trough",
+      "name": "牧场食槽",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:705",
+      "guide_line": 635
+    },
+    {
+      "id": "flavor_immersed_daily_argo:river_silt",
+      "name": "河道淤泥",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:713",
+      "guide_line": 636
+    },
+    {
+      "id": "flavor_immersed_daily_argo:salt_pan",
+      "name": "晒盐场",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:721",
+      "guide_line": 637
+    },
+    {
+      "id": "flavor_immersed_daily_argo:feed_grass",
+      "name": "草谷饲料",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:729",
+      "guide_line": 638
+    },
+    {
+      "id": "flavor_immersed_daily_argo:feed_seed",
+      "name": "稻谷饲料",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:733",
+      "guide_line": 639
+    },
+    {
+      "id": "flavor_immersed_daily_argo:feed_aquatic",
+      "name": "水产饲料",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:737",
+      "guide_line": 640
+    },
+    {
+      "id": "flavor_immersed_daily_argo:feed_meat",
+      "name": "鲜肉饲料",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:741",
+      "guide_line": 641
+    },
+    {
+      "id": "flavor_immersed_daily_argo:poultry_catching_net",
+      "name": "编制麻袋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:745",
+      "guide_line": 642
+    },
+    {
+      "id": "flavor_immersed_daily_argo:milker",
+      "name": "挤奶器",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:749",
+      "guide_line": 643
+    },
+    {
+      "id": "flavor_immersed_daily_argo:poop",
+      "name": "粪便",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:756",
+      "guide_line": 644
+    },
+    {
+      "id": "flavor_immersed_daily_argo:septic_tank",
+      "name": "化粪发酵桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:763",
+      "guide_line": 645
+    },
+    {
+      "id": "flavor_immersed_daily_argo:methane_tank",
+      "name": "沼气罐",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:771",
+      "guide_line": 646
+    },
+    {
+      "id": "flavor_immersed_daily_argo:pet_nest",
+      "name": "宠物窝",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:779",
+      "guide_line": 647
+    },
+    {
+      "id": "flavor_immersed_daily_argo:marsh_gas",
+      "name": "加压沼气",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:787",
+      "guide_line": 648
+    },
+    {
+      "id": "flavor_immersed_daily_argo:syringe",
+      "name": "针管",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:794",
+      "guide_line": 649
+    },
+    {
+      "id": "flavor_immersed_daily_argo:livestock_brush",
+      "name": "刷毛梳子",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:801",
+      "guide_line": 650
+    },
+    {
+      "id": "flavor_immersed_daily_argo:stock_whip",
+      "name": "牧鞭",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:808",
+      "guide_line": 651
+    },
+    {
+      "id": "flavor_immersed_daily_argo:whistle",
+      "name": "哨子",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:815",
+      "guide_line": 652
+    },
+    {
+      "id": "flavor_immersed_daily_argo:flea_treatment",
+      "name": "体外驱虫药",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:822",
+      "guide_line": 653
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fishing_rod",
+      "name": "南山钓竿",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:831",
+      "guide_line": 654
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fishing_net",
+      "name": "鱼抄网",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:835",
+      "guide_line": 655
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fish_protection",
+      "name": "鱼护",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:839",
+      "guide_line": 656
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fishing_box",
+      "name": "钓鱼箱",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:847",
+      "guide_line": 657
+    },
+    {
+      "id": "flavor_immersed_daily_argo:rod_pod",
+      "name": "竿架",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:855",
+      "guide_line": 658
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fish_display_board",
+      "name": "钓鱼展示架",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:863",
+      "guide_line": 659
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fish_bowl",
+      "name": "鱼缸",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:871",
+      "guide_line": 660
+    },
+    {
+      "id": "flavor_immersed_daily_argo:steelyard",
+      "name": "杆秤",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:879",
+      "guide_line": 661
+    },
+    {
+      "id": "flavor_immersed_daily_argo:sickle",
+      "name": "镰刀",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:886",
+      "guide_line": 662
+    },
+    {
+      "id": "flavor_immersed_daily_argo:watering_can",
+      "name": "洒水壶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:893",
+      "guide_line": 663
+    },
+    {
+      "id": "flavor_immersed_daily_argo:harrow",
+      "name": "耙子",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:900",
+      "guide_line": 664
+    },
+    {
+      "id": "flavor_immersed_daily_argo:straw_hat",
+      "name": "草帽",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:907",
+      "guide_line": 665
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fertile_farmland",
+      "name": "肥沃耕地",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:914",
+      "guide_line": 666
+    },
+    {
+      "id": "flavor_immersed_daily_argo:waterwheel",
+      "name": "灌溉水车",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:921",
+      "guide_line": 667
+    },
+    {
+      "id": "flavor_immersed_daily_argo:water_pipe",
+      "name": "水管",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:929",
+      "guide_line": 668
+    },
+    {
+      "id": "flavor_immersed_daily_argo:water_pump",
+      "name": "水泵",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:937",
+      "guide_line": 669
+    },
+    {
+      "id": "flavor_immersed_daily_argo:dosing_tube",
+      "name": "加料阀",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:945",
+      "guide_line": 670
+    },
+    {
+      "id": "flavor_immersed_daily_argo:rotating_water_pipe",
+      "name": "旋转水管",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:953",
+      "guide_line": 671
+    },
+    {
+      "id": "flavor_immersed_daily_argo:sector_water_pipe",
+      "name": "扇形水管",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:961",
+      "guide_line": 672
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fish_net",
+      "name": "捕捞渔网",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:969",
+      "guide_line": 673
+    },
+    {
+      "id": "flavor_immersed_daily_argo:scarecrow",
+      "name": "稻草人",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:977",
+      "guide_line": 674
+    },
+    {
+      "id": "flavor_immersed_daily_argo:poison_bait_station",
+      "name": "毒饵站",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:984",
+      "guide_line": 675
+    },
+    {
+      "id": "flavor_immersed_daily_argo:handcart",
+      "name": "拉力木车",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:991",
+      "guide_line": 676
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fishing_floating_platform",
+      "name": "充气钓鱼浮台",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:998",
+      "guide_line": 677
+    },
+    {
+      "id": "flavor_immersed_daily_argo:uav",
+      "name": "多功能无人机",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1005",
+      "guide_line": 678
+    },
+    {
+      "id": "flavor_immersed_daily_argo:uav_controller",
+      "name": "无人机遥控器",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1012",
+      "guide_line": 679
+    },
+    {
+      "id": "flavor_immersed_daily_argo:uav_module_care",
+      "name": "无人机看护模块",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1018",
+      "guide_line": 680
+    },
+    {
+      "id": "flavor_immersed_daily_argo:uav_module_harvest",
+      "name": "无人机收获模块",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1028",
+      "guide_line": 681
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fishing_handbook",
+      "name": "钓鱼手册",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1048",
+      "guide_line": 682
+    },
+    {
+      "id": "flavor_immersed_daily_argo:guide_book",
+      "name": "南山-教程卷轴",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1052",
+      "guide_line": 683
+    },
+    {
+      "id": "flavor_immersed_daily_argo:developer_guide_book",
+      "name": "南山开发者指导手册",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1056",
+      "guide_line": 684
+    },
+    {
+      "id": "flavor_immersed_daily_argo:dead_duck",
+      "name": "死鸭子",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1417",
+      "guide_line": 685
+    },
+    {
+      "id": "flavor_immersed_daily_argo:dead_goose",
+      "name": "死鹅",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1424",
+      "guide_line": 686
+    },
+    {
+      "id": "flavor_immersed_daily_argo:dead_quail",
+      "name": "死鹌鹑",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1431",
+      "guide_line": 687
+    },
+    {
+      "id": "flavor_immersed_daily_argo:dead_pigeon",
+      "name": "死鸽子",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1438",
+      "guide_line": 688
+    },
+    {
+      "id": "flavor_immersed_daily_argo:dead_turkey",
+      "name": "死火鸡",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1445",
+      "guide_line": 689
+    },
+    {
+      "id": "flavor_immersed_daily_argo:dead_dog",
+      "name": "死狗",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1452",
+      "guide_line": 690
+    },
+    {
+      "id": "flavor_immersed_daily_argo:dead_donkey",
+      "name": "死驴",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1459",
+      "guide_line": 691
+    },
+    {
+      "id": "flavor_immersed_daily_argo:dead_camel",
+      "name": "死骆驼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1466",
+      "guide_line": 692
+    },
+    {
+      "id": "flavor_immersed_daily_argo:dead_rabbit",
+      "name": "死兔子",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1473",
+      "guide_line": 693
+    },
+    {
+      "id": "flavor_immersed_daily_argo:dead_llama",
+      "name": "死羊驼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1480",
+      "guide_line": 694
+    },
+    {
+      "id": "flavor_immersed_daily_argo:rod_bamboo",
+      "name": "竹节竿",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1490",
+      "guide_line": 695
+    },
+    {
+      "id": "flavor_immersed_daily_argo:rod_fiberglass",
+      "name": "玻纤竿",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1494",
+      "guide_line": 696
+    },
+    {
+      "id": "flavor_immersed_daily_argo:rod_carbon",
+      "name": "碳素竿",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1498",
+      "guide_line": 697
+    },
+    {
+      "id": "flavor_immersed_daily_argo:rod_resin",
+      "name": "树脂竿",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1502",
+      "guide_line": 698
+    },
+    {
+      "id": "flavor_immersed_daily_argo:rod_hardwood",
+      "name": "硬木竿",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1506",
+      "guide_line": 699
+    },
+    {
+      "id": "flavor_immersed_daily_argo:rod_composite",
+      "name": "复合材料竿",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1510",
+      "guide_line": 700
+    },
+    {
+      "id": "flavor_immersed_daily_argo:reel_hand",
+      "name": "手拨轮",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1517",
+      "guide_line": 701
+    },
+    {
+      "id": "flavor_immersed_daily_argo:reel_spinning",
+      "name": "纺车轮",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1521",
+      "guide_line": 702
+    },
+    {
+      "id": "flavor_immersed_daily_argo:reel_drum",
+      "name": "鼓式轮",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1525",
+      "guide_line": 703
+    },
+    {
+      "id": "flavor_immersed_daily_argo:reel_baitcast",
+      "name": "水滴轮",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1529",
+      "guide_line": 704
+    },
+    {
+      "id": "flavor_immersed_daily_argo:reel_drag",
+      "name": "泄力轮",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1533",
+      "guide_line": 705
+    },
+    {
+      "id": "flavor_immersed_daily_argo:reel_jigging",
+      "name": "慢摇轮",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1537",
+      "guide_line": 706
+    },
+    {
+      "id": "flavor_immersed_daily_argo:line_cotton",
+      "name": "棉线",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1544",
+      "guide_line": 707
+    },
+    {
+      "id": "flavor_immersed_daily_argo:line_nylon",
+      "name": "尼龙线",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1548",
+      "guide_line": 708
+    },
+    {
+      "id": "flavor_immersed_daily_argo:line_fluorocarbon",
+      "name": "碳氟线",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1552",
+      "guide_line": 709
+    },
+    {
+      "id": "flavor_immersed_daily_argo:line_braid",
+      "name": "编织线",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1556",
+      "guide_line": 710
+    },
+    {
+      "id": "flavor_immersed_daily_argo:line_steel",
+      "name": "钢丝线",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1560",
+      "guide_line": 711
+    },
+    {
+      "id": "flavor_immersed_daily_argo:line_glow",
+      "name": "荧光线",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1564",
+      "guide_line": 712
+    },
+    {
+      "id": "flavor_immersed_daily_argo:float_reed",
+      "name": "芦苇漂",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1571",
+      "guide_line": 713
+    },
+    {
+      "id": "flavor_immersed_daily_argo:float_balsa",
+      "name": "巴尔杉漂",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1575",
+      "guide_line": 714
+    },
+    {
+      "id": "flavor_immersed_daily_argo:float_nano",
+      "name": "纳米漂",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1579",
+      "guide_line": 715
+    },
+    {
+      "id": "flavor_immersed_daily_argo:float_peacock",
+      "name": "孔雀羽漂",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1583",
+      "guide_line": 716
+    },
+    {
+      "id": "flavor_immersed_daily_argo:float_glow",
+      "name": "夜光漂",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1587",
+      "guide_line": 717
+    },
+    {
+      "id": "flavor_immersed_daily_argo:float_iso",
+      "name": "阿波漂",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1591",
+      "guide_line": 718
+    },
+    {
+      "id": "flavor_immersed_daily_argo:sinker_split",
+      "name": "咬铅",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1598",
+      "guide_line": 719
+    },
+    {
+      "id": "flavor_immersed_daily_argo:sinker_bullet",
+      "name": "通心坠",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1602",
+      "guide_line": 720
+    },
+    {
+      "id": "flavor_immersed_daily_argo:sinker_drop",
+      "name": "水滴坠",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1606",
+      "guide_line": 721
+    },
+    {
+      "id": "flavor_immersed_daily_argo:sinker_sheet",
+      "name": "铅皮",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1610",
+      "guide_line": 722
+    },
+    {
+      "id": "flavor_immersed_daily_argo:sinker_bottom",
+      "name": "底坠",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1614",
+      "guide_line": 723
+    },
+    {
+      "id": "flavor_immersed_daily_argo:bait_grass",
+      "name": "草饵",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1622",
+      "guide_line": 724
+    },
+    {
+      "id": "flavor_immersed_daily_argo:bait_meat",
+      "name": "肉饵",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1626",
+      "guide_line": 725
+    },
+    {
+      "id": "flavor_immersed_daily_argo:bait_rot",
+      "name": "腐饵",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1630",
+      "guide_line": 726
+    },
+    {
+      "id": "flavor_immersed_daily_argo:earthworm",
+      "name": "蚯蚓",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1634",
+      "guide_line": 727
+    },
+    {
+      "id": "flavor_immersed_daily_argo:jinkela",
+      "name": "§e§l金坷垃",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1665",
+      "guide_line": 728
+    },
+    {
+      "id": "flavor_immersed_daily_argo:organic_fertilizer",
+      "name": "有机肥料",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1672",
+      "guide_line": 729
+    },
+    {
+      "id": "flavor_immersed_daily_argo:ranger_clipboard",
+      "name": "护林员写字板",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1681",
+      "guide_line": 730
+    },
+    {
+      "id": "flavor_immersed_daily_argo:tree_paint",
+      "name": "树漆",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1688",
+      "guide_line": 731
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fire_extinguisher",
+      "name": "灭火器",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1695",
+      "guide_line": 732
+    },
+    {
+      "id": "flavor_immersed_daily_argo:weather_instrument",
+      "name": "气象仪器",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1702",
+      "guide_line": 733
+    },
+    {
+      "id": "flavor_immersed_daily_argo:herbicide",
+      "name": "除草剂",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1710",
+      "guide_line": 734
+    },
+    {
+      "id": "flavor_immersed_daily_argo:ranging_rope",
+      "name": "测距绳",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1717",
+      "guide_line": 735
+    },
+    {
+      "id": "flavor_immersed_daily_argo:water_level_gauge",
+      "name": "水位尺",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1724",
+      "guide_line": 736
+    },
+    {
+      "id": "flavor_immersed_daily_argo:water_quality_detector",
+      "name": "水质检测器",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1731",
+      "guide_line": 737
+    },
+    {
+      "id": "flavor_immersed_daily_argo:insect_incubator",
+      "name": "昆虫培育箱",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1738",
+      "guide_line": 738
+    },
+    {
+      "id": "flavor_immersed_daily_argo:activated_carbon_particles",
+      "name": "活性炭颗粒",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1785",
+      "guide_line": 739
+    },
+    {
+      "id": "flavor_immersed_daily_argo:protocatechuic_acid",
+      "name": "蝉蜕酸",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1795",
+      "guide_line": 740
+    },
+    {
+      "id": "flavor_immersed_daily_argo:oxyphylline",
+      "name": "生物碱",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1804",
+      "guide_line": 741
+    },
+    {
+      "id": "flavor_immersed_daily_argo:water_oxygen_machine",
+      "name": "水体供氧机",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1813",
+      "guide_line": 742
+    },
+    {
+      "id": "flavor_immersed_daily_argo:microbe_powder",
+      "name": "水体菌种培养皿",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1822",
+      "guide_line": 743
+    },
+    {
+      "id": "flavor_immersed_daily_argo:hop_seed",
+      "name": "啤酒花种子",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2053",
+      "guide_line": 744
+    },
+    {
+      "id": "flavor_immersed_daily_argo:shepherds_purse_seeds",
+      "name": "荠菜种子",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2055",
+      "guide_line": 745
+    },
+    {
+      "id": "flavor_immersed_daily_argo:pomelo_sapling",
+      "name": "柚子苗",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2059",
+      "guide_line": 746
+    },
+    {
+      "id": "flavor_immersed_daily_argo:chestnut_sapling",
+      "name": "板栗苗",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2063",
+      "guide_line": 747
+    },
+    {
+      "id": "flavor_immersed_daily_argo:guava_sapling",
+      "name": "番石榴苗",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2067",
+      "guide_line": 748
+    },
+    {
+      "id": "flavor_immersed_daily_argo:pomelo_fruiting_leaves",
+      "name": "柚子树叶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2071",
+      "guide_line": 749
+    },
+    {
+      "id": "flavor_immersed_daily_argo:chestnut_fruiting_leaves",
+      "name": "板栗树叶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2075",
+      "guide_line": 750
+    },
+    {
+      "id": "flavor_immersed_daily_argo:guava_fruiting_leaves",
+      "name": "番石榴树叶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2079",
+      "guide_line": 751
+    },
+    {
+      "id": "flavor_immersed_daily_argo:hanging_pomelo",
+      "name": "悬挂的柚子",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2083",
+      "guide_line": 752
+    },
+    {
+      "id": "flavor_immersed_daily_argo:hanging_chestnut",
+      "name": "悬挂的板栗",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2087",
+      "guide_line": 753
+    },
+    {
+      "id": "flavor_immersed_daily_argo:hanging_guava",
+      "name": "悬挂的番石榴",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2091",
+      "guide_line": 754
+    },
+    {
+      "id": "flavor_immersed_daily_argo:pomelo_juice",
+      "name": "柚子果汁",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2115",
+      "guide_line": 755
+    },
+    {
+      "id": "flavor_immersed_daily_argo:guava_juice",
+      "name": "番石榴果汁",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2119",
+      "guide_line": 756
+    },
+    {
+      "id": "flavor_immersed_daily_argo:peking_roast_duck",
+      "name": "北京烤鸭",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2170",
+      "guide_line": 757
+    },
+    {
+      "id": "flavor_immersed_daily_argo:braised_duck_platter",
+      "name": "卤鸭拼盘",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2175",
+      "guide_line": 758
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_duck",
+      "name": "手撕烤鸭",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2180",
+      "guide_line": 759
+    },
+    {
+      "id": "flavor_immersed_daily_argo:pot_stew_goose",
+      "name": "铁锅炖大鹅",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2185",
+      "guide_line": 760
+    },
+    {
+      "id": "flavor_immersed_daily_argo:donkey_feast",
+      "name": "全驴宴",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2190",
+      "guide_line": 761
+    },
+    {
+      "id": "flavor_immersed_daily_argo:foie_gras",
+      "name": "法式鹅肝",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2194",
+      "guide_line": 762
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roasted_goose",
+      "name": "广式烧鹅",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2199",
+      "guide_line": 763
+    },
+    {
+      "id": "flavor_immersed_daily_argo:peixian_dog_meat",
+      "name": "沛县狗肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2204",
+      "guide_line": 764
+    },
+    {
+      "id": "flavor_immersed_daily_argo:steamed_hairy_crab",
+      "name": "清蒸大闸蟹",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2209",
+      "guide_line": 765
+    },
+    {
+      "id": "flavor_immersed_daily_argo:scalded_prawns",
+      "name": "白灼虾",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2214",
+      "guide_line": 766
+    },
+    {
+      "id": "flavor_immersed_daily_argo:braised_prawns",
+      "name": "油焖大虾",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2219",
+      "guide_line": 767
+    },
+    {
+      "id": "flavor_immersed_daily_argo:turtle_pigeon_soup",
+      "name": "八卦汤",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2290",
+      "guide_line": 768
+    },
+    {
+      "id": "flavor_immersed_daily_argo:spicy_mackerel_crumble",
+      "name": "鲅鱼煎饼套餐",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2295",
+      "guide_line": 769
+    },
+    {
+      "id": "flavor_immersed_daily_argo:stir_fried_clams",
+      "name": "爆炒花蛤",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2300",
+      "guide_line": 770
+    },
+    {
+      "id": "flavor_immersed_daily_argo:typhoon_shelter_prawn",
+      "name": "避风塘炒虾",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2305",
+      "guide_line": 771
+    },
+    {
+      "id": "flavor_immersed_daily_argo:stinky_swordfish",
+      "name": "春秋剑鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2310",
+      "guide_line": 772
+    },
+    {
+      "id": "flavor_immersed_daily_argo:clam_chive_dough_drop_soup",
+      "name": "花蛤韭菜疙瘩汤",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2315",
+      "guide_line": 773
+    },
+    {
+      "id": "flavor_immersed_daily_argo:spicy_crayfish",
+      "name": "麻辣小龙虾",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2320",
+      "guide_line": 774
+    },
+    {
+      "id": "flavor_immersed_daily_argo:steamed_lobster",
+      "name": "蒸龙虾",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2408",
+      "guide_line": 775
+    },
+    {
+      "id": "flavor_immersed_daily_argo:steamed_king_crab",
+      "name": "蒸帝王蟹",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2413",
+      "guide_line": 776
+    },
+    {
+      "id": "flavor_immersed_daily_argo:steamed_brown_crab",
+      "name": "蒸面包蟹",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2418",
+      "guide_line": 777
+    },
+    {
+      "id": "flavor_immersed_daily_argo:silk",
+      "name": "丝绸",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2467",
+      "guide_line": 778
+    },
+    {
+      "id": "flavor_immersed_daily_argo:sewing_machine",
+      "name": "缝纫机",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2471",
+      "guide_line": 779
+    },
+    {
+      "id": "flavor_immersed_daily_argo:blank_silk_hat",
+      "name": "空白丝绸帽子",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2479",
+      "guide_line": 780
+    },
+    {
+      "id": "flavor_immersed_daily_argo:blank_silk_tunic",
+      "name": "空白丝绸上衣",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2485",
+      "guide_line": 781
+    },
+    {
+      "id": "flavor_immersed_daily_argo:blank_silk_leggings",
+      "name": "空白丝绸下装",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2491",
+      "guide_line": 782
+    },
+    {
+      "id": "flavor_immersed_daily_argo:blank_silk_boots",
+      "name": "空白丝绸鞋子",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2497",
+      "guide_line": 783
+    },
+    {
+      "id": "flavor_immersed_daily_argo:atm",
+      "name": "自助取款机",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2511",
+      "guide_line": 784
+    },
+    {
+      "id": "flavor_immersed_daily_argo:receipt_printer",
+      "name": "小票打印机",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2519",
+      "guide_line": 785
+    },
+    {
+      "id": "flavor_immersed_daily_argo:seat_cushion",
+      "name": "座垫标记",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2527",
+      "guide_line": 786
+    },
+    {
+      "id": "flavor_immersed_daily_argo:catering_business_license",
+      "name": "餐饮营业执照",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2534",
+      "guide_line": 787
+    },
+    {
+      "id": "flavor_immersed_daily_argo:shopping_computer",
+      "name": "商业电脑",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2542",
+      "guide_line": 788
+    },
+    {
+      "id": "flavor_immersed_daily_argo:purchasing_box",
+      "name": "收购箱",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2550",
+      "guide_line": 789
+    },
+    {
+      "id": "flavor_immersed_daily_argo:credit_card",
+      "name": "银行卡",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2558",
+      "guide_line": 790
+    },
+    {
+      "id": "flavor_immersed_daily_argo:money_1",
+      "name": "一元纸币",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2562",
+      "guide_line": 791
+    },
+    {
+      "id": "flavor_immersed_daily_argo:money_5",
+      "name": "五元纸币",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2566",
+      "guide_line": 792
+    },
+    {
+      "id": "flavor_immersed_daily_argo:money_10",
+      "name": "十元纸币",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2570",
+      "guide_line": 793
+    },
+    {
+      "id": "flavor_immersed_daily_argo:money_20",
+      "name": "二十元纸币",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2574",
+      "guide_line": 794
+    },
+    {
+      "id": "flavor_immersed_daily_argo:money_50",
+      "name": "五十元纸币",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2578",
+      "guide_line": 795
+    },
+    {
+      "id": "flavor_immersed_daily_argo:money_100",
+      "name": "一百元纸币",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2582",
+      "guide_line": 796
+    },
+    {
+      "id": "flavor_immersed_daily_argo:phone",
+      "name": "导航手机",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2586",
+      "guide_line": 797
+    },
+    {
+      "id": "flavor_immersed_daily_argo:takeaway_bag",
+      "name": "打包好的外卖/外卖袋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2590",
+      "guide_line": 798
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_anglerfish_liver",
+      "name": "生鮟鱇鱼肝",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:597",
+      "guide_line": 799
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_mackerel_meat",
+      "name": "生鲅鱼肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:600",
+      "guide_line": 800
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_hairtail_segment",
+      "name": "生带鱼段",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:603",
+      "guide_line": 801
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_swordfish_meat",
+      "name": "生剑鱼肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:606",
+      "guide_line": 802
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_tuna_meat",
+      "name": "生金枪鱼肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:609",
+      "guide_line": 803
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_eel_segment",
+      "name": "生鳗鱼段",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:612",
+      "guide_line": 804
+    },
+    {
+      "id": "flavor_immersed_daily_argo:cooked_squid_meat",
+      "name": "熟鱿鱼肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:627",
+      "guide_line": 805
+    },
+    {
+      "id": "flavor_immersed_daily_argo:cooked_squid_tentacle",
+      "name": "熟鱿鱼须",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:630",
+      "guide_line": 806
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_fish_head",
+      "name": "鱼头",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:679",
+      "guide_line": 807
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_fish_swim_bladder",
+      "name": "鱼泡",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:682",
+      "guide_line": 808
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_fish_skin",
+      "name": "鱼皮",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:685",
+      "guide_line": 809
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_fish_roe",
+      "name": "鱼籽",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:688",
+      "guide_line": 810
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_fish_liver",
+      "name": "鱼肝",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:691",
+      "guide_line": 811
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fish_bone",
+      "name": "鱼骨",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:694",
+      "guide_line": 812
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fish_scale",
+      "name": "鱼鳞",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:697",
+      "guide_line": 813
+    },
+    {
+      "id": "flavor_immersed_daily_argo:uav_module_combat",
+      "name": "无人机战斗模块",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1024",
+      "guide_line": 814
+    },
+    {
+      "id": "flavor_immersed_daily_argo:uav_module_transport",
+      "name": "无人机运输模块",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1034",
+      "guide_line": 815
+    },
+    {
+      "id": "flavor_immersed_daily_argo:uav_module_highlight",
+      "name": "无人机高亮标记模块",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1037",
+      "guide_line": 816
+    },
+    {
+      "id": "flavor_immersed_daily_argo:carton",
+      "name": "纸箱",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1044",
+      "guide_line": 817
+    },
+    {
+      "id": "flavor_immersed_daily_argo:bled_duck",
+      "name": "放血后的鸭子",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1063",
+      "guide_line": 818
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_dressed_duck",
+      "name": "生白条鸭",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1066",
+      "guide_line": 819
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_duck_thigh",
+      "name": "生鸭大腿",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1069",
+      "guide_line": 820
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_duck_rump",
+      "name": "生鸭屁股",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1072",
+      "guide_line": 821
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_duck_heart",
+      "name": "生鸭心",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1075",
+      "guide_line": 822
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_duck_web",
+      "name": "生鸭掌",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1078",
+      "guide_line": 823
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_duck_wing",
+      "name": "生鸭翅",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1081",
+      "guide_line": 824
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_duck_meat",
+      "name": "生鸭肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1084",
+      "guide_line": 825
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_duck_liver",
+      "name": "生鸭肝",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1087",
+      "guide_line": 826
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_duck_intestine",
+      "name": "生鸭肠",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1090",
+      "guide_line": 827
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_duck_gizzard",
+      "name": "生鸭胗",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1093",
+      "guide_line": 828
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_duck_neck",
+      "name": "生鸭脖",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1096",
+      "guide_line": 829
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_duck_leg",
+      "name": "生鸭腿",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1099",
+      "guide_line": 830
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_duck_tongue",
+      "name": "生鸭舌",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1102",
+      "guide_line": 831
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_duck_blood",
+      "name": "生鸭血",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1105",
+      "guide_line": 832
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_duck_head",
+      "name": "鸭头",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1108",
+      "guide_line": 833
+    },
+    {
+      "id": "flavor_immersed_daily_argo:bled_goose",
+      "name": "放血后的鹅",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1114",
+      "guide_line": 834
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_dressed_goose",
+      "name": "生白条鹅",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1117",
+      "guide_line": 835
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_goose_meat",
+      "name": "生鹅肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1120",
+      "guide_line": 836
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_goose_liver",
+      "name": "生鹅肝",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1123",
+      "guide_line": 837
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_goose_intestine",
+      "name": "生鹅肠",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1126",
+      "guide_line": 838
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_goose_leg",
+      "name": "生鹅腿",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1129",
+      "guide_line": 839
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_duck_head",
+      "name": "烤鸭头",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1135",
+      "guide_line": 840
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_duck_gizzard",
+      "name": "烤鸭胗",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1138",
+      "guide_line": 841
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_duck_heart",
+      "name": "烤鸭心",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1141",
+      "guide_line": 842
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_duck_web",
+      "name": "烤鸭掌",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1144",
+      "guide_line": 843
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_duck_blood_cake",
+      "name": "烤鸭血糕",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1147",
+      "guide_line": 844
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_duck_leg",
+      "name": "烤鸭腿",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1150",
+      "guide_line": 845
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_duck_rump",
+      "name": "烤鸭屁股",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1153",
+      "guide_line": 846
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_duck_tongue",
+      "name": "烤鸭舌",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1156",
+      "guide_line": 847
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_duck_meat",
+      "name": "烤鸭肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1159",
+      "guide_line": 848
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_duck_thigh",
+      "name": "烤鸭大腿",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1162",
+      "guide_line": 849
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_duck_liver",
+      "name": "烤鸭肝",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1165",
+      "guide_line": 850
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_duck_wing",
+      "name": "烤鸭翅",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1168",
+      "guide_line": 851
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_duck_intestine",
+      "name": "烤鸭肠",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1171",
+      "guide_line": 852
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_duck_neck",
+      "name": "烤鸭脖",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1174",
+      "guide_line": 853
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_goose_intestine",
+      "name": "烤鹅肠",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1177",
+      "guide_line": 854
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_goose_liver",
+      "name": "烤鹅肝",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1180",
+      "guide_line": 855
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_goose_meat",
+      "name": "烤鹅肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1183",
+      "guide_line": 856
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_goose_leg",
+      "name": "烤鹅腿",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1186",
+      "guide_line": 857
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_animal_intestine",
+      "name": "烤动物肠子",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1192",
+      "guide_line": 858
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_animal_lung",
+      "name": "烤动物肺脏",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1195",
+      "guide_line": 859
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_animal_liver",
+      "name": "烤动物肝脏",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1198",
+      "guide_line": 860
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_animal_stomach",
+      "name": "烤动物胃部",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1201",
+      "guide_line": 861
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_animal_heart",
+      "name": "烤动物心脏",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1204",
+      "guide_line": 862
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_animal_blood_cake",
+      "name": "烤动物血糕",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1207",
+      "guide_line": 863
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_rabbit_head",
+      "name": "烤兔头",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1210",
+      "guide_line": 864
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_dog_meat",
+      "name": "烤狗肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1213",
+      "guide_line": 865
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_llama_meat",
+      "name": "烤羊驼肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1216",
+      "guide_line": 866
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_donkey_meat",
+      "name": "烤驴肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1219",
+      "guide_line": 867
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_camel_hump",
+      "name": "烤驼峰",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1222",
+      "guide_line": 868
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_camel_meat",
+      "name": "烤骆驼肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1225",
+      "guide_line": 869
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_swimming_crab",
+      "name": "烤梭子蟹",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1228",
+      "guide_line": 870
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_spoon_worm",
+      "name": "烤海肠",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1231",
+      "guide_line": 871
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_silvery_pomfret",
+      "name": "烤鲳鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1234",
+      "guide_line": 872
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_sea_urchin",
+      "name": "烤海胆",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1237",
+      "guide_line": 873
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_sea_snail",
+      "name": "烤海螺",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1240",
+      "guide_line": 874
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_sea_cucumber",
+      "name": "烤海参",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1243",
+      "guide_line": 875
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_scallop",
+      "name": "烤扇贝",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1246",
+      "guide_line": 876
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_sardine",
+      "name": "烤沙丁鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1249",
+      "guide_line": 877
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_river_snail",
+      "name": "烤田螺",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1252",
+      "guide_line": 878
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_razor_clam",
+      "name": "烤蛏子",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1255",
+      "guide_line": 879
+    },
+    {
+      "id": "flavor_immersed_daily_argo:shrimp_meat",
+      "name": "虾仁",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1258",
+      "guide_line": 880
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_pacific_saury",
+      "name": "烤秋刀鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1261",
+      "guide_line": 881
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_mud_crab",
+      "name": "烤青蟹",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1264",
+      "guide_line": 882
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_mantis_shrimp",
+      "name": "烤皮皮虾",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1267",
+      "guide_line": 883
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_jellyfish",
+      "name": "烤海蜇皮",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1270",
+      "guide_line": 884
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_japanese_halfbeak",
+      "name": "烤马步鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1273",
+      "guide_line": 885
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_hairy_crab",
+      "name": "烤大闸蟹",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1276",
+      "guide_line": 886
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_mud_shrimp",
+      "name": "烤土虾",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1279",
+      "guide_line": 887
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_grouper",
+      "name": "烤石斑鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1282",
+      "guide_line": 888
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_oyster",
+      "name": "烤生蚝",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1285",
+      "guide_line": 889
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_crayfish",
+      "name": "烤小龙虾",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1288",
+      "guide_line": 890
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_clam",
+      "name": "烤花蛤",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1291",
+      "guide_line": 891
+    },
+    {
+      "id": "flavor_immersed_daily_argo:dried_shrimp",
+      "name": "虾皮",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1294",
+      "guide_line": 892
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_abalone",
+      "name": "烤鲍鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1297",
+      "guide_line": 893
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_grass_carp",
+      "name": "烤草鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1302",
+      "guide_line": 894
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_tench",
+      "name": "烤丁桂鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1305",
+      "guide_line": 895
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_mandarin_fish",
+      "name": "烤鳜鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1308",
+      "guide_line": 896
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_black_fish",
+      "name": "烤黑鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1311",
+      "guide_line": 897
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_rectum",
+      "name": "烤鮰鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1314",
+      "guide_line": 898
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_crucian_carp",
+      "name": "烤鲫鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1317",
+      "guide_line": 899
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_chinese_carp",
+      "name": "烤鲤鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1320",
+      "guide_line": 900
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_silver_carp",
+      "name": "烤鲢鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1323",
+      "guide_line": 901
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_bass",
+      "name": "烤鲈鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1326",
+      "guide_line": 902
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_tilapia",
+      "name": "烤罗非鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1329",
+      "guide_line": 903
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_loach",
+      "name": "烤泥鳅",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1332",
+      "guide_line": 904
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_catfish",
+      "name": "烤鲶鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1335",
+      "guide_line": 905
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_goby",
+      "name": "烤爬地虎",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1338",
+      "guide_line": 906
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_redfin",
+      "name": "烤翘嘴",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1341",
+      "guide_line": 907
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_black_carp",
+      "name": "烤青鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1344",
+      "guide_line": 908
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_pleco",
+      "name": "烤清道夫",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1347",
+      "guide_line": 909
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_bighead_carp",
+      "name": "烤鳙鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1350",
+      "guide_line": 910
+    },
+    {
+      "id": "flavor_immersed_daily_argo:bled_quail",
+      "name": "放血后的鹌鹑",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1356",
+      "guide_line": 911
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_dressed_quail",
+      "name": "生白条鹌鹑",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1359",
+      "guide_line": 912
+    },
+    {
+      "id": "flavor_immersed_daily_argo:bled_pigeon",
+      "name": "放血后的鸽子",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1362",
+      "guide_line": 913
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_dressed_pigeon",
+      "name": "生白条鸽子",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1365",
+      "guide_line": 914
+    },
+    {
+      "id": "flavor_immersed_daily_argo:bled_turkey",
+      "name": "放血后的火鸡",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1368",
+      "guide_line": 915
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_dressed_turkey",
+      "name": "生白条火鸡",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1371",
+      "guide_line": 916
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_rabbit_head",
+      "name": "生兔头",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1377",
+      "guide_line": 917
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_dog_meat",
+      "name": "生狗肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1380",
+      "guide_line": 918
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_llama_meat",
+      "name": "生羊驼肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1383",
+      "guide_line": 919
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_donkey_meat",
+      "name": "生驴肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1386",
+      "guide_line": 920
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_camel_hump",
+      "name": "生驼峰",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1389",
+      "guide_line": 921
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_camel_meat",
+      "name": "生骆驼肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1392",
+      "guide_line": 922
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_animal_heart",
+      "name": "动物心脏",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1395",
+      "guide_line": 923
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_animal_liver",
+      "name": "动物肝脏",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1398",
+      "guide_line": 924
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_animal_intestine",
+      "name": "动物肠子",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1401",
+      "guide_line": 925
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_animal_lung",
+      "name": "动物肺脏",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1404",
+      "guide_line": 926
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_animal_stomach",
+      "name": "动物胃部",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1407",
+      "guide_line": 927
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_animal_blood",
+      "name": "动物血液",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1410",
+      "guide_line": 928
+    },
+    {
+      "id": "flavor_immersed_daily_argo:cardboard_honeycomb",
+      "name": "纸板蜂巢",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1745",
+      "guide_line": 929
+    },
+    {
+      "id": "flavor_immersed_daily_argo:insect_board",
+      "name": "轻薄木板",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1748",
+      "guide_line": 930
+    },
+    {
+      "id": "flavor_immersed_daily_argo:insect_net",
+      "name": "捕虫网",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1751",
+      "guide_line": 931
+    },
+    {
+      "id": "flavor_immersed_daily_argo:bee_roe",
+      "name": "蜜蜂卵",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1754",
+      "guide_line": 932
+    },
+    {
+      "id": "flavor_immersed_daily_argo:cicada_roe",
+      "name": "蝉卵",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1757",
+      "guide_line": 933
+    },
+    {
+      "id": "flavor_immersed_daily_argo:locust_roe",
+      "name": "蚂蚱卵",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1760",
+      "guide_line": 934
+    },
+    {
+      "id": "flavor_immersed_daily_argo:silkworm_roe",
+      "name": "蚕卵",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1763",
+      "guide_line": 935
+    },
+    {
+      "id": "flavor_immersed_daily_argo:bee",
+      "name": "蜜蜂",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1766",
+      "guide_line": 936
+    },
+    {
+      "id": "flavor_immersed_daily_argo:cicada",
+      "name": "知了猴",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1769",
+      "guide_line": 937
+    },
+    {
+      "id": "flavor_immersed_daily_argo:cicada_slough",
+      "name": "蝉蜕",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1772",
+      "guide_line": 938
+    },
+    {
+      "id": "flavor_immersed_daily_argo:locust",
+      "name": "蚂蚱",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1775",
+      "guide_line": 939
+    },
+    {
+      "id": "flavor_immersed_daily_argo:silkworm",
+      "name": "蚕",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1778",
+      "guide_line": 940
+    },
+    {
+      "id": "flavor_immersed_daily_argo:high_protein_substance",
+      "name": "高蛋白聚合物",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:1781",
+      "guide_line": 941
+    },
+    {
+      "id": "flavor_immersed_daily_argo:pomelo",
+      "name": "柚子",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2038",
+      "guide_line": 942
+    },
+    {
+      "id": "flavor_immersed_daily_argo:chestnut",
+      "name": "板栗",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2041",
+      "guide_line": 943
+    },
+    {
+      "id": "flavor_immersed_daily_argo:guava",
+      "name": "番石榴",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2044",
+      "guide_line": 944
+    },
+    {
+      "id": "flavor_immersed_daily_argo:shepherds_purse",
+      "name": "荠菜",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2047",
+      "guide_line": 945
+    },
+    {
+      "id": "flavor_immersed_daily_argo:hop",
+      "name": "啤酒花",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2051",
+      "guide_line": 946
+    },
+    {
+      "id": "flavor_immersed_daily_argo:pomelo_jam",
+      "name": "柚子果酱",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2096",
+      "guide_line": 947
+    },
+    {
+      "id": "flavor_immersed_daily_argo:guava_jam",
+      "name": "番石榴果酱",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2099",
+      "guide_line": 948
+    },
+    {
+      "id": "flavor_immersed_daily_argo:pomelo_icecream",
+      "name": "柚子冰淇淋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2102",
+      "guide_line": 949
+    },
+    {
+      "id": "flavor_immersed_daily_argo:guava_icecream",
+      "name": "番石榴冰淇淋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2105",
+      "guide_line": 950
+    },
+    {
+      "id": "flavor_immersed_daily_argo:pomelo_popsicle",
+      "name": "柚子棒冰",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2108",
+      "guide_line": 951
+    },
+    {
+      "id": "flavor_immersed_daily_argo:guava_popsicle",
+      "name": "番石榴棒冰",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2111",
+      "guide_line": 952
+    },
+    {
+      "id": "flavor_immersed_daily_argo:chestnut_flour",
+      "name": "板栗粉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2122",
+      "guide_line": 953
+    },
+    {
+      "id": "flavor_immersed_daily_argo:chestnut_dough",
+      "name": "板栗面团",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2125",
+      "guide_line": 954
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roasted_chestnut",
+      "name": "烤栗子",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2128",
+      "guide_line": 955
+    },
+    {
+      "id": "flavor_immersed_daily_argo:sugar_roasted_chestnut",
+      "name": "糖炒栗子",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2131",
+      "guide_line": 956
+    },
+    {
+      "id": "flavor_immersed_daily_argo:chestnut_cake",
+      "name": "板栗糕",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2134",
+      "guide_line": 957
+    },
+    {
+      "id": "flavor_immersed_daily_argo:braised_duck_head",
+      "name": "卤鸭头",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2139",
+      "guide_line": 958
+    },
+    {
+      "id": "flavor_immersed_daily_argo:braised_duck_web",
+      "name": "卤鸭掌",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2142",
+      "guide_line": 959
+    },
+    {
+      "id": "flavor_immersed_daily_argo:braised_duck_intestine",
+      "name": "卤鸭肠",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2145",
+      "guide_line": 960
+    },
+    {
+      "id": "flavor_immersed_daily_argo:braised_duck_gizzard",
+      "name": "卤鸭胗",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2148",
+      "guide_line": 961
+    },
+    {
+      "id": "flavor_immersed_daily_argo:braised_duck_neck",
+      "name": "卤鸭脖",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2151",
+      "guide_line": 962
+    },
+    {
+      "id": "flavor_immersed_daily_argo:braised_duck_leg",
+      "name": "卤鸭腿",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2154",
+      "guide_line": 963
+    },
+    {
+      "id": "flavor_immersed_daily_argo:braised_duck_tongue",
+      "name": "卤鸭舌",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2157",
+      "guide_line": 964
+    },
+    {
+      "id": "flavor_immersed_daily_argo:oozing_salted_duck_egg",
+      "name": "流油咸鸭蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2160",
+      "guide_line": 965
+    },
+    {
+      "id": "flavor_immersed_daily_argo:boiled_duck_egg",
+      "name": "煮鸭蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2163",
+      "guide_line": 966
+    },
+    {
+      "id": "flavor_immersed_daily_argo:duck_blood_vermicelli_soup",
+      "name": "鸭血粉丝汤",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2166",
+      "guide_line": 967
+    },
+    {
+      "id": "flavor_immersed_daily_argo:pigeon_soup",
+      "name": "鸽子汤",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2223",
+      "guide_line": 968
+    },
+    {
+      "id": "flavor_immersed_daily_argo:braised_donkey_meat",
+      "name": "酱驴肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2226",
+      "guide_line": 969
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_quail",
+      "name": "烤鹌鹑",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2229",
+      "guide_line": 970
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_pigeon",
+      "name": "烤鸽子",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2232",
+      "guide_line": 971
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_turkey",
+      "name": "烤火鸡",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2235",
+      "guide_line": 972
+    },
+    {
+      "id": "flavor_immersed_daily_argo:braised_quail_egg",
+      "name": "卤鹌鹑蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2238",
+      "guide_line": 973
+    },
+    {
+      "id": "flavor_immersed_daily_argo:braised_camel_meat",
+      "name": "卤骆驼肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2241",
+      "guide_line": 974
+    },
+    {
+      "id": "flavor_immersed_daily_argo:donkey_meat_burger",
+      "name": "驴肉火烧",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2244",
+      "guide_line": 975
+    },
+    {
+      "id": "flavor_immersed_daily_argo:spicy_rabbit_head",
+      "name": "麻辣兔头",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2247",
+      "guide_line": 976
+    },
+    {
+      "id": "flavor_immersed_daily_argo:boiled_quail_egg",
+      "name": "煮鹌鹑蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2250",
+      "guide_line": 977
+    },
+    {
+      "id": "flavor_immersed_daily_argo:boiled_goose_egg",
+      "name": "煮鹅蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2253",
+      "guide_line": 978
+    },
+    {
+      "id": "flavor_immersed_daily_argo:boiled_pigeon_egg",
+      "name": "煮鸽子蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2256",
+      "guide_line": 979
+    },
+    {
+      "id": "flavor_immersed_daily_argo:boiled_turkey_egg",
+      "name": "煮火鸡蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2259",
+      "guide_line": 980
+    },
+    {
+      "id": "flavor_immersed_daily_argo:oyster_sauce",
+      "name": "蚝油",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2266",
+      "guide_line": 981
+    },
+    {
+      "id": "flavor_immersed_daily_argo:garlic_mince",
+      "name": "蒜蓉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2269",
+      "guide_line": 982
+    },
+    {
+      "id": "flavor_immersed_daily_argo:shrimp_paste",
+      "name": "虾酱",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2272",
+      "guide_line": 983
+    },
+    {
+      "id": "flavor_immersed_daily_argo:crab_roe",
+      "name": "蟹黄",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2275",
+      "guide_line": 984
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fish_liver_oil",
+      "name": "鱼肝油",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2278",
+      "guide_line": 985
+    },
+    {
+      "id": "flavor_immersed_daily_argo:deep_sea_fish_liver_oil",
+      "name": "深海鱼肝油",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2281",
+      "guide_line": 986
+    },
+    {
+      "id": "flavor_immersed_daily_argo:pickled_swordfish",
+      "name": "腌剑鱼肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2284",
+      "guide_line": 987
+    },
+    {
+      "id": "flavor_immersed_daily_argo:mackerel_pancake_roll",
+      "name": "鲅鱼卷煎饼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2326",
+      "guide_line": 988
+    },
+    {
+      "id": "flavor_immersed_daily_argo:razor_clam_scrambled_eggs",
+      "name": "蛏子炒蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2329",
+      "guide_line": 989
+    },
+    {
+      "id": "flavor_immersed_daily_argo:scallion_sea_cucumber",
+      "name": "葱烧海参",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2332",
+      "guide_line": 990
+    },
+    {
+      "id": "flavor_immersed_daily_argo:spoon_worm_rice",
+      "name": "海肠捞饭",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2335",
+      "guide_line": 991
+    },
+    {
+      "id": "flavor_immersed_daily_argo:sea_urchin_luffa_soup",
+      "name": "海胆丝瓜汤",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2338",
+      "guide_line": 992
+    },
+    {
+      "id": "flavor_immersed_daily_argo:sea_urchin_steamed_egg",
+      "name": "海胆蒸蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2341",
+      "guide_line": 993
+    },
+    {
+      "id": "flavor_immersed_daily_argo:braised_abalone",
+      "name": "红烧鲍鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2344",
+      "guide_line": 994
+    },
+    {
+      "id": "flavor_immersed_daily_argo:braised_hairtail",
+      "name": "红烧带鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2347",
+      "guide_line": 995
+    },
+    {
+      "id": "flavor_immersed_daily_argo:braised_fish_roe",
+      "name": "红烧鱼籽",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2350",
+      "guide_line": 996
+    },
+    {
+      "id": "flavor_immersed_daily_argo:salt_pepper_mantis_shrimp",
+      "name": "椒盐皮皮虾",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2353",
+      "guide_line": 997
+    },
+    {
+      "id": "flavor_immersed_daily_argo:tuna_sushi",
+      "name": "金枪鱼寿司",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2356",
+      "guide_line": 998
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_mackerel",
+      "name": "烤鲅鱼肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2359",
+      "guide_line": 999
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_silkworm_chrysalis",
+      "name": "烤蚕蛹",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2362",
+      "guide_line": 1000
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_hairtail_segment",
+      "name": "烤带鱼段",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2365",
+      "guide_line": 1001
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_swordfish",
+      "name": "烤剑鱼肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2368",
+      "guide_line": 1002
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_tuna",
+      "name": "烤金枪鱼肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2371",
+      "guide_line": 1003
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_locust",
+      "name": "烤蚂蚱",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2374",
+      "guide_line": 1004
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_eel_segment",
+      "name": "烤鳗鱼段",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2377",
+      "guide_line": 1005
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_cicada",
+      "name": "烤知了猴",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2380",
+      "guide_line": 1006
+    },
+    {
+      "id": "flavor_immersed_daily_argo:chili_fried_mackerel_crumble",
+      "name": "辣椒炒鲅鱼渣",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2383",
+      "guide_line": 1007
+    },
+    {
+      "id": "flavor_immersed_daily_argo:vinegar_jellyfish_head",
+      "name": "老醋蛰头",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2386",
+      "guide_line": 1008
+    },
+    {
+      "id": "flavor_immersed_daily_argo:cold_fish_skin",
+      "name": "凉拌鱼皮",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2389",
+      "guide_line": 1009
+    },
+    {
+      "id": "flavor_immersed_daily_argo:spicy_river_snail",
+      "name": "麻辣田螺",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2392",
+      "guide_line": 1010
+    },
+    {
+      "id": "flavor_immersed_daily_argo:eel_rice",
+      "name": "鳗鱼饭",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2395",
+      "guide_line": 1011
+    },
+    {
+      "id": "flavor_immersed_daily_argo:steamed_grouper",
+      "name": "清蒸老虎斑",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2398",
+      "guide_line": 1012
+    },
+    {
+      "id": "flavor_immersed_daily_argo:steamed_mud_crab",
+      "name": "清蒸青蟹",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2401",
+      "guide_line": 1013
+    },
+    {
+      "id": "flavor_immersed_daily_argo:steamed_swimming_crab",
+      "name": "清蒸梭子蟹",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2404",
+      "guide_line": 1014
+    },
+    {
+      "id": "flavor_immersed_daily_argo:cooked_king_crab_leg",
+      "name": "熟帝王蟹腿棒",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2422",
+      "guide_line": 1015
+    },
+    {
+      "id": "flavor_immersed_daily_argo:cooked_lobster_meat",
+      "name": "熟龙虾肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2425",
+      "guide_line": 1016
+    },
+    {
+      "id": "flavor_immersed_daily_argo:cooked_brown_crab_meat",
+      "name": "熟面包蟹肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2428",
+      "guide_line": 1017
+    },
+    {
+      "id": "flavor_immersed_daily_argo:boiled_prawn",
+      "name": "水煮大虾",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2431",
+      "guide_line": 1018
+    },
+    {
+      "id": "flavor_immersed_daily_argo:garlic_vermicelli_scallop",
+      "name": "蒜蓉粉丝烤扇贝",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2434",
+      "guide_line": 1019
+    },
+    {
+      "id": "flavor_immersed_daily_argo:garlic_vermicelli_oyster",
+      "name": "蒜蓉粉丝烤生蚝",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2437",
+      "guide_line": 1020
+    },
+    {
+      "id": "flavor_immersed_daily_argo:oil_soaked_snail_slices",
+      "name": "油泡螺片",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2440",
+      "guide_line": 1021
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fish_maw_tofu_soup",
+      "name": "鱼泡豆腐汤",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2443",
+      "guide_line": 1022
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fried_silkworm_chrysalis",
+      "name": "炸蚕蛹",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2446",
+      "guide_line": 1023
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fried_hairtail_segment",
+      "name": "炸带鱼段",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2449",
+      "guide_line": 1024
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fried_locust",
+      "name": "炸蚂蚱",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2452",
+      "guide_line": 1025
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fried_cicada",
+      "name": "炸知了猴",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2455",
+      "guide_line": 1026
+    },
+    {
+      "id": "flavor_immersed_daily_argo:silkworm_cocoon",
+      "name": "蚕茧",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2460",
+      "guide_line": 1027
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_silkworm_chrysalis",
+      "name": "生蚕蛹",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModItems.java:2463",
+      "guide_line": 1028
+    }
+  ],
+  "blocks": [
+    {
+      "id": "flavor_immersed_daily_argo:raw_chinese_mackerel",
+      "name": "生蓝点马鲛鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:90",
+      "guide_line": 1031
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_hairtail",
+      "name": "生舟山带鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:94",
+      "guide_line": 1032
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_tuna",
+      "name": "生黄鳍金枪鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:98",
+      "guide_line": 1033
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_eel",
+      "name": "生日本鳗鲡",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:102",
+      "guide_line": 1034
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_anglerfish",
+      "name": "生鮟鱇鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:106",
+      "guide_line": 1035
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_king_crab",
+      "name": "生阿拉斯加帝王蟹",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:110",
+      "guide_line": 1036
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_lobster",
+      "name": "生美洲螯龙虾",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:114",
+      "guide_line": 1037
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_brown_crab",
+      "name": "生面包蟹",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:118",
+      "guide_line": 1038
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raw_swordfish",
+      "name": "生剑鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:122",
+      "guide_line": 1039
+    },
+    {
+      "id": "flavor_immersed_daily_argo:chicken_coop",
+      "name": "鸡窝",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:126",
+      "guide_line": 1040
+    },
+    {
+      "id": "flavor_immersed_daily_argo:feeding_trough",
+      "name": "牧场食槽",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:135",
+      "guide_line": 1041
+    },
+    {
+      "id": "flavor_immersed_daily_argo:septic_tank",
+      "name": "化粪发酵桶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:145",
+      "guide_line": 1042
+    },
+    {
+      "id": "flavor_immersed_daily_argo:methane_tank",
+      "name": "沼气罐",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:153",
+      "guide_line": 1043
+    },
+    {
+      "id": "flavor_immersed_daily_argo:river_silt",
+      "name": "河道淤泥",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:161",
+      "guide_line": 1044
+    },
+    {
+      "id": "flavor_immersed_daily_argo:salt_pan",
+      "name": "晒盐场",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:168",
+      "guide_line": 1045
+    },
+    {
+      "id": "flavor_immersed_daily_argo:salt_pile",
+      "name": "盐堆",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:175",
+      "guide_line": 1046
+    },
+    {
+      "id": "flavor_immersed_daily_argo:pet_nest",
+      "name": "宠物窝",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:184",
+      "guide_line": 1047
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fertile_farmland",
+      "name": "肥沃耕地",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:194",
+      "guide_line": 1048
+    },
+    {
+      "id": "flavor_immersed_daily_argo:waterwheel",
+      "name": "灌溉水车",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:204",
+      "guide_line": 1049
+    },
+    {
+      "id": "flavor_immersed_daily_argo:forestry_fire",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:212",
+      "guide_line": 1050
+    },
+    {
+      "id": "flavor_immersed_daily_argo:weather_instrument",
+      "name": "气象仪器",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:224",
+      "guide_line": 1051
+    },
+    {
+      "id": "flavor_immersed_daily_argo:insect_incubator",
+      "name": "昆虫培育箱",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:232",
+      "guide_line": 1052
+    },
+    {
+      "id": "flavor_immersed_daily_argo:sewing_machine",
+      "name": "缝纫机",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:240",
+      "guide_line": 1053
+    },
+    {
+      "id": "flavor_immersed_daily_argo:water_pipe",
+      "name": "水管",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:249",
+      "guide_line": 1054
+    },
+    {
+      "id": "flavor_immersed_daily_argo:water_pump",
+      "name": "水泵",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:258",
+      "guide_line": 1055
+    },
+    {
+      "id": "flavor_immersed_daily_argo:dosing_tube",
+      "name": "加料阀",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:266",
+      "guide_line": 1056
+    },
+    {
+      "id": "flavor_immersed_daily_argo:rotating_water_pipe",
+      "name": "旋转水管",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:274",
+      "guide_line": 1057
+    },
+    {
+      "id": "flavor_immersed_daily_argo:sector_water_pipe",
+      "name": "扇形水管",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:283",
+      "guide_line": 1058
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fish_net",
+      "name": "捕捞渔网",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:294",
+      "guide_line": 1059
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fish_protection",
+      "name": "鱼护",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:305",
+      "guide_line": 1060
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fishing_box",
+      "name": "钓鱼箱",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:312",
+      "guide_line": 1061
+    },
+    {
+      "id": "flavor_immersed_daily_argo:purchasing_box",
+      "name": "收购箱",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:318",
+      "guide_line": 1062
+    },
+    {
+      "id": "flavor_immersed_daily_argo:rod_pod",
+      "name": "竿架",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:324",
+      "guide_line": 1063
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fish_display_board",
+      "name": "钓鱼展示架",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:333",
+      "guide_line": 1064
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fish_bowl",
+      "name": "鱼缸",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:341",
+      "guide_line": 1065
+    },
+    {
+      "id": "flavor_immersed_daily_argo:peking_roast_duck",
+      "name": "北京烤鸭",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:455",
+      "guide_line": 1066
+    },
+    {
+      "id": "flavor_immersed_daily_argo:braised_duck_platter",
+      "name": "卤鸭拼盘",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:459",
+      "guide_line": 1067
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roast_duck",
+      "name": "手撕烤鸭",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:463",
+      "guide_line": 1068
+    },
+    {
+      "id": "flavor_immersed_daily_argo:pot_stew_goose",
+      "name": "铁锅炖大鹅",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:476",
+      "guide_line": 1069
+    },
+    {
+      "id": "flavor_immersed_daily_argo:donkey_feast",
+      "name": "全驴宴",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:482",
+      "guide_line": 1070
+    },
+    {
+      "id": "flavor_immersed_daily_argo:foie_gras",
+      "name": "法式鹅肝",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:488",
+      "guide_line": 1071
+    },
+    {
+      "id": "flavor_immersed_daily_argo:roasted_goose",
+      "name": "广式烧鹅",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:492",
+      "guide_line": 1072
+    },
+    {
+      "id": "flavor_immersed_daily_argo:peixian_dog_meat",
+      "name": "沛县狗肉",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:496",
+      "guide_line": 1073
+    },
+    {
+      "id": "flavor_immersed_daily_argo:steamed_hairy_crab",
+      "name": "清蒸大闸蟹",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:500",
+      "guide_line": 1074
+    },
+    {
+      "id": "flavor_immersed_daily_argo:scalded_prawns",
+      "name": "白灼虾",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:504",
+      "guide_line": 1075
+    },
+    {
+      "id": "flavor_immersed_daily_argo:braised_prawns",
+      "name": "油焖大虾",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:508",
+      "guide_line": 1076
+    },
+    {
+      "id": "flavor_immersed_daily_argo:turtle_pigeon_soup",
+      "name": "八卦汤",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:516",
+      "guide_line": 1077
+    },
+    {
+      "id": "flavor_immersed_daily_argo:spicy_mackerel_crumble",
+      "name": "鲅鱼煎饼套餐",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:520",
+      "guide_line": 1078
+    },
+    {
+      "id": "flavor_immersed_daily_argo:stir_fried_clams",
+      "name": "爆炒花蛤",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:525",
+      "guide_line": 1079
+    },
+    {
+      "id": "flavor_immersed_daily_argo:typhoon_shelter_prawn",
+      "name": "避风塘炒虾",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:529",
+      "guide_line": 1080
+    },
+    {
+      "id": "flavor_immersed_daily_argo:stinky_swordfish",
+      "name": "春秋剑鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:533",
+      "guide_line": 1081
+    },
+    {
+      "id": "flavor_immersed_daily_argo:clam_chive_dough_drop_soup",
+      "name": "花蛤韭菜疙瘩汤",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:538",
+      "guide_line": 1082
+    },
+    {
+      "id": "flavor_immersed_daily_argo:spicy_crayfish",
+      "name": "麻辣小龙虾",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:542",
+      "guide_line": 1083
+    },
+    {
+      "id": "flavor_immersed_daily_argo:steamed_lobster",
+      "name": "蒸龙虾",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:546",
+      "guide_line": 1084
+    },
+    {
+      "id": "flavor_immersed_daily_argo:steamed_king_crab",
+      "name": "蒸帝王蟹",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:552",
+      "guide_line": 1085
+    },
+    {
+      "id": "flavor_immersed_daily_argo:steamed_brown_crab",
+      "name": "蒸面包蟹",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:558",
+      "guide_line": 1086
+    },
+    {
+      "id": "flavor_immersed_daily_argo:atm",
+      "name": "自助取款机",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:568",
+      "guide_line": 1087
+    },
+    {
+      "id": "flavor_immersed_daily_argo:receipt_printer",
+      "name": "小票打印机",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:576",
+      "guide_line": 1088
+    },
+    {
+      "id": "flavor_immersed_daily_argo:catering_business_license",
+      "name": "餐饮营业执照",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:584",
+      "guide_line": 1089
+    },
+    {
+      "id": "flavor_immersed_daily_argo:shopping_computer",
+      "name": "商业电脑",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:594",
+      "guide_line": 1090
+    },
+    {
+      "id": "flavor_immersed_daily_argo:shepherds_purse",
+      "name": "荠菜",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:603",
+      "guide_line": 1091
+    },
+    {
+      "id": "flavor_immersed_daily_argo:hop_crop",
+      "name": "啤酒花藤",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModBlocks.java:615",
+      "guide_line": 1092
+    }
+  ],
+  "entities": [
+    {
+      "id": "flavor_immersed_daily_argo:duck",
+      "name": "鸭子",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:82",
+      "guide_line": 1095
+    },
+    {
+      "id": "flavor_immersed_daily_argo:goose",
+      "name": "鹅",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:89",
+      "guide_line": 1096
+    },
+    {
+      "id": "flavor_immersed_daily_argo:quail",
+      "name": "鹌鹑",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:96",
+      "guide_line": 1097
+    },
+    {
+      "id": "flavor_immersed_daily_argo:pigeon",
+      "name": "鸽子",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:103",
+      "guide_line": 1098
+    },
+    {
+      "id": "flavor_immersed_daily_argo:turkey",
+      "name": "火鸡",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:110",
+      "guide_line": 1099
+    },
+    {
+      "id": "flavor_immersed_daily_argo:bullfrog",
+      "name": "牛蛙",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:117",
+      "guide_line": 1100
+    },
+    {
+      "id": "flavor_immersed_daily_argo:bamboorat",
+      "name": "竹鼠",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:124",
+      "guide_line": 1101
+    },
+    {
+      "id": "flavor_immersed_daily_argo:mouse",
+      "name": "老鼠",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:132",
+      "guide_line": 1102
+    },
+    {
+      "id": "flavor_immersed_daily_argo:grass_carp",
+      "name": "草鲩",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:139",
+      "guide_line": 1103
+    },
+    {
+      "id": "flavor_immersed_daily_argo:tench",
+      "name": "丁鱥",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:146",
+      "guide_line": 1104
+    },
+    {
+      "id": "flavor_immersed_daily_argo:mandarin_fish",
+      "name": "鳜鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:153",
+      "guide_line": 1105
+    },
+    {
+      "id": "flavor_immersed_daily_argo:loach",
+      "name": "泥鳅",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:160",
+      "guide_line": 1106
+    },
+    {
+      "id": "flavor_immersed_daily_argo:pleco",
+      "name": "多辐翼甲鲶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:167",
+      "guide_line": 1107
+    },
+    {
+      "id": "flavor_immersed_daily_argo:goby",
+      "name": "虾虎鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:174",
+      "guide_line": 1108
+    },
+    {
+      "id": "flavor_immersed_daily_argo:silver_carp",
+      "name": "白鲢",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:181",
+      "guide_line": 1109
+    },
+    {
+      "id": "flavor_immersed_daily_argo:tilapia",
+      "name": "非洲鲫鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:188",
+      "guide_line": 1110
+    },
+    {
+      "id": "flavor_immersed_daily_argo:redfin",
+      "name": "翘嘴红鲌",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:195",
+      "guide_line": 1111
+    },
+    {
+      "id": "flavor_immersed_daily_argo:black_carp",
+      "name": "螺蛳青",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:202",
+      "guide_line": 1112
+    },
+    {
+      "id": "flavor_immersed_daily_argo:rectum",
+      "name": "长江鮰鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:209",
+      "guide_line": 1113
+    },
+    {
+      "id": "flavor_immersed_daily_argo:bass",
+      "name": "加州鲈",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:216",
+      "guide_line": 1114
+    },
+    {
+      "id": "flavor_immersed_daily_argo:chinese_carp",
+      "name": "中华鲤鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:223",
+      "guide_line": 1115
+    },
+    {
+      "id": "flavor_immersed_daily_argo:crucian_carp",
+      "name": "河鲫鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:230",
+      "guide_line": 1116
+    },
+    {
+      "id": "flavor_immersed_daily_argo:catfish",
+      "name": "八须鲶",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:237",
+      "guide_line": 1117
+    },
+    {
+      "id": "flavor_immersed_daily_argo:bighead_carp",
+      "name": "花鲢",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:244",
+      "guide_line": 1118
+    },
+    {
+      "id": "flavor_immersed_daily_argo:black_fish",
+      "name": "乌鳢",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:251",
+      "guide_line": 1119
+    },
+    {
+      "id": "flavor_immersed_daily_argo:king_crab",
+      "name": "帝王蟹",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:258",
+      "guide_line": 1120
+    },
+    {
+      "id": "flavor_immersed_daily_argo:swordfish",
+      "name": "剑鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:265",
+      "guide_line": 1121
+    },
+    {
+      "id": "flavor_immersed_daily_argo:hairtail",
+      "name": "带鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:272",
+      "guide_line": 1122
+    },
+    {
+      "id": "flavor_immersed_daily_argo:tuna",
+      "name": "金枪鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:279",
+      "guide_line": 1123
+    },
+    {
+      "id": "flavor_immersed_daily_argo:brown_crab",
+      "name": "面包蟹",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:286",
+      "guide_line": 1124
+    },
+    {
+      "id": "flavor_immersed_daily_argo:anglerfish",
+      "name": "鮟鱇鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:293",
+      "guide_line": 1125
+    },
+    {
+      "id": "flavor_immersed_daily_argo:chinese_mackerel",
+      "name": "鲅鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:300",
+      "guide_line": 1126
+    },
+    {
+      "id": "flavor_immersed_daily_argo:eel",
+      "name": "鳗鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:307",
+      "guide_line": 1127
+    },
+    {
+      "id": "flavor_immersed_daily_argo:lobster",
+      "name": "龙虾",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:314",
+      "guide_line": 1128
+    },
+    {
+      "id": "flavor_immersed_daily_argo:turtle",
+      "name": "中华鳖",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:321",
+      "guide_line": 1129
+    },
+    {
+      "id": "flavor_immersed_daily_argo:hairy_crab",
+      "name": "中华绒螯蟹",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:328",
+      "guide_line": 1130
+    },
+    {
+      "id": "flavor_immersed_daily_argo:prawn",
+      "name": "中国明对虾",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:335",
+      "guide_line": 1131
+    },
+    {
+      "id": "flavor_immersed_daily_argo:swimming_crab",
+      "name": "三疣梭子蟹",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:342",
+      "guide_line": 1132
+    },
+    {
+      "id": "flavor_immersed_daily_argo:mud_crab",
+      "name": "锯缘青蟹",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:349",
+      "guide_line": 1133
+    },
+    {
+      "id": "flavor_immersed_daily_argo:sardine",
+      "name": "沙丁鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:356",
+      "guide_line": 1134
+    },
+    {
+      "id": "flavor_immersed_daily_argo:grouper",
+      "name": "老虎斑",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:363",
+      "guide_line": 1135
+    },
+    {
+      "id": "flavor_immersed_daily_argo:pacific_saury",
+      "name": "日本秋刀鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:370",
+      "guide_line": 1136
+    },
+    {
+      "id": "flavor_immersed_daily_argo:silvery_pomfret",
+      "name": "银鲳",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:377",
+      "guide_line": 1137
+    },
+    {
+      "id": "flavor_immersed_daily_argo:japanese_halfbeak",
+      "name": "马步鱼",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:384",
+      "guide_line": 1138
+    },
+    {
+      "id": "flavor_immersed_daily_argo:poop",
+      "name": "粪便",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:392",
+      "guide_line": 1139
+    },
+    {
+      "id": "flavor_immersed_daily_argo:scarecrow",
+      "name": "稻草人",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:400",
+      "guide_line": 1140
+    },
+    {
+      "id": "flavor_immersed_daily_argo:poison_bait_station",
+      "name": "毒饵站",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:408",
+      "guide_line": 1141
+    },
+    {
+      "id": "flavor_immersed_daily_argo:handcart",
+      "name": "拉力木车",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:418",
+      "guide_line": 1142
+    },
+    {
+      "id": "flavor_immersed_daily_argo:uav",
+      "name": "多功能无人机",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:428",
+      "guide_line": 1143
+    },
+    {
+      "id": "flavor_immersed_daily_argo:carton",
+      "name": "纸箱",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:437",
+      "guide_line": 1144
+    },
+    {
+      "id": "flavor_immersed_daily_argo:thrown_poop",
+      "name": "抛出的粪便",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:446",
+      "guide_line": 1145
+    },
+    {
+      "id": "flavor_immersed_daily_argo:thrown_marsh_gas",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:455",
+      "guide_line": 1146
+    },
+    {
+      "id": "flavor_immersed_daily_argo:thrown_poultry_egg",
+      "name": "抛出的禽蛋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:464",
+      "guide_line": 1147
+    },
+    {
+      "id": "flavor_immersed_daily_argo:harvester",
+      "name": "收割机",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:472",
+      "guide_line": 1148
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fishing_floating_platform",
+      "name": "充气钓鱼浮台",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:481",
+      "guide_line": 1149
+    },
+    {
+      "id": "flavor_immersed_daily_argo:falling_fruit",
+      "name": "坠落的果子",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:489",
+      "guide_line": 1150
+    },
+    {
+      "id": "flavor_immersed_daily_argo:takeaway_bag",
+      "name": "打包好的外卖/外卖袋",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:498",
+      "guide_line": 1151
+    },
+    {
+      "id": "flavor_immersed_daily_argo:delivery_point",
+      "name": "配送点",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:507",
+      "guide_line": 1152
+    },
+    {
+      "id": "flavor_immersed_daily_argo:delivery_rider",
+      "name": "外卖小哥",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:515",
+      "guide_line": 1153
+    },
+    {
+      "id": "flavor_immersed_daily_argo:customer",
+      "name": "顾客",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModEntities.java:523",
+      "guide_line": 1154
+    }
+  ],
+  "menus": [
+    {
+      "id": "flavor_immersed_daily_argo:rod_mod_menu",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModMenus.java:33",
+      "guide_line": 1157
+    },
+    {
+      "id": "flavor_immersed_daily_argo:chicken_coop_menu",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModMenus.java:37",
+      "guide_line": 1158
+    },
+    {
+      "id": "flavor_immersed_daily_argo:uav_menu",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModMenus.java:41",
+      "guide_line": 1159
+    },
+    {
+      "id": "flavor_immersed_daily_argo:insect_incubator_menu",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModMenus.java:45",
+      "guide_line": 1160
+    },
+    {
+      "id": "flavor_immersed_daily_argo:fishing_box_menu",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModMenus.java:49",
+      "guide_line": 1161
+    },
+    {
+      "id": "flavor_immersed_daily_argo:purchasing_box_menu",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModMenus.java:53",
+      "guide_line": 1162
+    },
+    {
+      "id": "flavor_immersed_daily_argo:steelyard_menu",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModMenus.java:57",
+      "guide_line": 1163
+    },
+    {
+      "id": "flavor_immersed_daily_argo:sewing_machine_menu",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModMenus.java:61",
+      "guide_line": 1164
+    },
+    {
+      "id": "flavor_immersed_daily_argo:atm_menu",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModMenus.java:65",
+      "guide_line": 1165
+    },
+    {
+      "id": "flavor_immersed_daily_argo:market_menu",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModMenus.java:69",
+      "guide_line": 1166
+    },
+    {
+      "id": "flavor_immersed_daily_argo:receipt_printer_menu",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModMenus.java:73",
+      "guide_line": 1167
+    }
+  ],
+  "data_components": [
+    {
+      "id": "flavor_immersed_daily_argo:rod_mod_data",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModDataComponents.java:29",
+      "guide_line": 1170
+    },
+    {
+      "id": "flavor_immersed_daily_argo:captured_entity",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModDataComponents.java:36",
+      "guide_line": 1171
+    },
+    {
+      "id": "flavor_immersed_daily_argo:captured_weight",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModDataComponents.java:43",
+      "guide_line": 1172
+    },
+    {
+      "id": "flavor_immersed_daily_argo:captured_entities",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModDataComponents.java:50",
+      "guide_line": 1173
+    },
+    {
+      "id": "flavor_immersed_daily_argo:uav_bound_drone",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModDataComponents.java:57",
+      "guide_line": 1174
+    },
+    {
+      "id": "flavor_immersed_daily_argo:uav_module_points",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModDataComponents.java:64",
+      "guide_line": 1175
+    },
+    {
+      "id": "flavor_immersed_daily_argo:weighed_weight",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModDataComponents.java:71",
+      "guide_line": 1176
+    },
+    {
+      "id": "flavor_immersed_daily_argo:syringe_dna",
+      "name": "筒装生物遗传液",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModDataComponents.java:79",
+      "guide_line": 1177
+    },
+    {
+      "id": "flavor_immersed_daily_argo:silk_design",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModDataComponents.java:87",
+      "guide_line": 1178
+    },
+    {
+      "id": "flavor_immersed_daily_argo:silk_armor",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModDataComponents.java:94",
+      "guide_line": 1179
+    },
+    {
+      "id": "flavor_immersed_daily_argo:silk_voxels",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModDataComponents.java:102",
+      "guide_line": 1180
+    },
+    {
+      "id": "flavor_immersed_daily_argo:money_value",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModDataComponents.java:112",
+      "guide_line": 1181
+    },
+    {
+      "id": "flavor_immersed_daily_argo:card_owner",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModDataComponents.java:119",
+      "guide_line": 1182
+    },
+    {
+      "id": "flavor_immersed_daily_argo:card_account",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModDataComponents.java:126",
+      "guide_line": 1183
+    },
+    {
+      "id": "flavor_immersed_daily_argo:card_items",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModDataComponents.java:135",
+      "guide_line": 1184
+    },
+    {
+      "id": "flavor_immersed_daily_argo:phone_open",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModDataComponents.java:142",
+      "guide_line": 1185
+    },
+    {
+      "id": "flavor_immersed_daily_argo:delivery_order",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModDataComponents.java:149",
+      "guide_line": 1186
+    }
+  ],
+  "attachments": [
+    {
+      "id": "flavor_immersed_daily_argo:animal_stats",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModAttachments.java:20",
+      "guide_line": 1189
+    },
+    {
+      "id": "flavor_immersed_daily_argo:raised_nearby",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModAttachments.java:31",
+      "guide_line": 1190
+    },
+    {
+      "id": "flavor_immersed_daily_argo:pregnancy_dna",
+      "name": "",
+      "source": "src/main/java/com/flavor_immersed_daily_argo/all/ModAttachments.java:40",
+      "guide_line": 1191
+    }
+  ],
+  "data_dirs": [
+    {
+      "path": "advancement",
+      "count": 2
+    },
+    {
+      "path": "appraisal_supplement",
+      "count": 2
+    },
+    {
+      "path": "basin_wash",
+      "count": 6
+    },
+    {
+      "path": "butchering",
+      "count": 12
+    },
+    {
+      "path": "choppingboard_mob",
+      "count": 28
+    },
+    {
+      "path": "economic_product",
+      "count": 1
+    },
+    {
+      "path": "fishing_handbook",
+      "count": 294
+    },
+    {
+      "path": "fishing_rod_parts",
+      "count": 29
+    },
+    {
+      "path": "function",
+      "count": 0
+    },
+    {
+      "path": "loot_table",
+      "count": 114
+    },
+    {
+      "path": "patchouli_books",
+      "count": 2
+    },
+    {
+      "path": "recipe",
+      "count": 532
+    },
+    {
+      "path": "shop",
+      "count": 2
+    },
+    {
+      "path": "tags",
+      "count": 6
+    },
+    {
+      "path": "weighing_types",
+      "count": 4
+    },
+    {
+      "path": "worldgen",
+      "count": 3
+    }
+  ],
+  "notes": [
+    "IDs and paths are copied from the source-scan guide, not independently verified."
+  ]
+}

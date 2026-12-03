@@ -1,0 +1,10 @@
+{
+  "id": "pitfall:coop-serverplayer",
+  "symptom": "假玩家打开了鸡窝但无法点菜单/放蛋",
+  "cause": "菜单要求 ServerPlayer，且没有真实客户端 GUI；槽 0 还有蛋映射筛选",
+  "fix": "用真实玩家/菜单适配；不要把 FakePlayer 当完整客户端",
+  "severity": "high",
+  "irreversible": false,
+  "source": "herding/ChickenCoopBlock.java",
+  "confidence": "medium"
+}

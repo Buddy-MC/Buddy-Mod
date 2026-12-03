@@ -68,7 +68,10 @@ public final class MapsCatalog {
             String rel = path.startsWith("agent/") ? path.substring("agent/".length()) : path;
             Path overlay = overlayRoot.resolve(modId).resolve(rel);
             if (Files.isRegularFile(overlay)) return overlay;
-            return platform.modResource(modId, path);
+            // 模组自己带的 agent/ 优先;没有就用 Buddy 内置的 P0 快照(buddy jar 里的 maps/<modId>/)。
+            Path own = platform.modResource(modId, path);
+            if (own != null) return own;
+            return platform.modResource("buddy", "maps/" + modId + "/" + rel);
         };
 
         // A MAPS package can be tested before the target mod exists. If a

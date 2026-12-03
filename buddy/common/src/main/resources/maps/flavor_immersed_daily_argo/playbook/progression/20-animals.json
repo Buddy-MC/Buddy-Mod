@@ -1,0 +1,9 @@
+{
+  "id": "stage:animals",
+  "goal": "建立动物喂养、繁殖与收集循环",
+  "requires": ["stage:farm"],
+  "actions": ["feed", "trough", "coop", "collect"],
+  "done_when": "有动物状态、食槽/鸡窝可用，知道菜单与随机刻边界",
+  "next": ["stage:fishing"],
+  "pitfalls": ["pitfall:trough-capability", "pitfall:coop-serverplayer"]
+}

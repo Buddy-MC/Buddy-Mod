@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "mod": "flavor_immersed_daily",
+  "part": "api",
+  "available": false,
+  "reason": "No unified fid:interact command, HTTP endpoint or all-device RPC. Use normal player input, existing menus, standard Container/WorldlyContainer/registered ItemHandler where actually exposed, or version-specific internal Java as a last resort.",
+  "interaction_layers": [
+    "player input / existing menu",
+    "standard container / registered ItemHandler",
+    "version-specific internal Java"
+  ],
+  "see": "guide:developer"
+}

@@ -91,13 +91,8 @@ public final class BuddyKeys {
                 mc.setScreen(new CompanionChatScreen(Conversations.instance().of(asking.companion())));
                 continue;
             }
-            Conversation target = SelectedCompanion.resolveTarget();
-            if (target == null) {
-                com.buddymc.buddy.api.client.hud.TalkHint.flash(I18n.get(Keys.KEYS_PICK_FIRST,
-                        COMPANION_WHEEL.getTranslatedKeyMessage().getString()), 3000);
-                continue;
-            }
-            mc.setScreen(new CompanionChatScreen(target));
+            // 没有征询再看白日梦:有 pending 开卡片,没有/Runtime 不在就退回普通聊天
+            com.buddymc.buddy.api.client.daydream.DaydreamCards.openIfPending(() -> openTalk(mc));
         }
         while (SPECTATE_CYCLE.consumeClick()) {
             if (mc.player == null || mc.screen != null) {
@@ -118,5 +113,19 @@ public final class BuddyKeys {
         }
         voiceWasDown = voiceDown;
         com.buddymc.buddy.api.client.skin.AutoSkins.tick();
+    }
+
+    /** Y 的最后一站:对当前交互对象开极简聊天;没选中就提示先选人。 */
+    private static void openTalk(Minecraft mc) {
+        if (mc.player == null || mc.screen != null) {
+            return;
+        }
+        Conversation target = SelectedCompanion.resolveTarget();
+        if (target == null) {
+            com.buddymc.buddy.api.client.hud.TalkHint.flash(I18n.get(Keys.KEYS_PICK_FIRST,
+                    COMPANION_WHEEL.getTranslatedKeyMessage().getString()), 3000);
+            return;
+        }
+        mc.setScreen(new CompanionChatScreen(target));
     }
 }

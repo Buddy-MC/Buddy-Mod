@@ -1,0 +1,44 @@
+{
+  "facts": [
+    {
+      "subject": "block:flavor_immersed_daily:trellis",
+      "predicate": "interaction",
+      "value": "啤酒花种子只能种在父模组 trellis 且 distance=0；不接受耕地",
+      "source": "item/HopSeedItem.java",
+      "version": "1.21.1",
+      "confidence": "high"
+    },
+    {
+      "subject": "block:flavor_immersed_daily_argo:chicken_coop",
+      "predicate": "processing",
+      "value": "菜单需要 ServerPlayer；槽 0 孵化，1..9 收集",
+      "source": "herding/ChickenCoopBlock.java",
+      "version": "1.21.1",
+      "confidence": "high"
+    },
+    {
+      "subject": "block:flavor_immersed_daily_argo:feeding_trough",
+      "predicate": "automation",
+      "value": "内部只有一个 SimpleContainer 槽，未发现标准 ItemHandler.BLOCK 注册",
+      "source": "herding/FeedingTroughBlockEntity.java",
+      "version": "1.21.1",
+      "confidence": "medium"
+    },
+    {
+      "subject": "item:flavor_immersed_daily_argo:fishing_rod",
+      "predicate": "automation",
+      "value": "咬钩后的搏鱼需要客户端输入；纯服务器假玩家不能自动完成",
+      "source": "fishing/ModFishingHook.java",
+      "version": "1.21.1",
+      "confidence": "high"
+    },
+    {
+      "subject": "item:flavor_immersed_daily_argo:credit_card",
+      "predicate": "state",
+      "value": "卡面账户 CARD_ACCOUNT 与卡内纸币 CARD_ITEMS 是两套金额；商店支付用卡面账户",
+      "source": "economy/AtmMenu.java",
+      "version": "1.21.1",
+      "confidence": "high"
+    }
+  ]
+}

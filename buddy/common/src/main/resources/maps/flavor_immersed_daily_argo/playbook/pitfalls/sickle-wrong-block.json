@@ -1,0 +1,10 @@
+{
+  "id": "pitfall:sickle-wrong-block",
+  "symptom": "拿着镰刀右键没有收获",
+  "cause": "目标不是成熟作物，或是只有 stage 没有 age 的第三方爬架",
+  "fix": "只对 CropBlock.isMaxAge 或带 age 的 BushBlock/WATERLOGGED 作物使用；啤酒花按自身分支",
+  "severity": "medium",
+  "irreversible": false,
+  "source": "item/SickleItem.java",
+  "confidence": "high"
+}

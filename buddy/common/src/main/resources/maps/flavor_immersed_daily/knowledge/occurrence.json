@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "mod": "flavor_immersed_daily",
+  "source": "guide:2026-11-27",
+  "note": "The supplied guide contains no biome/Y-level/loot distribution data for this mod. Do not invent occurrence facts; query the live world or data packs instead.",
+  "relations": []
+}

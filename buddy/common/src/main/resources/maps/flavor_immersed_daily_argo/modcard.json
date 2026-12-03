@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "flavor_immersed_daily_argo",
+  "name": "东篱南山居 / Flavor Immersed Daily Argo",
+  "version": "1.21.1",
+  "environment": "both",
+  "minecraft": "1.21.1",
+  "loaders": ["neoforge"],
+  "optional": ["flavor_immersed_daily", "fidworkblock"],
+  "summary": "农牧渔、经济、林业、纺织与载具自动化的大型内容模组。",
+  "agent": {
+    "one_liner": "从镰刀浇水到动物、钓鱼、ATM、林业和无人机：每个系统都有不同的交互入口和自动化边界。",
+    "entrypoints": [
+      "knowledge:playbook",
+      "knowledge:recipes",
+      "knowledge:api"
+    ],
+    "domains": ["farming", "animals", "fishing", "economy", "forestry", "textile", "uav"],
+    "knowledge": ["recipes", "uses", "info", "playbook", "api"],
+    "good_at": [
+      "农牧渔的多阶段流程",
+      "菜单/槽位与方块状态混合交互",
+      "把普通玩家动作映射为可验证步骤"
+    ],
+    "not_good_at": [
+      "没有客户端输入的纯假玩家自动钓鱼/无人机",
+      "把 SimpleContainer 当标准 ItemHandler",
+      "在没有父模组时复用砧板/木盆联动"
+    ],
+    "permissions": ["owner", "claims", "consent", "destructive"],
+    "limitations": [
+      "很多入口在平台事件监听器里，不能只调 item.useOn",
+      "客户端预测 SUCCESS 不等于服务端完成",
+      "钓鱼战斗、无人机操控需要客户端输入",
+      "大量 GUI/菜单依赖真实 ServerPlayer"
+    ]
+  },
+  "maps": {
+    "level": 1,
+    "spec": "0.1"
+  }
+}

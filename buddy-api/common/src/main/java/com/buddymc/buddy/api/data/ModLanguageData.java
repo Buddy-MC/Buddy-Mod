@@ -570,6 +570,19 @@ public final class ModLanguageData {
         public static final String QUICKVOICE_TRANSCRIBING = "buddy.quickvoice.transcribing";
         public static final String KEYS_NO_COMPANION = "buddy.keys.no_companion";
         public static final String KEYS_PICK_FIRST = "buddy.keys.pick_first";
+
+        // 白日梦(Y 键):待批准的想法卡片。点了「去做」才交给主 reason。
+        public static final String DAYDREAM_TITLE = "buddy.daydream.title";
+        public static final String DAYDREAM_HINT = "buddy.daydream.hint";
+        public static final String DAYDREAM_DO = "buddy.daydream.do";
+        public static final String DAYDREAM_DISCARD = "buddy.daydream.discard";
+        public static final String DAYDREAM_EVIDENCE = "buddy.daydream.evidence";
+        public static final String DAYDREAM_SKETCH = "buddy.daydream.sketch";
+        public static final String DAYDREAM_RISK = "buddy.daydream.risk";
+        public static final String DAYDREAM_RISK_SAFE = "buddy.daydream.risk.safe";
+        public static final String DAYDREAM_RISK_ASK = "buddy.daydream.risk.ask";
+        public static final String DAYDREAM_RISK_NEVER = "buddy.daydream.risk.never";
+        public static final String DAYDREAM_FAILED = "buddy.daydream.failed";
         public static final String TALK_HINT = "buddy.talk_hint";
         public static final String CMD_SOLO_ONLY = "buddy.cmd.solo_only";
         public static final String CMD_LIST_HINT = "buddy.cmd.list_hint";
@@ -1304,6 +1317,17 @@ public final class ModLanguageData {
         adder.add(Keys.QUICKVOICE_TRANSCRIBING, "◌ Transcribing…  (sending to %s)");
         adder.add(Keys.KEYS_NO_COMPANION, "No companions yet — summon one in the G panel first");
         adder.add(Keys.KEYS_PICK_FIRST, "Press [%s] to pick a companion first, or aim your crosshair at one");
+        adder.add(Keys.DAYDREAM_TITLE, "Daydreams");
+        adder.add(Keys.DAYDREAM_HINT, "Esc to close · scroll to browse");
+        adder.add(Keys.DAYDREAM_DO, "Do it");
+        adder.add(Keys.DAYDREAM_DISCARD, "Discard");
+        adder.add(Keys.DAYDREAM_EVIDENCE, "Evidence:");
+        adder.add(Keys.DAYDREAM_SKETCH, "Sketch: %s");
+        adder.add(Keys.DAYDREAM_RISK, "Risk: %s");
+        adder.add(Keys.DAYDREAM_RISK_SAFE, "safe");
+        adder.add(Keys.DAYDREAM_RISK_ASK, "ask");
+        adder.add(Keys.DAYDREAM_RISK_NEVER, "never");
+        adder.add(Keys.DAYDREAM_FAILED, "Could not reach the Runtime: %s");
         adder.add(Keys.TALK_HINT, "Press [%s] to talk to %s · hold [%s] to speak");
         adder.add(Keys.CMD_SOLO_ONLY, "Commands only work in a private chat with one companion.");
         adder.add(Keys.CMD_LIST_HINT, "Type %s to see the commands.");
@@ -2069,6 +2093,17 @@ public final class ModLanguageData {
         adder.add(Keys.QUICKVOICE_TRANSCRIBING, "◌ 转写中…  (马上发给 %s)");
         adder.add(Keys.KEYS_NO_COMPANION, "还没有同伴——先在 G 面板召唤一位");
         adder.add(Keys.KEYS_PICK_FIRST, "先按 [%s] 选一位同伴,或把准星对准它");
+        adder.add(Keys.DAYDREAM_TITLE, "白日梦");
+        adder.add(Keys.DAYDREAM_HINT, "Esc 关闭 · 滚轮翻看");
+        adder.add(Keys.DAYDREAM_DO, "去做");
+        adder.add(Keys.DAYDREAM_DISCARD, "丢弃");
+        adder.add(Keys.DAYDREAM_EVIDENCE, "证据:");
+        adder.add(Keys.DAYDREAM_SKETCH, "草图:%s");
+        adder.add(Keys.DAYDREAM_RISK, "风险:%s");
+        adder.add(Keys.DAYDREAM_RISK_SAFE, "安全");
+        adder.add(Keys.DAYDREAM_RISK_ASK, "要问");
+        adder.add(Keys.DAYDREAM_RISK_NEVER, "不可");
+        adder.add(Keys.DAYDREAM_FAILED, "没能连上 Runtime:%s");
         adder.add(Keys.TALK_HINT, "按 [%s] 与 %s 对话 · 按住 [%s] 说话");
         adder.add(Keys.CMD_SOLO_ONLY, "命令只能在和同伴的私聊里用。");
         adder.add(Keys.CMD_LIST_HINT, "输入 %s 看看有哪些命令。");

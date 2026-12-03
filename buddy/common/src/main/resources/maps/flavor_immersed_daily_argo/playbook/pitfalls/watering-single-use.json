@@ -1,0 +1,10 @@
+{
+  "id": "pitfall:watering-single-use",
+  "symptom": "对作物点了一次洒水壶，等 3 秒没有生长",
+  "cause": "洒水壶不是 startUsingItem 长按；它靠重复右键事件累计 4×15 进度",
+  "fix": "对同一目标重复右键；目标变化或间隔 >10 tick 会清零",
+  "severity": "high",
+  "irreversible": false,
+  "source": "item/WateringCanItem.java",
+  "confidence": "high"
+}

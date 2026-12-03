@@ -1,0 +1,18 @@
+{
+  "id": "stage:forestry",
+  "goal": "理解林业网点、灾害与治理",
+  "requires": [
+    "stage:farm"
+  ],
+  "actions": [
+    "register_point",
+    "read_event",
+    "use_tool",
+    "measure"
+  ],
+  "done_when": "能创建网点并处理一次事件",
+  "next": [
+    "stage:textile"
+  ],
+  "priority": "P2"
+}

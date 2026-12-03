@@ -1,0 +1,698 @@
+{
+  "schema": 1,
+  "mod": "flavor_immersed_daily_argo",
+  "part": "playbook",
+  "entry": "entry.md",
+  "entries": [
+    {
+      "id": "guide:p0-overview",
+      "kind": "section",
+      "path": "sections/p0-overview.md",
+      "priority": "P0",
+      "stage": "stage:first-day",
+      "source": "guide:line 5-19"
+    },
+    {
+      "id": "guide:p0-rules",
+      "kind": "section",
+      "path": "sections/p0-rules.md",
+      "priority": "P0",
+      "stage": "stage:first-day",
+      "source": "guide:line 21-75"
+    },
+    {
+      "id": "guide:p0-reading",
+      "kind": "section",
+      "path": "sections/p0-reading.md",
+      "priority": "P0",
+      "stage": "stage:first-day",
+      "source": "guide:line 257-265"
+    },
+    {
+      "id": "guide:p1-boundaries",
+      "kind": "section",
+      "path": "sections/p1-boundaries.md",
+      "priority": "P0",
+      "stage": "stage:first-day",
+      "source": "guide:line 198-205"
+    },
+    {
+      "id": "guide:p1-01",
+      "kind": "section",
+      "path": "sections/p1-01.md",
+      "priority": "P0",
+      "stage": "stage:farm",
+      "source": "guide:line 79-85",
+      "covered_by": "proc:sickle-harvest"
+    },
+    {
+      "id": "guide:p1-02",
+      "kind": "section",
+      "path": "sections/p1-02.md",
+      "priority": "P0",
+      "stage": "stage:farm",
+      "source": "guide:line 86-92",
+      "covered_by": "proc:watering-can"
+    },
+    {
+      "id": "guide:p1-03",
+      "kind": "section",
+      "path": "sections/p1-03.md",
+      "priority": "P0",
+      "stage": "stage:farm",
+      "source": "guide:line 93-95"
+    },
+    {
+      "id": "guide:p1-04",
+      "kind": "section",
+      "path": "sections/p1-04.md",
+      "priority": "P0",
+      "stage": "stage:farm",
+      "source": "guide:line 96-98"
+    },
+    {
+      "id": "guide:p1-05",
+      "kind": "section",
+      "path": "sections/p1-05.md",
+      "priority": "P0",
+      "stage": "stage:farm",
+      "source": "guide:line 99-108"
+    },
+    {
+      "id": "guide:p1-06",
+      "kind": "section",
+      "path": "sections/p1-06.md",
+      "priority": "P0",
+      "stage": "stage:farm",
+      "source": "guide:line 109-117"
+    },
+    {
+      "id": "guide:p1-07",
+      "kind": "section",
+      "path": "sections/p1-07.md",
+      "priority": "P0",
+      "stage": "stage:animals",
+      "source": "guide:line 118-122"
+    },
+    {
+      "id": "guide:p1-08",
+      "kind": "section",
+      "path": "sections/p1-08.md",
+      "priority": "P0",
+      "stage": "stage:animals",
+      "source": "guide:line 123-127"
+    },
+    {
+      "id": "guide:p1-09",
+      "kind": "section",
+      "path": "sections/p1-09.md",
+      "priority": "P0",
+      "stage": "stage:animals",
+      "source": "guide:line 128-134",
+      "covered_by": "proc:feeding-trough"
+    },
+    {
+      "id": "guide:p1-10",
+      "kind": "section",
+      "path": "sections/p1-10.md",
+      "priority": "P0",
+      "stage": "stage:animals",
+      "source": "guide:line 135-143",
+      "covered_by": "proc:chicken-coop"
+    },
+    {
+      "id": "guide:p1-11",
+      "kind": "section",
+      "path": "sections/p1-11.md",
+      "priority": "P0",
+      "stage": "stage:animals",
+      "source": "guide:line 144-150"
+    },
+    {
+      "id": "guide:p1-12",
+      "kind": "section",
+      "path": "sections/p1-12.md",
+      "priority": "P1",
+      "stage": "stage:fishing",
+      "source": "guide:line 151-155",
+      "covered_by": "proc:fishing-rod"
+    },
+    {
+      "id": "guide:p1-13",
+      "kind": "section",
+      "path": "sections/p1-13.md",
+      "priority": "P1",
+      "stage": "stage:fishing",
+      "source": "guide:line 156-163"
+    },
+    {
+      "id": "guide:p1-14",
+      "kind": "section",
+      "path": "sections/p1-14.md",
+      "priority": "P1",
+      "stage": "stage:fishing",
+      "source": "guide:line 164-168"
+    },
+    {
+      "id": "guide:p1-15",
+      "kind": "section",
+      "path": "sections/p1-15.md",
+      "priority": "P1",
+      "stage": "stage:fishing",
+      "source": "guide:line 169-174"
+    },
+    {
+      "id": "guide:p1-16",
+      "kind": "section",
+      "path": "sections/p1-16.md",
+      "priority": "P1",
+      "stage": "stage:fishing",
+      "source": "guide:line 175-178"
+    },
+    {
+      "id": "guide:p1-17",
+      "kind": "section",
+      "path": "sections/p1-17.md",
+      "priority": "P1",
+      "stage": "stage:fishing",
+      "source": "guide:line 179-181"
+    },
+    {
+      "id": "guide:p1-18",
+      "kind": "section",
+      "path": "sections/p1-18.md",
+      "priority": "P1",
+      "stage": "stage:fishing",
+      "source": "guide:line 182-185"
+    },
+    {
+      "id": "guide:p1-19",
+      "kind": "section",
+      "path": "sections/p1-19.md",
+      "priority": "P1",
+      "stage": "stage:fishing",
+      "source": "guide:line 186-190"
+    },
+    {
+      "id": "guide:p1-20",
+      "kind": "section",
+      "path": "sections/p1-20.md",
+      "priority": "P1",
+      "stage": "stage:fishing",
+      "source": "guide:line 191-207"
+    },
+    {
+      "id": "guide:p1-21",
+      "kind": "section",
+      "path": "sections/p1-21.md",
+      "priority": "P1",
+      "stage": "stage:animals",
+      "source": "guide:line 208-210"
+    },
+    {
+      "id": "guide:p1-22",
+      "kind": "section",
+      "path": "sections/p1-22.md",
+      "priority": "P1",
+      "stage": "stage:animals",
+      "source": "guide:line 211-216"
+    },
+    {
+      "id": "guide:p1-23",
+      "kind": "section",
+      "path": "sections/p1-23.md",
+      "priority": "P1",
+      "stage": "stage:animals",
+      "source": "guide:line 217-223"
+    },
+    {
+      "id": "guide:p1-24",
+      "kind": "section",
+      "path": "sections/p1-24.md",
+      "priority": "P1",
+      "stage": "stage:animals",
+      "source": "guide:line 224-227"
+    },
+    {
+      "id": "guide:p1-25",
+      "kind": "section",
+      "path": "sections/p1-25.md",
+      "priority": "P1",
+      "stage": "stage:animals",
+      "source": "guide:line 228-233"
+    },
+    {
+      "id": "guide:p1-26",
+      "kind": "section",
+      "path": "sections/p1-26.md",
+      "priority": "P1",
+      "stage": "stage:animals",
+      "source": "guide:line 234-240"
+    },
+    {
+      "id": "guide:p1-27",
+      "kind": "section",
+      "path": "sections/p1-27.md",
+      "priority": "P1",
+      "stage": "stage:animals",
+      "source": "guide:line 241-245"
+    },
+    {
+      "id": "guide:p1-28",
+      "kind": "section",
+      "path": "sections/p1-28.md",
+      "priority": "P1",
+      "stage": "stage:animals",
+      "source": "guide:line 246-256"
+    },
+    {
+      "id": "guide:p2-01",
+      "kind": "section",
+      "path": "sections/p2-01.md",
+      "priority": "P2",
+      "stage": "stage:first-day",
+      "source": "guide:line 266-275"
+    },
+    {
+      "id": "guide:p2-02",
+      "kind": "section",
+      "path": "sections/p2-02.md",
+      "priority": "P1",
+      "stage": "stage:economy",
+      "source": "guide:line 276-289",
+      "covered_by": "proc:atm-card"
+    },
+    {
+      "id": "guide:p2-03",
+      "kind": "section",
+      "path": "sections/p2-03.md",
+      "priority": "P1",
+      "stage": "stage:economy",
+      "source": "guide:line 290-305"
+    },
+    {
+      "id": "guide:p2-04",
+      "kind": "section",
+      "path": "sections/p2-04.md",
+      "priority": "P1",
+      "stage": "stage:economy",
+      "source": "guide:line 306-315"
+    },
+    {
+      "id": "guide:p2-05",
+      "kind": "section",
+      "path": "sections/p2-05.md",
+      "priority": "P1",
+      "stage": "stage:economy",
+      "source": "guide:line 316-325"
+    },
+    {
+      "id": "guide:p2-06",
+      "kind": "section",
+      "path": "sections/p2-06.md",
+      "priority": "P1",
+      "stage": "stage:economy",
+      "source": "guide:line 326-334"
+    },
+    {
+      "id": "guide:p2-07",
+      "kind": "section",
+      "path": "sections/p2-07.md",
+      "priority": "P1",
+      "stage": "stage:economy",
+      "source": "guide:line 335-345"
+    },
+    {
+      "id": "guide:p2-08",
+      "kind": "section",
+      "path": "sections/p2-08.md",
+      "priority": "P2",
+      "stage": "stage:forestry",
+      "source": "guide:line 346-352"
+    },
+    {
+      "id": "guide:p2-09",
+      "kind": "section",
+      "path": "sections/p2-09.md",
+      "priority": "P2",
+      "stage": "stage:forestry",
+      "source": "guide:line 353-364"
+    },
+    {
+      "id": "guide:p2-10",
+      "kind": "section",
+      "path": "sections/p2-10.md",
+      "priority": "P2",
+      "stage": "stage:textile",
+      "source": "guide:line 365-382"
+    },
+    {
+      "id": "guide:p2-11",
+      "kind": "section",
+      "path": "sections/p2-11.md",
+      "priority": "P2",
+      "stage": "stage:textile",
+      "source": "guide:line 383-388"
+    },
+    {
+      "id": "guide:p2-12",
+      "kind": "section",
+      "path": "sections/p2-12.md",
+      "priority": "P2",
+      "stage": "stage:textile",
+      "source": "guide:line 389-401"
+    },
+    {
+      "id": "guide:p2-13",
+      "kind": "section",
+      "path": "sections/p2-13.md",
+      "priority": "P2",
+      "stage": "stage:first-day",
+      "source": "guide:line 402-415"
+    },
+    {
+      "id": "guide:p2-14",
+      "kind": "section",
+      "path": "sections/p2-14.md",
+      "priority": "P2",
+      "stage": "stage:first-day",
+      "source": "guide:line 416-428"
+    },
+    {
+      "id": "guide:p3-01",
+      "kind": "section",
+      "path": "sections/p3-01.md",
+      "priority": "P2",
+      "stage": "stage:vehicles",
+      "source": "guide:line 429-451"
+    },
+    {
+      "id": "guide:p3-02",
+      "kind": "section",
+      "path": "sections/p3-02.md",
+      "priority": "P2",
+      "stage": "stage:vehicles",
+      "source": "guide:line 452-462"
+    },
+    {
+      "id": "guide:p3-03",
+      "kind": "section",
+      "path": "sections/p3-03.md",
+      "priority": "P2",
+      "stage": "stage:vehicles",
+      "source": "guide:line 463-471"
+    },
+    {
+      "id": "guide:p3-04",
+      "kind": "section",
+      "path": "sections/p3-04.md",
+      "priority": "P2",
+      "stage": "stage:vehicles",
+      "source": "guide:line 472-479"
+    },
+    {
+      "id": "guide:p3-05",
+      "kind": "section",
+      "path": "sections/p3-05.md",
+      "priority": "P2",
+      "stage": "stage:first-day",
+      "source": "guide:line 480-485"
+    },
+    {
+      "id": "guide:p3-06",
+      "kind": "section",
+      "path": "sections/p3-06.md",
+      "priority": "P2",
+      "stage": "stage:first-day",
+      "source": "guide:line 486-498"
+    },
+    {
+      "id": "guide:p3-07",
+      "kind": "section",
+      "path": "sections/p3-07.md",
+      "priority": "P2",
+      "stage": "stage:first-day",
+      "source": "guide:line 499-507"
+    },
+    {
+      "id": "guide:p3-08",
+      "kind": "section",
+      "path": "sections/p3-08.md",
+      "priority": "P2",
+      "stage": "stage:first-day",
+      "source": "guide:line 508-513"
+    },
+    {
+      "id": "guide:p3-09",
+      "kind": "section",
+      "path": "sections/p3-09.md",
+      "priority": "P2",
+      "stage": "stage:first-day",
+      "source": "guide:line 514-526"
+    },
+    {
+      "id": "guide:p3-10",
+      "kind": "section",
+      "path": "sections/p3-10.md",
+      "priority": "P2",
+      "stage": "stage:first-day",
+      "source": "guide:line 527-543"
+    },
+    {
+      "id": "stage:first-day",
+      "kind": "stage",
+      "path": "progression/00-first-day.json",
+      "next": [
+        "stage:farm"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "stage:farm",
+      "kind": "stage",
+      "path": "progression/10-farm.json",
+      "requires": [
+        "stage:first-day"
+      ],
+      "next": [
+        "stage:animals"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "stage:animals",
+      "kind": "stage",
+      "path": "progression/20-animals.json",
+      "requires": [
+        "stage:farm"
+      ],
+      "next": [
+        "stage:fishing"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "stage:fishing",
+      "kind": "stage",
+      "path": "progression/30-fishing.json",
+      "requires": [
+        "stage:first-day"
+      ],
+      "next": [
+        "stage:economy"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "stage:economy",
+      "kind": "stage",
+      "path": "progression/40-economy.json",
+      "requires": [
+        "stage:farm",
+        "stage:fishing"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "proc:sickle-harvest",
+      "kind": "procedure",
+      "path": "procedures/sickle-harvest.md",
+      "stage": "stage:farm",
+      "pitfalls": [
+        "pitfall:sickle-wrong-block"
+      ],
+      "source": "source:item/SickleItem.java",
+      "confidence": "high",
+      "priority": "P0"
+    },
+    {
+      "id": "proc:watering-can",
+      "kind": "procedure",
+      "path": "procedures/watering-can.md",
+      "stage": "stage:farm",
+      "pitfalls": [
+        "pitfall:watering-single-use"
+      ],
+      "examples": [
+        "example:watering-can.timing.failure"
+      ],
+      "source": "source:item/WateringCanItem.java",
+      "confidence": "high",
+      "priority": "P0"
+    },
+    {
+      "id": "proc:feeding-trough",
+      "kind": "procedure",
+      "path": "procedures/feeding-trough.md",
+      "stage": "stage:animals",
+      "pitfalls": [
+        "pitfall:trough-capability"
+      ],
+      "source": "source:herding/FeedingTroughBlock.java",
+      "confidence": "medium",
+      "priority": "P0"
+    },
+    {
+      "id": "proc:chicken-coop",
+      "kind": "procedure",
+      "path": "procedures/chicken-coop.md",
+      "stage": "stage:animals",
+      "pitfalls": [
+        "pitfall:coop-serverplayer"
+      ],
+      "examples": [
+        "example:coop.hatching.success"
+      ],
+      "source": "source:herding/ChickenCoopBlock.java",
+      "confidence": "medium",
+      "priority": "P0"
+    },
+    {
+      "id": "proc:fishing-rod",
+      "kind": "procedure",
+      "path": "procedures/fishing-rod.md",
+      "stage": "stage:fishing",
+      "pitfalls": [
+        "pitfall:fishing-fake-player"
+      ],
+      "source": "source:fishing/ModFishingHook.java",
+      "confidence": "medium",
+      "priority": "P1"
+    },
+    {
+      "id": "proc:atm-card",
+      "kind": "procedure",
+      "path": "procedures/atm-card.md",
+      "stage": "stage:economy",
+      "source": "source:economy/AtmMenu.java",
+      "confidence": "high",
+      "priority": "P1"
+    },
+    {
+      "id": "pitfall:sickle-wrong-block",
+      "kind": "pitfall",
+      "path": "pitfalls/sickle-wrong-block.json",
+      "applies_to": [
+        "proc:sickle-harvest"
+      ]
+    },
+    {
+      "id": "pitfall:watering-single-use",
+      "kind": "pitfall",
+      "path": "pitfalls/watering-single-use.json",
+      "applies_to": [
+        "proc:watering-can"
+      ]
+    },
+    {
+      "id": "pitfall:trough-capability",
+      "kind": "pitfall",
+      "path": "pitfalls/trough-capability.json",
+      "applies_to": [
+        "proc:feeding-trough"
+      ]
+    },
+    {
+      "id": "pitfall:coop-serverplayer",
+      "kind": "pitfall",
+      "path": "pitfalls/coop-serverplayer.json",
+      "applies_to": [
+        "proc:chicken-coop"
+      ]
+    },
+    {
+      "id": "pitfall:fishing-fake-player",
+      "kind": "pitfall",
+      "path": "pitfalls/fishing-fake-player.json",
+      "applies_to": [
+        "proc:fishing-rod"
+      ]
+    },
+    {
+      "id": "example:watering-can.timing.failure",
+      "kind": "example",
+      "path": "examples/watering-can.timing.failure.md",
+      "procedure": "proc:watering-can",
+      "outcome": "failure"
+    },
+    {
+      "id": "example:coop.hatching.success",
+      "kind": "example",
+      "path": "examples/coop.hatching.success.md",
+      "procedure": "proc:chicken-coop",
+      "outcome": "success"
+    },
+    {
+      "id": "trouble:watering-no-growth",
+      "kind": "troubleshooting",
+      "path": "troubleshooting/watering-no-growth.md",
+      "symptoms": [
+        "crop-not-growing"
+      ]
+    },
+    {
+      "id": "trouble:coop-no-hatch",
+      "kind": "troubleshooting",
+      "path": "troubleshooting/coop-no-hatch.md",
+      "symptoms": [
+        "coop-not-hatching"
+      ]
+    },
+    {
+      "id": "fact:parent-trellis",
+      "kind": "fact",
+      "path": "../knowledge/facts.json",
+      "subject": "block:farmersdelight:trellis"
+    },
+    {
+      "id": "stage:forestry",
+      "kind": "stage",
+      "path": "progression/stage-forestry.json",
+      "priority": "P2"
+    },
+    {
+      "id": "stage:textile",
+      "kind": "stage",
+      "path": "progression/stage-textile.json",
+      "priority": "P2"
+    },
+    {
+      "id": "stage:vehicles",
+      "kind": "stage",
+      "path": "progression/stage-vehicles.json",
+      "priority": "P2"
+    },
+    {
+      "id": "index:methods",
+      "kind": "index",
+      "path": "../knowledge/methods.json",
+      "priority": "P2"
+    },
+    {
+      "id": "index:registry",
+      "kind": "index",
+      "path": "../knowledge/registry.json",
+      "priority": "P1"
+    }
+  ]
+}
